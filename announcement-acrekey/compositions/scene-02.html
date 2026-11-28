@@ -1,0 +1,235 @@
+<template>
+  <style>
+  @font-face {
+    font-family: 'Cormorant Garamond';
+    src: url('assets/brand-kit/bkit_c9b3d415b3/Cormorant-Garamond-700-font-1-woff2-abe816658119.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Josefin Sans';
+    src: url('assets/brand-kit/bkit_c9b3d415b3/Josefin-Sans-400-font-0-woff2-94970cbe38a0.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Josefin Sans';
+    src: url('assets/brand-kit/bkit_c9b3d415b3/Josefin-Sans-600-font-0-woff2-94970cbe38a0.woff2') format('woff2');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  :root {
+    --obsidian-black: #2B2D31;
+    --titanium-frost: #FAFAFA;
+    --brand-light: #FFFFFF;
+    --cta-gradient: linear-gradient(135deg, #844222 0%, #804526 100%);
+    --primary-copper: linear-gradient(135deg, #E88D67 0%, #9E3F23 100%);
+    --text-copper-aaa: #804526;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  #root {
+    width: 1080px;
+    height: 1920px;
+    position: relative;
+    overflow: hidden;
+    background: transparent;
+    font-family: 'Josefin Sans', sans-serif;
+    pointer-events: none;
+  }
+
+  .vox-hero-stack {
+    position: absolute;
+    top: 300px;
+    left: 112px;
+    right: 56px;
+    z-index: 28;
+  }
+  .series-badge-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding-right: 52px;
+    margin-bottom: 18px;
+  }
+  .day-badge {
+    display: inline-block;
+    background: var(--cta-gradient);
+    color: var(--brand-light);
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    line-height: 1.1;
+    text-transform: uppercase;
+    padding: 12px 24px 10px;
+    border: 3px solid var(--obsidian-black);
+    box-shadow: 5px 5px 0 var(--obsidian-black);
+    transform: rotate(-1deg);
+  }
+  .label-maker-strip {
+    display: inline-flex;
+    align-items: center;
+    background: var(--obsidian-black);
+    color: #FFFFFF;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 42px;
+    font-weight: 400;
+    letter-spacing: 4.2px;
+    text-transform: none;
+    padding: 18px 34px 15px;
+    box-shadow: 0 4px 12px rgba(43, 45, 49, 0.22);
+    transform: rotate(0.6deg);
+  }
+
+  .hero-box {
+    display: inline-block;
+    position: relative;
+    padding: 10px 26px 12px;
+    filter: drop-shadow(0 6px 12px rgba(43, 45, 49, 0.20));
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: -0.4px;
+  }
+  .hero-box-bg {
+    position: absolute;
+    inset: 0;
+    filter: url(#torn-paper-edge);
+    z-index: 0;
+  }
+  .hero-box span {
+    position: relative;
+    z-index: 2;
+  }
+  .hero-box.grid-paper {
+    font-size: 52px;
+    color: var(--obsidian-black);
+    margin-bottom: -4px;
+    z-index: 3;
+  }
+  .hero-box.grid-paper .hero-box-bg {
+    background-color: var(--titanium-frost);
+    background-image:
+      linear-gradient(rgba(85, 85, 90, 0.12) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(85, 85, 90, 0.12) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+  .hero-box.copper-box {
+    font-size: 62px;
+    color: var(--brand-light);
+    text-shadow: 0 1px 3px rgba(43, 45, 49, 0.45);
+    margin-left: 36px;
+    margin-bottom: -4px;
+    z-index: 4;
+  }
+  .hero-box.copper-box .hero-box-bg {
+    background: var(--primary-copper);
+  }
+  .hero-box.obsidian-box {
+    font-size: 48px;
+    color: var(--brand-light);
+    margin-left: 10px;
+    z-index: 2;
+  }
+  .hero-box.obsidian-box .hero-box-bg {
+    background: var(--obsidian-black);
+  }
+
+  .vox-stage {
+    position: absolute;
+    left: 80px;
+    right: 80px;
+    top: 690px;
+    height: 540px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+  }
+
+  .formula-card {
+    background: #FFFFFF;
+    border: 3px solid var(--obsidian-black);
+    box-shadow: 8px 8px 0 var(--obsidian-black);
+    padding: 36px 44px;
+    width: 100%;
+    text-align: center;
+    transform: rotate(0.8deg);
+  }
+  .formula-line {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 56px;
+    font-weight: 700;
+    color: var(--obsidian-black);
+    line-height: 1.1;
+  }
+  .formula-accent {
+    color: #804526;
+  }
+  .payout-tag {
+    margin-top: 24px;
+    display: inline-block;
+    background: #804526;
+    color: #FFFFFF;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 34px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    padding: 12px 28px;
+    border: 2px solid var(--obsidian-black);
+    box-shadow: 4px 4px 0 var(--obsidian-black);
+  }
+  </style>
+
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;">
+    <defs>
+      <filter id="torn-paper-edge" x="-5%" y="-10%" width="110%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.055" numOctaves="4" seed="7" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <div id="root" data-composition-id="scene-02" data-start="0" data-duration="4.20" data-width="1080" data-height="1920">
+    <div id="s2-hdr" class="clip vox-hero-stack" data-start="0" data-duration="4.20" data-track-index="1">
+      <div id="s2-tag" class="series-badge-row">
+        <div class="day-badge">THE INCENTIVE</div>
+        <div class="label-maker-strip"><span>acre&amp;key</span></div>
+      </div>
+      <div><div id="s2-b1" class="hero-box grid-paper"><div class="hero-box-bg"></div><span>Every Broker</span></div></div>
+      <div><div id="s2-b2" class="hero-box copper-box"><div class="hero-box-bg"></div><span>Has An Opinion.</span></div></div>
+      <div><div id="s2-b3" class="hero-box obsidian-box"><div class="hero-box-bg"></div><span>They Push What Pays More.</span></div></div>
+    </div>
+
+    <div id="s2-stage" class="clip vox-stage" data-start="0" data-duration="4.20" data-track-index="2">
+      <div id="s2-card" class="formula-card">
+        <div class="formula-line">MAX <span class="formula-accent">COMMISSION</span></div>
+        <div style="font-size: 40px; margin: 10px 0; color: var(--obsidian-black); font-weight: 700;">=</div>
+        <div class="formula-line">"BEST PROJECT FOR YOU"</div>
+        <div id="s2-subtag" class="payout-tag">2% TO 4% BUILDER PAYOUT</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ defaults: { ease: "steps(3)", overwrite: "auto" }, paused: true });
+    
+    tl.fromTo("#s2-tag", { y: -16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25 }, 0.05);
+    tl.fromTo("#s2-b1", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.28 }, 0.15);
+    tl.fromTo("#s2-b2", { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.30 }, 0.28);
+    tl.fromTo("#s2-b3", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.28 }, 0.42);
+
+    tl.fromTo("#s2-card", { scale: 0.90, opacity: 0, y: 30 }, { scale: 1, opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.4)" }, 0.85);
+    tl.fromTo("#s2-subtag", { scale: 1.2, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.30, ease: "back.out(1.6)" }, 1.80);
+
+    window.__timelines["scene-02"] = tl;
+    tl.seek(0);
+  </script>
+</template>

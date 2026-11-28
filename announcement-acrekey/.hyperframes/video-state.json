@@ -1,0 +1,269 @@
+{
+  "version": 1,
+  "historyId": "ef0d89e1-caa9-4653-a718-f7e90619bf89",
+  "currentRevision": "ad83d7ab-2bdb-484b-ba5e-c87d0a46a0db",
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "729e31835a21c7b42ee006e2aacc63016abc05d26883f871ad3bf206943f2cfb",
+      "content": "/Users/gauravmongia/.cache/hyperframes/history/ef0d89e1-caa9-4653-a718-f7e90619bf89/blobs/72/729e31835a21c7b42ee006e2aacc63016abc05d26883f871ad3bf206943f2cfb"
+    },
+    "CLAUDE.md": {
+      "hash": "729e31835a21c7b42ee006e2aacc63016abc05d26883f871ad3bf206943f2cfb",
+      "content": "/Users/gauravmongia/.cache/hyperframes/history/ef0d89e1-caa9-4653-a718-f7e90619bf89/blobs/72/729e31835a21c7b42ee006e2aacc63016abc05d26883f871ad3bf206943f2cfb"
+    },
+    "assets/brand-kit/bkit_c9b3d415b3/Cormorant-Garamond-400-font-1-woff2-abe816658119.woff2": {
+      "hash": "d80df8ff5aecd299a61549f9e29ab1ed0b9b05f4ea71d50fe978e07d5240b235",
+      "content": "/Users/gauravmongia/.cache/hyperframes/history/ef0d89e1-caa9-4653-a718-f7e90619bf89/blobs/d8/d80df8ff5aecd299a61549f9e29ab1ed0b9b05f4ea71d50fe978e07d5240b235"
+    },
+    "assets/brand-kit/bkit_c9b3d415b3/Cormorant-Garamond-700-font-1-woff2-abe816658119.woff2": {
+      "hash": "d80df8ff5aecd299a61549f9e29ab1ed0b9b05f4ea71d50fe978e07d5240b235",
+      "content": "/Users/gauravmongia/.cache/hyperframes/history/ef0d89e1-caa9-4653-a718-f7e90619bf89/blobs/d8/d80df8ff5aecd299a61549f9e29ab1ed0b9b05f4ea71d50fe978e07d5240b235"
+    },
+    "assets/brand-kit/bkit_c9b3d415b3/Josefin-Sans-400-font-0-woff2-94970cbe38a0.woff2": {
+      "hash": "21efe1559a026f9ad7f880772917faa3a621186688e8e79e0568e4308c0bafa9",
+      "content": "/Users/gauravmongia/.cache/hyperframes/history/ef0d89e1-caa9-4653-a718-f7e90619bf89/blobs/21/21efe1559a026f9ad7f880772917faa3a621186688e8e79e0568e4308c0bafa9"
+    },
+    "assets/brand-kit/bkit_c9b3d415b3/Josefin-Sans-600-font-0-woff2-94970cbe38a0.woff2": {
+      "hash": "21efe1559a026f9ad7f880772917faa3a621186688e8e79e0568e4308c0bafa9",
+      "content": "/Users/gauravmongia/.cache/hyperframes/history/ef0d89e1-caa9-4653-a718-f7e90619bf89/blobs/21/21efe1559a026f9ad7f880772917faa3a621186688e8e79e0568e4308c0bafa9"
+    },
+    "assets/brand-kit/bkit_c9b3d415b3/arvind-patidar-co-founder-acrenkey-realt-webp-surface-0-webp-552e580df966.webp": {
+      "hash": "14cd23826edd65f18b7e1b0d97165f31eda2a593fb9cda4c9d976392a5f5859a",
+      "content": "/Users/gauravmongia/.cache/hyperframes/history/ef0d89e1-caa9-4653-a718-f7e90619bf89/blobs/14/14cd23826edd65f18b7e1b0d97165f31eda2a593fb9cda4c9d976392a5f5859a"
+    },
+    "assets/brand-kit/bkit_c9b3d415b3/card-developer-webp-surface-1-webp-db3ade67d7d1.webp": {
+      "hash": "5863de7d4e6a94f57b2b9037ba16ea8dd70fd096d99ff3c13e7518b1cc88415d",
+      "content": "/Users/gauravmongia/.cache/hyperframes/history/ef0d89e1-caa9-4653-a718-f7e90619bf89/blobs/58/5863de7d4e6a94f57b2b9037ba16ea8dd70fd096d99ff3c13e7518b1cc88415d"
+    },
+    "assets/brand-kit/bkit_c9b3d415b3/card-location-webp-surface-2-webp-37c69b79f319.webp": {
+      "hash": "362de46544a09f50415e27330c6ef16aaa30d2cb10935469861dd23da8686fc4",
+      "content": "/Users/gauravmongia/.cache/hyperframes/history/ef0d89e1-caa9-4653-a718-f7e90619bf89/blobs/36/362de46544a09f50415e27330c6ef16aaa30d2cb10935469861dd23da8686fc4"
+    },
+    "assets/brand-kit/bkit_c9b3d415b3/card-property-webp-surface-3-webp-a696c9695aa5.webp": {
+      "hash": "4444162beda01d98c9ca41cd3f80cc89d4e20cc5f8d01cfd45d2ccb87aae5a43",
+      "content": "/Users/gauravmongia/.cache/hyperframes/history/ef0d89e1-caa9-4653-a718-f7e90619bf89/blobs/44/4444162beda01d98c9ca41cd3f80cc89d4e20cc5f8d01cfd45d2ccb87aae5a43"
+    },
+    "assets/brand-kit/bkit_c9b3d415b3/favicon-jpeg-logo-0-jpg-d85a37ac6b11.jpg": {
+      "hash": "110b85bbf5b931d66bf5420f2f22bdc667cbcaba48c3edd97d3a5b95fb506870",
+      "content": "/Users/gauravmongia/.cache/hyperframes/history/ef0d89e1-caa9-4653-a718-f7e90619bf89/blobs/11/110b85bbf5b931d66bf5420f2f22bdc667cbcaba48c3edd97d3a5b95fb506870"
+    },
+    "assets/brand-kit/bkit_c9b3d415b3/gaurav-mongia-co-founder-acrenkey-realty-webp-surface-4-webp-dcd2373f25ff.webp": {
+      "hash": "04c0f0b060c14b85f056a64286313088edc56920d831dca95a7ecce0cf20fc08",
+      "content": "/Users/gauravmongia/.cache/hyperframes/history/ef0d89e1-caa9-4653-a718-f7e90619bf89/blobs/04/04c0f0b060c14b85f056a64286313088edc56920d831dca95a7ecce0cf20fc08"
+    },
+    "assets/brand-kit/bkit_c9b3d415b3/nitin-gupta-co-founder-acrenkey-realty-l-webp-surface-5-webp-45da3562e3d2.webp": {
+      "hash": "302b07182449a7d3f470d4a64ce12eefa0fddf2c0d1f4359f21f749adaa2d49a",
+      "content": "/Users/gauravmongia/.cache/hyperframes/history/ef0d89e1-caa9-4653-a718-f7e90619bf89/blobs/30/302b07182449a7d3f470d4a64ce12eefa0fddf2c0d1f4359f21f749adaa2d49a"
+    },
+    "assets/brand-kit/bkit_c9b3d415b3/piyush-mittal-cbo-partner-acrenkey-webp-surface-6-webp-570d41ec529b.webp": {
+      "hash": "5bfca5a20f775fc94ed4fdcf3686da6d088456c86fc8f97f62497646f7407dc8",
+      "content": "/Users/gauravmongia/.cache/hyperframes/history/ef0d89e1-caa9-4653-a718-f7e90619bf89/blobs/5b/5bfca5a20f775fc94ed4fdcf3686da6d088456c86fc8f97f62497646f7407dc8"
+    },
+    "assets/brand-kit/bkit_c9b3d415b3/the-questions-nobody-is-asking-on-your-b-webp-surface-7-webp-23d822b6641f.webp": {
+      "hash": "1be70fc273d1562d1bdf1dbf9ef38f650c551f760feb9a91f6f814fc116c8d63",
+      "content": "/Users/gauravmongia/.cache/hyperframes/history/ef0d89e1-caa9-4653-a718-f7e90619bf89/blobs/1b/1be70fc273d1562d1bdf1dbf9ef38f650c551f760feb9a91f6f814fc116c8d63"
+    },
+    "assets/brand-kit/bkit_c9b3d415b3/why-a-great-property-can-still-be-the-wr-webp-surface-8-webp-d793921ecd99.webp": {
+      "hash": "efd68909189455fce274c36de199136b0b209285d002a29aa1517a2a05e2bce4",
+      "content": "/Users/gauravmongia/.cache/hyperframes/history/ef0d89e1-caa9-4653-a718-f7e90619bf89/blobs/ef/efd68909189455fce274c36de199136b0b209285d002a29aa1517a2a05e2bce4"
+    },
+    "assets/sfx/sfx_marker.mp3": {
+      "hash": "3e31d05657de96a3787f085bb3f58d4c270fc4aa0a72e75a23c19128f0e99448",
+      "content": "/Users/gauravmongia/.cache/hyperframes/history/ef0d89e1-caa9-4653-a718-f7e90619bf89/blobs/3e/3e31d05657de96a3787f085bb3f58d4c270fc4aa0a72e75a23c19128f0e99448"
+    },
+    "assets/sfx/sfx_scribble.mp3": {
+      "hash": "f327d3b6d067c0ae1494e598a54bba76056a72461278c217e1c08403bf8e4617",
+      "content": "/Users/gauravmongia/.cache/hyperframes/history/ef0d89e1-caa9-4653-a718-f7e90619bf89/blobs/f3/f327d3b6d067c0ae1494e598a54bba76056a72461278c217e1c08403bf8e4617"
+    },
+    "assets/sfx/sfx_slap.mp3": {
+      "hash": "85a6ebc1b3f2cbbda3db5fa22d47ca72caff5b3b585eb52cc8da0694dd7529d2",
+      "content": "/Users/gauravmongia/.cache/hyperframes/history/ef0d89e1-caa9-4653-a718-f7e90619bf89/blobs/85/85a6ebc1b3f2cbbda3db5fa22d47ca72caff5b3b585eb52cc8da0694dd7529d2"
+    },
+    "assets/sfx/sfx_slide.mp3": {
+      "hash": "ab4b2d06f4517c7ea81dfbbf14c4fa453ba0533f5bf25199117628a7d8d0cf12",
+      "content": "/Users/gauravmongia/.cache/hyperframes/history/ef0d89e1-caa9-4653-a718-f7e90619bf89/blobs/ab/ab4b2d06f4517c7ea81dfbbf14c4fa453ba0533f5bf25199117628a7d8d0cf12"
+    },
+    "assets/sfx/sfx_type.mp3": {
+      "hash": "b6891afe73236945f9eec0026e75f21eb16257357b0256c3775974ff9640da28",
+      "content": "/Users/gauravmongia/.cache/hyperframes/history/ef0d89e1-caa9-4653-a718-f7e90619bf89/blobs/b6/b6891afe73236945f9eec0026e75f21eb16257357b0256c3775974ff9640da28"
+    },
+    "assets/vo.mp3": {
+      "hash": "dd30bee38df34e0f26fe0f9556347de87173446306903cb3e465676c7685f059",
+      "content": "/Users/gauravmongia/.cache/hyperframes/history/ef0d89e1-caa9-4653-a718-f7e90619bf89/blobs/dd/dd30bee38df34e0f26fe0f9556347de87173446306903cb3e465676c7685f059"
+    },
+    "compositions/scene-01.html": {
+      "hash": "4b1dfd665b56662ad0b50c3f8935f937507c1d5a8d0a0fe6e4b83d4c1818ab9a",
+      "content": "/Users/gauravmongia/.cache/hyperframes/history/ef0d89e1-caa9-4653-a718-f7e90619bf89/blobs/4b/4b1dfd665b56662ad0b50c3f8935f937507c1d5a8d0a0fe6e4b83d4c1818ab9a"
+    },
+    "compositions/scene-02.html": {
+      "hash": "530738895b7d790e5ca6f4aa32ecd1bb3ee370aa3f263c39c5994e9b9ededcd7",
+      "content": "/Users/gauravmongia/.cache/hyperframes/history/ef0d89e1-caa9-4653-a718-f7e90619bf89/blobs/53/530738895b7d790e5ca6f4aa32ecd1bb3ee370aa3f263c39c5994e9b9ededcd7"
+    },
+    "compositions/scene-03.html": {
+      "hash": "e4c75de487047f25cbcc5f6efa07c5a18f41ab7ece0310161d87b4d6659adab8",
+      "content": "/Users/gauravmongia/.cache/hyperframes/history/ef0d89e1-caa9-4653-a718-f7e90619bf89/blobs/e4/e4c75de487047f25cbcc5f6efa07c5a18f41ab7ece0310161d87b4d6659adab8"
+    },
+    "compositions/scene-04.html": {
+      "hash": "b763259e2a5d6fde267f71a2cba0216e99684d28c5363e07944800d5f723763c",
+      "content": "/Users/gauravmongia/.cache/hyperframes/history/ef0d89e1-caa9-4653-a718-f7e90619bf89/blobs/b7/b763259e2a5d6fde267f71a2cba0216e99684d28c5363e07944800d5f723763c"
+    },
+    "compositions/scene-05.html": {
+      "hash": "10cdb01b97c90e4f2755d1d25d0231f885de2aacd10bcfa19890c4fe63ab6001",
+      "content": "/Users/gauravmongia/.cache/hyperframes/history/ef0d89e1-caa9-4653-a718-f7e90619bf89/blobs/10/10cdb01b97c90e4f2755d1d25d0231f885de2aacd10bcfa19890c4fe63ab6001"
+    },
+    "compositions/scene-06.html": {
+      "hash": "c0cc4120dcd88e3c0ef843b10bf0ace0c96b2c9b998f451ef0ea8904c5955143",
+      "content": "/Users/gauravmongia/.cache/hyperframes/history/ef0d89e1-caa9-4653-a718-f7e90619bf89/blobs/c0/c0cc4120dcd88e3c0ef843b10bf0ace0c96b2c9b998f451ef0ea8904c5955143"
+    },
+    "compositions/scene-07.html": {
+      "hash": "91c0c3a3aa03d12cbd70d33617b392a90e21d418ac197af316d70275e95fe42f",
+      "content": "/Users/gauravmongia/.cache/hyperframes/history/ef0d89e1-caa9-4653-a718-f7e90619bf89/blobs/91/91c0c3a3aa03d12cbd70d33617b392a90e21d418ac197af316d70275e95fe42f"
+    },
+    "hyperframes.json": {
+      "hash": "35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7",
+      "content": "/Users/gauravmongia/.cache/hyperframes/history/ef0d89e1-caa9-4653-a718-f7e90619bf89/blobs/35/35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7"
+    },
+    "index.html": {
+      "hash": "2aa51915fe4091e7a61e26aa6734c184535ec767d7efcdb384c766d61e9db5f0",
+      "content": "/Users/gauravmongia/.cache/hyperframes/history/ef0d89e1-caa9-4653-a718-f7e90619bf89/blobs/2a/2aa51915fe4091e7a61e26aa6734c184535ec767d7efcdb384c766d61e9db5f0"
+    },
+    "meta.json": {
+      "hash": "845bd8b43eb5e583f84bbaa5d5d17e5dfc2c05bd3604a31abbeaafe40e407f5d",
+      "content": "/Users/gauravmongia/.cache/hyperframes/history/ef0d89e1-caa9-4653-a718-f7e90619bf89/blobs/84/845bd8b43eb5e583f84bbaa5d5d17e5dfc2c05bd3604a31abbeaafe40e407f5d"
+    },
+    "package.json": {
+      "hash": "1996014b52c4dea456a33d388568374a175e8b489c3e18c60ea47de13cc61b56",
+      "content": "/Users/gauravmongia/.cache/hyperframes/history/ef0d89e1-caa9-4653-a718-f7e90619bf89/blobs/19/1996014b52c4dea456a33d388568374a175e8b489c3e18c60ea47de13cc61b56"
+    },
+    "assets/clean_bg.png": {
+      "hash": "ac3b9936f8c910027f57490717b000ab4e662d4aaed404c86821dbe110cc28e4",
+      "content": "/Users/gauravmongia/.cache/hyperframes/history/ef0d89e1-caa9-4653-a718-f7e90619bf89/blobs/ac/ac3b9936f8c910027f57490717b000ab4e662d4aaed404c86821dbe110cc28e4"
+    }
+  },
+  "revisions": {
+    "ad83d7ab-2bdb-484b-ba5e-c87d0a46a0db": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1795867913635,
+      "endedAt": 1795867913699,
+      "files": {
+        "compositions/scene-04.html": {
+          "before": "/Users/gauravmongia/.cache/hyperframes/history/ef0d89e1-caa9-4653-a718-f7e90619bf89/blobs/b6/b6a78abae1f642eae4fe430f8b64b11615b300860244a2f3c1fad084cbce5d9d",
+          "after": "/Users/gauravmongia/.cache/hyperframes/history/ef0d89e1-caa9-4653-a718-f7e90619bf89/blobs/b7/b763259e2a5d6fde267f71a2cba0216e99684d28c5363e07944800d5f723763c"
+        },
+        "compositions/scene-05.html": {
+          "before": "/Users/gauravmongia/.cache/hyperframes/history/ef0d89e1-caa9-4653-a718-f7e90619bf89/blobs/d4/d4455259ab0e1e47d705508de998e5d4aa00487627025a9e1bcac164ff189bff",
+          "after": "/Users/gauravmongia/.cache/hyperframes/history/ef0d89e1-caa9-4653-a718-f7e90619bf89/blobs/10/10cdb01b97c90e4f2755d1d25d0231f885de2aacd10bcfa19890c4fe63ab6001"
+        },
+        "compositions/scene-07.html": {
+          "before": "/Users/gauravmongia/.cache/hyperframes/history/ef0d89e1-caa9-4653-a718-f7e90619bf89/blobs/7d/7d540345169be5053b2a6b784840369e6c2c9269fe449d910763c15cf313de99",
+          "after": "/Users/gauravmongia/.cache/hyperframes/history/ef0d89e1-caa9-4653-a718-f7e90619bf89/blobs/91/91c0c3a3aa03d12cbd70d33617b392a90e21d418ac197af316d70275e95fe42f"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": "ad83d7ab-2bdb-484b-ba5e-c87d0a46a0db",
+      "id": "aecb3cd6-5441-4b61-ad45-eba7558db12a"
+    },
+    "revisions": {
+      "ad83d7ab-2bdb-484b-ba5e-c87d0a46a0db": [
+        {
+          "id": "aecb3cd6-5441-4b61-ad45-eba7558db12a",
+          "scope": "project",
+          "report": "/Users/gauravmongia/Desktop/Instagram Series/announcement-acrekey/.hyperframes/artifacts/checks/aecb3cd6-5441-4b61-ad45-eba7558db12a.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1795867920971,
+          "contentHash": "8684e37ce30a930c792ab2d1bb5dfc67f33000fe1720c45f997363dec4b88e02",
+          "revision": "ad83d7ab-2bdb-484b-ba5e-c87d0a46a0db",
+          "inputFingerprint": "6bd89484fa0bbea90ba7f058d2dde8fb18566c9b99bea407a2b45d3b5d817aaf",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
+    "unversioned": [
+      {
+        "id": "b3c5d308-e369-41ed-9a10-5636f007af47",
+        "scope": "project",
+        "report": "/Users/gauravmongia/Desktop/Instagram Series/announcement-acrekey/.hyperframes/artifacts/checks/b3c5d308-e369-41ed-9a10-5636f007af47.json",
+        "metadata": {
+          "ok": true,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1795867896404,
+        "contentHash": "1f20865f430697d04c46804da6fe93ce46d259d95d6ecbbbd97a9fe65c08d280",
+        "revision": null,
+        "inputFingerprint": "30e5b411e17a3d58cd229bed53d0ed76e6ada17e6e6512c9bcd53356db4dce33",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "059a98e4-a41c-4d72-8c17-03f35c5a0b14",
+      "completedAt": 1795867981002,
+      "output": "/Users/gauravmongia/Desktop/Instagram Series/announcement_acrekey.mp4",
+      "status": "completed",
+      "revision": "ad83d7ab-2bdb-484b-ba5e-c87d0a46a0db"
+    },
+    "retainedRevisions": [
+      "ad83d7ab-2bdb-484b-ba5e-c87d0a46a0db"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}

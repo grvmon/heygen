@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1080, height=1920">
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: 'Cormorant Garamond';
+        src: url('assets/brand-kit/bkit_c9b3d415b3/Cormorant-Garamond-700-font-1-woff2-abe816658119.woff2') format('woff2');
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'Josefin Sans';
+        src: url('assets/brand-kit/bkit_c9b3d415b3/Josefin-Sans-400-font-0-woff2-94970cbe38a0.woff2') format('woff2');
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'Josefin Sans';
+        src: url('assets/brand-kit/bkit_c9b3d415b3/Josefin-Sans-600-font-0-woff2-94970cbe38a0.woff2') format('woff2');
+        font-weight: 600;
+        font-style: normal;
+        font-display: swap;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #F7F3EC;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+      #root {
+        width: 1080px;
+        height: 1920px;
+        position: relative;
+        background: #F7F3EC;
+      }
+      #frozen-bg {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+        object-fit: cover;
+        z-index: 1;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="26.50" data-width="1080" data-height="1920">
+      <img id="frozen-bg" class="clip" src="assets/clean_bg.png" data-start="0" data-duration="26.50" data-track-index="0" style="position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;z-index:1;">
+
+      <!-- 7 Contiguous Sub-Compositions -->
+      <div id="host-scene-01" class="clip" data-composition-id="scene-01" data-composition-src="compositions/scene-01.html" data-start="0.00" data-duration="4.40" data-track-index="1" data-track-kind="graphics" style="position:absolute;inset:0;z-index:10;"></div>
+      <div id="host-scene-02" class="clip" data-composition-id="scene-02" data-composition-src="compositions/scene-02.html" data-start="4.40" data-duration="4.20" data-track-index="1" data-track-kind="graphics" style="position:absolute;inset:0;z-index:11;"></div>
+      <div id="host-scene-03" class="clip" data-composition-id="scene-03" data-composition-src="compositions/scene-03.html" data-start="8.60" data-duration="1.90" data-track-index="1" data-track-kind="graphics" style="position:absolute;inset:0;z-index:12;"></div>
+      <div id="host-scene-04" class="clip" data-composition-id="scene-04" data-composition-src="compositions/scene-04.html" data-start="10.50" data-duration="4.10" data-track-index="1" data-track-kind="graphics" style="position:absolute;inset:0;z-index:13;"></div>
+      <div id="host-scene-05" class="clip" data-composition-id="scene-05" data-composition-src="compositions/scene-05.html" data-start="14.60" data-duration="6.10" data-track-index="1" data-track-kind="graphics" style="position:absolute;inset:0;z-index:14;"></div>
+      <div id="host-scene-06" class="clip" data-composition-id="scene-06" data-composition-src="compositions/scene-06.html" data-start="20.70" data-duration="1.90" data-track-index="1" data-track-kind="graphics" style="position:absolute;inset:0;z-index:15;"></div>
+      <div id="host-scene-07" class="clip" data-composition-id="scene-07" data-composition-src="compositions/scene-07.html" data-start="22.60" data-duration="3.90" data-track-index="1" data-track-kind="graphics" style="position:absolute;inset:0;z-index:16;"></div>
+
+      <!-- Main Voiceover Audio -->
+      <audio id="vo-main" class="clip" src="assets/vo.mp3" data-start="0" data-duration="26.28" data-track-index="2"></audio>
+
+      <!-- Tactile Sound Effects (Paper slaps, marker scribbles, stamps) -->
+      <audio id="sfx-marker-1" class="clip" src="assets/sfx/sfx_marker.mp3" data-start="0.60" data-duration="0.36" data-volume="0.25" data-track-index="3"></audio>
+      <audio id="sfx-slap-1" class="clip" src="assets/sfx/sfx_slap.mp3" data-start="1.80" data-duration="0.18" data-volume="0.22" data-track-index="3"></audio>
+      
+      <audio id="sfx-slide-2" class="clip" src="assets/sfx/sfx_slide.mp3" data-start="4.60" data-duration="0.35" data-volume="0.26" data-track-index="3"></audio>
+      <audio id="sfx-marker-2" class="clip" src="assets/sfx/sfx_marker.mp3" data-start="6.50" data-duration="0.40" data-volume="0.24" data-track-index="3"></audio>
+
+      <audio id="sfx-slap-3" class="clip" src="assets/sfx/sfx_slap.mp3" data-start="8.65" data-duration="0.25" data-volume="0.32" data-track-index="3"></audio>
+
+      <audio id="sfx-slide-4" class="clip" src="assets/sfx/sfx_slide.mp3" data-start="10.60" data-duration="0.35" data-volume="0.28" data-track-index="3"></audio>
+      <audio id="sfx-type-4" class="clip" src="assets/sfx/sfx_type.mp3" data-start="12.20" data-duration="0.35" data-volume="0.22" data-track-index="3"></audio>
+
+      <audio id="sfx-slap-5a" class="clip" src="assets/sfx/sfx_slap.mp3" data-start="16.40" data-duration="0.20" data-volume="0.26" data-track-index="3"></audio>
+      <audio id="sfx-slap-5b" class="clip" src="assets/sfx/sfx_slap.mp3" data-start="17.60" data-duration="0.20" data-volume="0.26" data-track-index="3"></audio>
+      <audio id="sfx-slap-5c" class="clip" src="assets/sfx/sfx_slap.mp3" data-start="18.80" data-duration="0.20" data-volume="0.26" data-track-index="3"></audio>
+
+      <audio id="sfx-marker-6" class="clip" src="assets/sfx/sfx_marker.mp3" data-start="20.80" data-duration="0.40" data-volume="0.26" data-track-index="3"></audio>
+      <audio id="sfx-slap-6" class="clip" src="assets/sfx/sfx_slap.mp3" data-start="21.70" data-duration="0.20" data-volume="0.28" data-track-index="3"></audio>
+
+      <audio id="sfx-slide-7" class="clip" src="assets/sfx/sfx_slide.mp3" data-start="22.80" data-duration="0.35" data-volume="0.28" data-track-index="3"></audio>
+      <audio id="sfx-marker-7" class="clip" src="assets/sfx/sfx_marker.mp3" data-start="24.40" data-duration="0.40" data-volume="0.26" data-track-index="3"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ defaults: { ease: "power2.out", overwrite: "auto" }, paused: true });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
