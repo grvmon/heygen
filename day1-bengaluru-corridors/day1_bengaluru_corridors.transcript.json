@@ -1,0 +1,678 @@
+{
+  "audio": "day1_bengaluru_corridors.mp4",
+  "language": "en",
+  "words": [
+    {
+      "text": "Don't",
+      "start": 0.2,
+      "end": 0.44,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "buy",
+      "start": 0.52,
+      "end": 0.68,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "a",
+      "start": 0.74,
+      "end": 0.78,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "two-and-a-half",
+      "start": 0.9,
+      "end": 1.44,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "crore",
+      "start": 1.5,
+      "end": 1.72,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "Bengaluru",
+      "start": 1.84,
+      "end": 2.3,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "home",
+      "start": 2.36,
+      "end": 2.6,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "before",
+      "start": 2.78,
+      "end": 3.18,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "watching",
+      "start": 3.24,
+      "end": 3.54,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "this.",
+      "start": 3.6,
+      "end": 3.86,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "In",
+      "start": 4.58,
+      "end": 4.68,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "Whitefield,",
+      "start": 4.76,
+      "end": 5.3,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "you",
+      "start": 5.58,
+      "end": 5.64,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "get",
+      "start": 5.68,
+      "end": 5.78,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "around",
+      "start": 5.84,
+      "end": 6.1,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "eighteen",
+      "start": 6.28,
+      "end": 6.54,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "hundred",
+      "start": 6.6,
+      "end": 6.82,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "square",
+      "start": 6.9,
+      "end": 7.12,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "feet",
+      "start": 7.2,
+      "end": 7.4,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "and",
+      "start": 7.52,
+      "end": 7.66,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "strong",
+      "start": 7.84,
+      "end": 8.14,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "resale.",
+      "start": 8.2,
+      "end": 8.64,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "Beyond",
+      "start": 9.18,
+      "end": 9.5,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "Hope",
+      "start": 9.56,
+      "end": 9.78,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "Farm,",
+      "start": 9.92,
+      "end": 10.18,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "though,",
+      "start": 10.26,
+      "end": 10.5,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "a",
+      "start": 10.86,
+      "end": 10.88,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "lot",
+      "start": 11.08,
+      "end": 11.22,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "of",
+      "start": 11.26,
+      "end": 11.34,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "pockets",
+      "start": 11.42,
+      "end": 11.78,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "still",
+      "start": 11.92,
+      "end": 12.14,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "depend",
+      "start": 12.18,
+      "end": 12.48,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "on",
+      "start": 12.52,
+      "end": 12.62,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "summer",
+      "start": 12.7,
+      "end": 12.88,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "tankers.",
+      "start": 12.96,
+      "end": 13.44,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "Sarjapur,",
+      "start": 14.08,
+      "end": 14.56,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "you're",
+      "start": 15.04,
+      "end": 15.16,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "paying",
+      "start": 15.2,
+      "end": 15.4,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "up",
+      "start": 15.44,
+      "end": 15.52,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "to",
+      "start": 15.56,
+      "end": 15.66,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "fourteen",
+      "start": 15.8,
+      "end": 16.14,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "thousand",
+      "start": 16.26,
+      "end": 16.68,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "per",
+      "start": 16.74,
+      "end": 16.84,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "square",
+      "start": 16.9,
+      "end": 17.12,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "foot",
+      "start": 17.16,
+      "end": 17.3,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "today",
+      "start": 17.36,
+      "end": 17.62,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "for",
+      "start": 18.14,
+      "end": 18.22,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "a",
+      "start": 18.26,
+      "end": 18.32,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "metro",
+      "start": 18.38,
+      "end": 18.7,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "that's",
+      "start": 18.78,
+      "end": 19.08,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "five",
+      "start": 19.14,
+      "end": 19.4,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "years",
+      "start": 19.46,
+      "end": 19.68,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "away.",
+      "start": 19.74,
+      "end": 19.98,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "North",
+      "start": 20.64,
+      "end": 20.84,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "Bengaluru",
+      "start": 20.92,
+      "end": 21.38,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "gives",
+      "start": 21.48,
+      "end": 21.66,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "you",
+      "start": 21.72,
+      "end": 21.78,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "twenty-five",
+      "start": 21.92,
+      "end": 22.38,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "percent",
+      "start": 22.44,
+      "end": 22.76,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "more",
+      "start": 22.82,
+      "end": 22.98,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "space,",
+      "start": 23.12,
+      "end": 23.54,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "but",
+      "start": 23.86,
+      "end": 24.04,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "most",
+      "start": 24.24,
+      "end": 24.46,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "tech",
+      "start": 24.52,
+      "end": 24.68,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "tenants",
+      "start": 24.74,
+      "end": 25.06,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "still",
+      "start": 25.2,
+      "end": 25.4,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "prefer",
+      "start": 25.46,
+      "end": 25.74,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "Outer",
+      "start": 25.86,
+      "end": 26.06,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "Ring",
+      "start": 26.1,
+      "end": 26.22,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "Road.",
+      "start": 26.28,
+      "end": 26.5,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "In",
+      "start": 27,
+      "end": 27.1,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "South",
+      "start": 27.18,
+      "end": 27.38,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "Bengaluru,",
+      "start": 27.44,
+      "end": 27.92,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "you",
+      "start": 28.24,
+      "end": 28.3,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "get",
+      "start": 28.34,
+      "end": 28.5,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "Cauvery",
+      "start": 28.56,
+      "end": 28.92,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "water,",
+      "start": 29,
+      "end": 29.28,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "around",
+      "start": 29.6,
+      "end": 29.86,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "fourteen-fifty",
+      "start": 29.96,
+      "end": 30.56,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "square",
+      "start": 30.64,
+      "end": 30.86,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "feet,",
+      "start": 30.94,
+      "end": 31.12,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "and",
+      "start": 31.46,
+      "end": 31.62,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "steady",
+      "start": 31.8,
+      "end": 32.06,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "resale.",
+      "start": 32.119,
+      "end": 32.56,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "East",
+      "start": 33.24,
+      "end": 33.56,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "for",
+      "start": 33.8,
+      "end": 33.92,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "rental",
+      "start": 33.98,
+      "end": 34.28,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "yield,",
+      "start": 34.34,
+      "end": 34.62,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "North",
+      "start": 35.24,
+      "end": 35.58,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "for",
+      "start": 35.88,
+      "end": 35.96,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "space,",
+      "start": 36.06,
+      "end": 36.46,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "South",
+      "start": 37.08,
+      "end": 37.44,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "for",
+      "start": 37.8,
+      "end": 37.9,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "peace",
+      "start": 38.02,
+      "end": 38.22,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "of",
+      "start": 38.28,
+      "end": 38.38,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "mind.",
+      "start": 38.44,
+      "end": 38.76,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "Follow",
+      "start": 39.38,
+      "end": 39.64,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "for",
+      "start": 39.72,
+      "end": 39.82,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "day",
+      "start": 39.88,
+      "end": 40,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "two.",
+      "start": 40.1,
+      "end": 40.28,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "We'll",
+      "start": 40.78,
+      "end": 40.92,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "look",
+      "start": 40.94,
+      "end": 41.08,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "at",
+      "start": 41.1,
+      "end": 41.22,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "what",
+      "start": 41.26,
+      "end": 41.5,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "two",
+      "start": 41.54,
+      "end": 41.66,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "and",
+      "start": 41.7,
+      "end": 41.78,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "a",
+      "start": 41.82,
+      "end": 41.86,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "half",
+      "start": 41.9,
+      "end": 42.1,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "crore",
+      "start": 42.18,
+      "end": 42.6,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "actually",
+      "start": 42.7,
+      "end": 43.1,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "buys",
+      "start": 43.16,
+      "end": 43.4,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "you.",
+      "start": 43.46,
+      "end": 43.6,
+      "speaker": "speaker_0"
+    }
+  ]
+}
