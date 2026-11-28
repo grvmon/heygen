@@ -1,0 +1,255 @@
+<template>
+  <style>
+  @font-face {
+    font-family: 'Cormorant Garamond';
+    src: url('assets/brand-kit/bkit_c9b3d415b3/Cormorant-Garamond-700-font-1-woff2-abe816658119.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Josefin Sans';
+    src: url('assets/brand-kit/bkit_c9b3d415b3/Josefin-Sans-400-font-0-woff2-94970cbe38a0.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Josefin Sans';
+    src: url('assets/brand-kit/bkit_c9b3d415b3/Josefin-Sans-600-font-0-woff2-94970cbe38a0.woff2') format('woff2');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  :root {
+    --obsidian-black: #2B2D31;
+    --titanium-frost: #FAFAFA;
+    --brand-light: #FFFFFF;
+    --cta-gradient: linear-gradient(135deg, #844222 0%, #804526 100%);
+    --primary-copper: linear-gradient(135deg, #E88D67 0%, #9E3F23 100%);
+    --text-copper-aaa: #804526;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  #root {
+    width: 1080px;
+    height: 1920px;
+    position: relative;
+    overflow: hidden;
+    background: transparent;
+    font-family: 'Josefin Sans', sans-serif;
+    pointer-events: none;
+  }
+
+  .vox-hero-stack {
+    position: absolute;
+    top: 300px;
+    left: 112px;
+    right: 56px;
+    z-index: 28;
+  }
+  .series-badge-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding-right: 52px;
+    margin-bottom: 18px;
+  }
+  .day-badge {
+    display: inline-block;
+    background: var(--cta-gradient);
+    color: var(--brand-light);
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 36px;
+    font-weight: 600;
+    letter-spacing: 2.2px;
+    line-height: 1.1;
+    text-transform: uppercase;
+    padding: 13px 26px 10px;
+    border: 3px solid var(--obsidian-black);
+    box-shadow: 5px 5px 0 var(--obsidian-black);
+    transform: rotate(-1deg);
+  }
+  .label-maker-strip {
+    display: inline-flex;
+    align-items: center;
+    background: var(--obsidian-black);
+    color: #FFFFFF;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 42px;
+    font-weight: 400;
+    letter-spacing: 4.2px;
+    text-transform: none;
+    padding: 18px 34px 15px;
+    box-shadow: 0 4px 12px rgba(43, 45, 49, 0.22);
+    transform: rotate(0.6deg);
+  }
+
+  .hero-box {
+    display: inline-block;
+    position: relative;
+    padding: 10px 26px 12px;
+    filter: drop-shadow(0 6px 12px rgba(43, 45, 49, 0.20));
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: -0.4px;
+  }
+  .hero-box-bg {
+    position: absolute;
+    inset: 0;
+    filter: url(#torn-paper-edge);
+    z-index: 0;
+  }
+  .hero-box span {
+    position: relative;
+    z-index: 2;
+  }
+  .hero-box.grid-paper {
+    font-size: 52px;
+    color: var(--obsidian-black);
+    margin-bottom: -4px;
+    z-index: 3;
+  }
+  .hero-box.grid-paper .hero-box-bg {
+    background-color: var(--titanium-frost);
+    background-image:
+      linear-gradient(rgba(85, 85, 90, 0.12) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(85, 85, 90, 0.12) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+  .hero-box.copper-box {
+    font-size: 62px;
+    color: var(--brand-light);
+    text-shadow: 0 1px 3px rgba(43, 45, 49, 0.45);
+    margin-left: 36px;
+    margin-bottom: -4px;
+    z-index: 4;
+  }
+  .hero-box.copper-box .hero-box-bg {
+    background: var(--primary-copper);
+  }
+  .hero-box.obsidian-box {
+    font-size: 48px;
+    color: var(--brand-light);
+    margin-left: 10px;
+    z-index: 2;
+  }
+  .hero-box.obsidian-box .hero-box-bg {
+    background: var(--obsidian-black);
+  }
+
+  .vox-icon-stage {
+    position: absolute;
+    left: 32px;
+    right: 32px;
+    top: 655px;
+    height: 540px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+  }
+  .vox-icon-img {
+    position: relative;
+    z-index: 2;
+    display: block;
+    width: 94%;
+    height: 94%;
+    object-fit: contain;
+    filter: drop-shadow(4px 8px 0 rgba(43, 45, 49, 0.18));
+  }
+
+  .vox-stat-row {
+    position: absolute;
+    left: 112px;
+    right: 56px;
+    top: 1295px;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    z-index: 28;
+  }
+  .paper-note {
+    position: relative;
+    display: inline-block;
+    padding: 15px 28px 13px;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: var(--obsidian-black);
+    filter: drop-shadow(0 4px 10px rgba(43, 45, 49, 0.16));
+  }
+  .paper-note-bg {
+    position: absolute;
+    inset: 0;
+    background: var(--titanium-frost);
+    filter: url(#torn-paper-edge);
+    z-index: 0;
+  }
+  .paper-note.obsidian {
+    color: var(--brand-light);
+  }
+  .paper-note.obsidian .paper-note-bg {
+    background: var(--obsidian-black);
+  }
+  .paper-note span {
+    position: relative;
+    z-index: 1;
+  }
+  </style>
+  <svg data-hf-id="hf-9nk2" width="0" height="0" style="position:absolute;pointer-events:none;">
+    <defs data-hf-id="hf-mh0t">
+      <filter data-hf-id="hf-daav" id="torn-paper-edge" x="-5%" y="-10%" width="110%" height="120%">
+        <feTurbulence data-hf-id="hf-jmmj" type="fractalNoise" baseFrequency="0.055" numOctaves="4" seed="7" result="noise" />
+        <feDisplacementMap data-hf-id="hf-9dhp" in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+  <div data-hf-id="hf-68yn" id="root" data-composition-id="scene-03" data-start="0" data-duration="4.95" data-width="1080" data-height="1920">
+    <div data-hf-id="hf-88re" id="scene-03-icon" class="clip vox-icon-stage" data-start="0" data-duration="4.95" data-track-index="0">
+      <img data-hf-id="hf-qz30" class="vox-icon-img" src="assets/icons/icon_s3_tanker.png" alt="" />
+    </div>
+
+    <div data-hf-id="hf-82zz" id="scene-03-hdr" class="clip vox-hero-stack" data-start="0" data-duration="4.95" data-track-index="1">
+      <div data-hf-id="hf-id5z" id="scene-03-tag" class="series-badge-row">
+        <div data-hf-id="hf-xfcu"></div>
+        <div data-hf-id="hf-uq6k" class="label-maker-strip"><span data-hf-id="hf-gkph">acre&amp;key</span></div>
+      </div>
+      <div data-hf-id="hf-yeow"><div data-hf-id="hf-o1s9" id="scene-03-b1" class="hero-box grid-paper"><div data-hf-id="hf-w9qg" class="hero-box-bg"></div><span data-hf-id="hf-75gs">Beyond Hope Farm</span></div></div>
+      <div data-hf-id="hf-y7yw"><div data-hf-id="hf-f26g" id="scene-03-b2" class="hero-box copper-box"><div data-hf-id="hf-tl8g" class="hero-box-bg"></div><span data-hf-id="hf-qbog">Summer Tankers.</span></div></div>
+    </div>
+
+    <div data-hf-id="hf-p5rt" id="scene-03-stats" class="clip vox-stat-row" data-start="0" data-duration="4.95" data-track-index="2">
+      <div data-hf-id="hf-g391" id="s3-note-2" class="hero-box obsidian-box"><div data-hf-id="hf-9tp9" class="hero-box-bg"></div><span data-hf-id="hf-0mao">Borewell Dependent</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ defaults: { ease: "steps(3)", overwrite: "auto" }, paused: true });
+    // VO: "Beyond Hope Farm, though..." (0.38s–1.70s)
+    tl.fromTo("#scene-03-b1", { x: -32, y: 8, scale: 1.05, rotation: -3.0, opacity: 0 }, { x: 0, y: 0, scale: 1.0, rotation: -1.5, opacity: 1, duration: 0.30, ease: "steps(4)" }, 0.05);
+    tl.fromTo("#scene-03-b2", { x: 32, y: 8, scale: 1.06, rotation: 2.6, opacity: 0 }, { x: 0, y: 0, scale: 1.0, rotation: 1.1, opacity: 1, duration: 0.32, ease: "back.out(1.35)" }, 0.15);
+
+    // Tanker catches Scene 2 whip-left from right, pushes in, then sweeps up into Scene 4
+    tl.fromTo("#scene-03-icon .vox-icon-img", { scale: 0.94, rotation: -2.0, opacity: 0, x: 56 }, { scale: 1.10, rotation: -2.0, opacity: 1, x: 0, duration: 0.38, ease: "steps(4)" }, 0.00);
+    tl.to("#scene-03-icon .vox-icon-img", { scale: 1.16, duration: 4.15, ease: "none" }, 0.45);
+
+    // 2.60s: VO "a lot of pockets still depend..." -> slap Borewell Dependent
+    tl.fromTo("#s3-note-2", { opacity: 0, y: 18, scale: 1.12, rotation: -0.8 }, { opacity: 1, y: 0, scale: 1.0, rotation: -0.8, duration: 0.28, ease: "back.out(1.4)" }, 2.60);
+
+    // 3.90s: VO "...on summer tankers." -> punch Summer Tankers.
+    tl.to("#scene-03-b2", { scale: 1.07, duration: 0.20, ease: "power2.out" }, 3.88);
+    tl.to("#scene-03-b2", { scale: 1.0, duration: 0.26, ease: "power2.inOut" }, 4.10);
+
+    // Sweep-up exit into Scene 4
+    tl.to("#scene-03-icon .vox-icon-img", { y: -48, opacity: 0, duration: 0.25, ease: "power3.in" }, 4.68);
+    tl.to(["#scene-03-b1", "#scene-03-b2", "#s3-note-2"], { y: -32, opacity: 0, duration: 0.23, ease: "power3.in" }, 4.70);
+
+    window.__timelines["scene-03"] = tl;
+    tl.seek(0);
+  </script>
+</template>

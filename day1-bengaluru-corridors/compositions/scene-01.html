@@ -1,0 +1,466 @@
+<template>
+  <style>
+  @font-face {
+    font-family: 'Cormorant Garamond';
+    src: url('assets/brand-kit/bkit_c9b3d415b3/Cormorant-Garamond-700-font-1-woff2-abe816658119.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Josefin Sans';
+    src: url('assets/brand-kit/bkit_c9b3d415b3/Josefin-Sans-400-font-0-woff2-94970cbe38a0.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Josefin Sans';
+    src: url('assets/brand-kit/bkit_c9b3d415b3/Josefin-Sans-600-font-0-woff2-94970cbe38a0.woff2') format('woff2');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  :root {
+    --obsidian-black: #2B2D31;
+    --titanium-frost: #FAFAFA;
+    --brand-light: #FFFFFF;
+    --cta-gradient: linear-gradient(135deg, #E88D67 0%, #9E3F23 100%);
+    --badge-copper-aaa: linear-gradient(135deg, #844222 0%, #804526 100%);
+    --text-copper-aaa: #804526;
+    --copper-accent-2: #844222;
+    --neutral-grey: #55555A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  #root {
+    width: 1080px;
+    height: 1920px;
+    position: relative;
+    overflow: hidden;
+    background: transparent;
+    font-family: 'Josefin Sans', sans-serif;
+    pointer-events: none;
+  }
+
+  /* ── STACKED 3-BOX VOX HERO HEADLINE (AcreNKey Styleguide + 7AAA) ── */
+  .vox-hero-stack {
+    position: absolute;
+    top: 300px;
+    left: 112px;
+    right: 56px;
+    z-index: 28;
+  }
+  .hero-box {
+    display: inline-block;
+    position: relative;
+    padding: 10px 26px 12px;
+    filter: drop-shadow(0 6px 12px rgba(43, 45, 49, 0.20));
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: -0.4px;
+  }
+  .hero-box-bg {
+    position: absolute;
+    inset: 0;
+    filter: url(#torn-paper-edge);
+    z-index: 0;
+  }
+  .hero-box span {
+    position: relative;
+    z-index: 2;
+  }
+  /* Box 1: Titanium Frost graph-grid paper (13.2:1 AAA) */
+  .hero-box.grid-paper {
+    font-size: 52px;
+    color: var(--obsidian-black);
+    margin-bottom: -4px;
+    z-index: 3;
+  }
+  .hero-box.grid-paper .hero-box-bg {
+    background-color: var(--titanium-frost);
+    background-image:
+      linear-gradient(rgba(85, 85, 90, 0.12) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(85, 85, 90, 0.12) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+  /* Box 2: Primary Copper CTA gradient cutout */
+  .hero-box.copper-box {
+    font-size: 62px;
+    color: var(--brand-light);
+    text-shadow: 0 1px 3px rgba(43, 45, 49, 0.45);
+    margin-left: 36px;
+    margin-bottom: -4px;
+    z-index: 4;
+  }
+  .hero-box.copper-box .hero-box-bg {
+    background: var(--cta-gradient);
+  }
+  /* Box 3: Obsidian Black cutout (13.8:1 AAA) */
+  .hero-box.obsidian-box {
+    font-size: 48px;
+    color: var(--brand-light);
+    margin-left: 10px;
+    z-index: 2;
+  }
+  .hero-box.obsidian-box .hero-box-bg {
+    background: var(--obsidian-black);
+  }
+  /* Label-maker sub-strip & prominent Day 1/30 badge */
+  .series-badge-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding-right: 52px;
+    margin-bottom: 18px;
+  }
+  .day-badge {
+    display: inline-block;
+    background: var(--badge-copper-aaa);
+    color: var(--brand-light);
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 36px;
+    font-weight: 600;
+    letter-spacing: 2.2px;
+    line-height: 1.1;
+    text-transform: uppercase;
+    padding: 13px 26px 10px;
+    border: 3px solid var(--obsidian-black);
+    box-shadow: 5px 5px 0 var(--obsidian-black);
+  }
+  .label-maker-strip {
+    display: inline-flex;
+    align-items: center;
+    background: var(--obsidian-black);
+    color: #FFFFFF;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 42px;
+    font-weight: 400;
+    letter-spacing: 4.2px;
+    text-transform: none;
+    padding: 18px 34px 15px;
+    box-shadow: 0 4px 12px rgba(43, 45, 49, 0.22);
+  }
+
+  /* ── ICON: centered, larger hero map stage ── */
+  .vox-icon-stage {
+    position: absolute;
+    left: 32px;
+    right: 32px;
+    top: 640px;
+    height: 540px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+  }
+  .vox-footer-stack {
+    position: absolute;
+    top: 1268px;
+    left: 112px;
+    z-index: 28;
+  }
+  .map-camera {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform-origin: center center;
+  }
+  .vox-icon-img {
+    position: relative;
+    z-index: 2;
+    display: block;
+    width: 94%;
+    height: 94%;
+    object-fit: contain;
+    filter: drop-shadow(4px 8px 0 rgba(43, 45, 49, 0.18));
+  }
+
+  /* ── MAP LABELS: Titanium Frost paper-tape strips (13.2:1 AAA) ── */
+  .map-label {
+    position: absolute;
+    z-index: 20;
+    background: var(--titanium-frost);
+    border-left: 6px solid var(--text-copper-aaa);
+    color: var(--obsidian-black);
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 25px;
+    font-weight: 600;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    padding: 10px 20px 8px;
+    box-shadow: 3px 5px 12px rgba(43, 45, 49, 0.22);
+  }
+
+  /* ── HALFTONE DOT CIRCLE ACCENT ── */
+  .halftone-circle {
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    background-image: radial-gradient(rgba(128, 69, 38, 0.28) 2.5px, transparent 2.5px);
+    background-size: 14px 14px;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* ── STAT STRIP: Obsidian + Titanium Frost Torn Paper Notes (AAA) ── */
+  .vox-stat-row {
+    position: absolute;
+    left: 56px;
+    right: 56px;
+    top: 1135px;
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    z-index: 28;
+  }
+  .paper-note {
+    position: relative;
+    display: inline-block;
+    padding: 14px 26px 13px;
+    font-family: 'Space Mono', monospace;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--neutral-grey);
+    filter: drop-shadow(0 4px 10px rgba(43, 45, 49, 0.14));
+  }
+  .paper-note-bg {
+    position: absolute;
+    inset: 0;
+    background: var(--titanium-frost);
+    filter: url(#torn-paper-edge);
+    z-index: 0;
+  }
+  .paper-note.obsidian {
+    color: var(--titanium-frost);
+  }
+  .paper-note.obsidian .paper-note-bg {
+    background: var(--obsidian-black);
+  }
+  .paper-note span {
+    position: relative;
+    z-index: 1;
+  }
+  .vox-stat {
+    display: inline-block;
+    background: var(--obsidian-black);
+    color: var(--titanium-frost);
+    font-family: 'Space Mono', monospace;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 12px 24px 11px;
+    box-shadow: 3px 4px 0 rgba(43, 45, 49, 0.18);
+  }
+  .vox-cta {
+    display: inline-block;
+    background: var(--cta-gradient);
+    color: var(--titanium-frost);
+    text-shadow: 0 1px 2px rgba(43, 45, 49, 0.35);
+    font-family: 'Space Mono', monospace;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 16px 32px 15px;
+    box-shadow: 0 6px 18px rgba(43, 45, 49, 0.22);
+  }
+
+  /* ── VOX DATA SPOTLIGHT CARDS (Torn Titanium Frost Sheet) ── */
+  .vox-chart-card {
+    position: absolute;
+    left: 56px;
+    right: 56px;
+    top: 1125px;
+    z-index: 28;
+    padding: 24px 32px 26px;
+    filter: drop-shadow(0 8px 16px rgba(43, 45, 49, 0.16));
+  }
+  .vox-chart-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, #FAFAFA 0%, #EFEFEF 100%);
+    filter: url(#torn-paper-edge);
+    z-index: 0;
+  }
+  .vox-chart-inner {
+    position: relative;
+    z-index: 2;
+  }
+  .chart-kicker {
+    font-family: 'Space Mono', monospace;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: var(--text-copper-aaa);
+    margin-bottom: 14px;
+  }
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 10px;
+  }
+  .bar-row:last-child { margin-bottom: 0; }
+  .bar-lbl {
+    width: 170px;
+    font-family: 'Space Mono', monospace;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--obsidian-black);
+  }
+  .bar-track {
+    flex: 1;
+    height: 24px;
+    background: rgba(43, 45, 49, 0.10);
+    position: relative;
+  }
+  .bar-fill {
+    height: 100%;
+    background: var(--neutral-grey);
+    transform-origin: left center;
+  }
+  .bar-fill.lead {
+    background: var(--obsidian-black);
+  }
+  .bar-val {
+    width: 145px;
+    text-align: right;
+    font-family: 'Space Mono', monospace;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-copper-aaa);
+  }
+
+  /* ── RESEARCH BOARD CARDS (Scene 10) ── */
+  .board-card {
+    position: relative;
+    width: 660px;
+    padding: 22px 30px;
+    filter: drop-shadow(0 6px 14px rgba(43, 45, 49, 0.16));
+  }
+  .board-card-bg {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, #FAFAFA 0%, #EFEFEF 100%);
+    filter: url(#torn-paper-edge);
+    z-index: 0;
+  }
+  .board-tape {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-1.5deg);
+    width: 110px;
+    height: 24px;
+    background: rgba(232, 141, 103, 0.42);
+    border-left: 2px dashed rgba(128, 69, 38, 0.3);
+    border-right: 2px dashed rgba(128, 69, 38, 0.3);
+    z-index: 3;
+  }
+  .board-inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .board-kicker {
+    font-family: 'Space Mono', monospace;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--text-copper-aaa);
+  }
+  .board-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--obsidian-black);
+  }
+</style>
+  <svg data-hf-id="hf-9nk2" width="0" height="0" style="position:absolute;pointer-events:none;">
+    <defs data-hf-id="hf-mh0t">
+      <filter data-hf-id="hf-daav" id="torn-paper-edge" x="-5%" y="-10%" width="110%" height="120%">
+        <feTurbulence data-hf-id="hf-jmmj" type="fractalNoise" baseFrequency="0.055" numOctaves="4" seed="7" result="noise" />
+        <feDisplacementMap data-hf-id="hf-9dhp" in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+  <div data-hf-id="hf-buid" id="root" data-composition-id="scene-01" data-start="0" data-duration="4.20" data-width="1080" data-height="1920">
+    
+        <div data-hf-id="hf-ffes" id="scene-01-icon" class="clip vox-icon-stage" data-start="0" data-duration="4.20" data-track-index="0">
+          <div data-hf-id="hf-m2az" id="s1-map-camera" class="map-camera">
+            <img data-hf-id="hf-hid0" class="vox-icon-img" src="assets/icons/icon_s1_islands.png" alt="" />
+            <div data-hf-id="hf-3xc7" id="lbl-whitefield" class="map-label" style="top:110px; left:195px;">WHITEFIELD</div>
+            <div data-hf-id="hf-7lqq" id="lbl-sarjapur" class="map-label" style="top:110px; right:195px;">SARJAPUR</div>
+            <div data-hf-id="hf-ndmf" id="lbl-north" class="map-label" style="bottom:115px; left:225px;">NORTH</div>
+            <div data-hf-id="hf-vwuc" id="lbl-south" class="map-label" style="bottom:115px; right:225px;">SOUTH</div>
+          </div>
+        </div>
+        
+    <div data-hf-id="hf-68ud" id="scene-01-hdr" class="clip vox-hero-stack" data-start="0" data-duration="4.20" data-track-index="1">
+      <div data-hf-id="hf-2ex1" id="scene-01-tag" class="series-badge-row">
+        <div data-hf-id="hf-ruhx" class="day-badge">DAY 1/30</div>
+        <div data-hf-id="hf-uq6k" class="label-maker-strip">
+          <span data-hf-id="hf-agc5">acre&key</span>
+        </div>
+      </div>
+      <div data-hf-id="hf-yeow"><div data-hf-id="hf-2lob" id="scene-01-b1" class="hero-box grid-paper"><div data-hf-id="hf-w9qg" class="hero-box-bg"></div><span data-hf-id="hf-bida">4 Corridors.</span></div></div>
+      <div data-hf-id="hf-y7yw"><div data-hf-id="hf-djte" id="scene-01-b2" class="hero-box copper-box"><div data-hf-id="hf-tl8g" class="hero-box-bg"></div><span data-hf-id="hf-2rqa">₹2.5 Cr.</span></div></div>
+    </div>
+
+    <div data-hf-id="hf-x11t" id="scene-01-footer" class="clip vox-footer-stack" data-start="0" data-duration="4.20" data-track-index="2">
+      <div data-hf-id="hf-lr2b" id="scene-01-b3" class="hero-box obsidian-box"><div data-hf-id="hf-sebd" class="hero-box-bg"></div><span data-hf-id="hf-2ass">Different Realities.</span></div>
+    </div>
+    
+  </div>
+  <script>
+    const tl = gsap.timeline({ defaults: { ease: "steps(3)", overwrite: "auto" }, paused: true });
+    // 0.00s: Full static cover frame visible immediately (zero blank frame on Instagram Reels)
+    gsap.set(".day-badge", { y: 0, scale: 1.0, rotation: -1.0, opacity: 1 });
+    gsap.set(".label-maker-strip", { y: 0, scale: 1.0, rotation: 0.6, opacity: 1 });
+    gsap.set("#scene-01-b1", { x: 0, y: 0, scale: 1.0, rotation: -1.5, opacity: 1 });
+    gsap.set("#scene-01-b2", { x: 0, y: 0, scale: 1.0, rotation: 1.1, opacity: 1 });
+    gsap.set("#scene-01-b3", { x: 0, y: 0, scale: 1.0, rotation: -0.8, opacity: 1 });
+    gsap.set("#scene-01-icon .vox-icon-img", { scale: 1.0, opacity: 1, y: 0 });
+    gsap.set("#lbl-whitefield", { opacity: 1, scale: 1.0, rotation: -1.5, y: 0 });
+    gsap.set("#lbl-sarjapur", { opacity: 1, scale: 1.0, rotation: 1.2, y: 0 });
+    gsap.set("#lbl-north", { opacity: 1, scale: 1.0, rotation: 0.8, y: 0 });
+    gsap.set("#lbl-south", { opacity: 1, scale: 1.0, rotation: -1.0, y: 0 });
+    gsap.set("#s1-map-camera", { scale: 1.10, x: 0, y: 0 });
+
+    // 0.90s–1.75s: VO hits "two and a half crore" -> punch ₹2.5 Cr. & ink-draw underline
+    tl.to("#scene-01-b2", { scale: 1.07, duration: 0.22, ease: "power2.out" }, 0.92);
+    tl.to("#scene-01-b2", { scale: 1.0, duration: 0.32, ease: "power2.inOut" }, 1.16);
+
+    // 1.82s–2.65s: Centered gentle zoom only (NO left-to-right x/y pan so all 4 corridors stay visible)
+    tl.fromTo("#s1-map-camera", { scale: 1.10, x: 0, y: 0 }, { scale: 1.17, x: 0, y: 0, duration: 1.40, ease: "power2.inOut" }, 1.82);
+    tl.to("#lbl-whitefield", { scale: 1.11, duration: 0.14, ease: "power2.out" }, 1.86);
+    tl.to("#lbl-whitefield", { scale: 1.0, duration: 0.18, ease: "power2.inOut" }, 2.00);
+    tl.to("#lbl-sarjapur", { scale: 1.11, duration: 0.14, ease: "power2.out" }, 2.04);
+    tl.to("#lbl-sarjapur", { scale: 1.0, duration: 0.18, ease: "power2.inOut" }, 2.18);
+    tl.to("#lbl-north", { scale: 1.11, duration: 0.14, ease: "power2.out" }, 2.22);
+    tl.to("#lbl-north", { scale: 1.0, duration: 0.18, ease: "power2.inOut" }, 2.36);
+    tl.to("#lbl-south", { scale: 1.11, duration: 0.14, ease: "power2.out" }, 2.40);
+    tl.to("#lbl-south", { scale: 1.0, duration: 0.18, ease: "power2.inOut" }, 2.54);
+
+    // 3.96s: Clean fade out into Scene 2 (DAY 1/30 & acre&key stay locked)
+    tl.to(["#scene-01-icon .vox-icon-img", "#lbl-whitefield", "#lbl-sarjapur", "#lbl-north", "#lbl-south"], { opacity: 0, duration: 0.22, ease: "power2.in" }, 3.96);
+    tl.to(["#scene-01-b1", "#scene-01-b2", "#scene-01-b3"], { y: -22, opacity: 0, duration: 0.22, ease: "power3.in" }, 3.96);
+
+    window.__timelines["scene-01"] = tl;
+    tl.seek(0);
+  </script>
+</template>

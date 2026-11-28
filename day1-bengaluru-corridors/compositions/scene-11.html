@@ -1,0 +1,254 @@
+<template>
+  <style>
+  @font-face {
+    font-family: 'Cormorant Garamond';
+    src: url('assets/brand-kit/bkit_c9b3d415b3/Cormorant-Garamond-700-font-1-woff2-abe816658119.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Josefin Sans';
+    src: url('assets/brand-kit/bkit_c9b3d415b3/Josefin-Sans-400-font-0-woff2-94970cbe38a0.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Josefin Sans';
+    src: url('assets/brand-kit/bkit_c9b3d415b3/Josefin-Sans-600-font-0-woff2-94970cbe38a0.woff2') format('woff2');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  :root {
+    --obsidian-black: #2B2D31;
+    --titanium-frost: #FAFAFA;
+    --brand-light: #FFFFFF;
+    --cta-gradient: linear-gradient(135deg, #844222 0%, #804526 100%);
+    --primary-copper: linear-gradient(135deg, #E88D67 0%, #9E3F23 100%);
+    --text-copper-aaa: #804526;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  #root {
+    width: 1080px;
+    height: 1920px;
+    position: relative;
+    overflow: hidden;
+    background: transparent;
+    font-family: 'Josefin Sans', sans-serif;
+    pointer-events: none;
+  }
+
+  .vox-hero-stack {
+    position: absolute;
+    top: 300px;
+    left: 112px;
+    right: 56px;
+    z-index: 28;
+  }
+  .series-badge-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding-right: 52px;
+    margin-bottom: 18px;
+  }
+  .day-badge {
+    display: inline-block;
+    background: var(--cta-gradient);
+    color: var(--brand-light);
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 36px;
+    font-weight: 600;
+    letter-spacing: 2.2px;
+    line-height: 1.1;
+    text-transform: uppercase;
+    padding: 13px 26px 10px;
+    border: 3px solid var(--obsidian-black);
+    box-shadow: 5px 5px 0 var(--obsidian-black);
+    transform: rotate(-1deg);
+  }
+  .label-maker-strip {
+    display: inline-flex;
+    align-items: center;
+    background: var(--obsidian-black);
+    color: #FFFFFF;
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 42px;
+    font-weight: 400;
+    letter-spacing: 4.2px;
+    text-transform: none;
+    padding: 18px 34px 15px;
+    box-shadow: 0 4px 12px rgba(43, 45, 49, 0.22);
+    transform: rotate(0.6deg);
+  }
+
+  .hero-box {
+    display: inline-block;
+    position: relative;
+    padding: 10px 26px 12px;
+    filter: drop-shadow(0 6px 12px rgba(43, 45, 49, 0.20));
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 700;
+    line-height: 1.04;
+    letter-spacing: -0.4px;
+  }
+  .hero-box-bg {
+    position: absolute;
+    inset: 0;
+    filter: url(#torn-paper-edge);
+    z-index: 0;
+  }
+  .hero-box span {
+    position: relative;
+    z-index: 2;
+  }
+  .hero-box.grid-paper {
+    font-size: 52px;
+    color: var(--obsidian-black);
+    margin-bottom: -4px;
+    z-index: 3;
+  }
+  .hero-box.grid-paper .hero-box-bg {
+    background-color: var(--titanium-frost);
+    background-image:
+      linear-gradient(rgba(85, 85, 90, 0.12) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(85, 85, 90, 0.12) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+  .hero-box.copper-box {
+    font-size: 62px;
+    color: var(--brand-light);
+    text-shadow: 0 1px 3px rgba(43, 45, 49, 0.45);
+    margin-left: 36px;
+    margin-bottom: -4px;
+    z-index: 4;
+  }
+  .hero-box.copper-box .hero-box-bg {
+    background: var(--primary-copper);
+  }
+  .hero-box.obsidian-box {
+    font-size: 48px;
+    color: var(--brand-light);
+    margin-left: 10px;
+    z-index: 2;
+  }
+  .hero-box.obsidian-box .hero-box-bg {
+    background: var(--obsidian-black);
+  }
+
+  .vox-icon-stage {
+    position: absolute;
+    left: 32px;
+    right: 32px;
+    top: 655px;
+    height: 540px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+  }
+  .vox-icon-img {
+    position: relative;
+    z-index: 2;
+    display: block;
+    width: 94%;
+    height: 94%;
+    object-fit: contain;
+    filter: drop-shadow(4px 8px 0 rgba(43, 45, 49, 0.18));
+  }
+  .halftone-circle {
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    background-image: radial-gradient(rgba(128, 69, 38, 0.26) 2.5px, transparent 2.5px);
+    background-size: 14px 14px;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .vox-cta {
+    display: inline-block;
+    background: var(--cta-gradient);
+    color: var(--brand-light);
+    font-family: 'Josefin Sans', sans-serif;
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 16px 34px 14px;
+    border: 3px solid var(--obsidian-black);
+    box-shadow: 5px 5px 0 var(--obsidian-black);
+  }
+  </style>
+  <svg data-hf-id="hf-9nk2" width="0" height="0" style="position:absolute;pointer-events:none;">
+    <defs data-hf-id="hf-mh0t">
+      <filter data-hf-id="hf-daav" id="torn-paper-edge" x="-5%" y="-10%" width="110%" height="120%">
+        <feTurbulence data-hf-id="hf-jmmj" type="fractalNoise" baseFrequency="0.055" numOctaves="4" seed="7" result="noise" />
+        <feDisplacementMap data-hf-id="hf-9dhp" in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+  <div data-hf-id="hf-2yox" id="root" data-composition-id="scene-11" data-start="0" data-duration="5.00" data-width="1080" data-height="1920">
+    <div data-hf-id="hf-3x1z" id="scene-11-center" class="clip" data-start="0" data-duration="5.00" data-track-index="1"
+         style="position:absolute;left:80px;right:80px;top:560px;z-index:28;display:flex;flex-direction:column;align-items:center;text-align:center;">
+      <div data-hf-id="hf-uq6k" id="s11-logo" class="label-maker-strip" style="font-size:55px;letter-spacing:5.5px;padding:24px 44px 20px;margin-bottom:54px;">
+        <span data-hf-id="hf-gkph">acre&amp;key</span>
+      </div>
+
+      <div data-hf-id="hf-yeow"><div data-hf-id="hf-m6qa" id="scene-11-b1" class="hero-box grid-paper"><div data-hf-id="hf-w9qg" class="hero-box-bg"></div><span data-hf-id="hf-vp7f">What ₹2.5 Cr</span></div></div>
+      <div data-hf-id="hf-y7yw"><div data-hf-id="hf-t1sj" id="scene-11-b2" class="hero-box copper-box" style="margin-left:0;"><div data-hf-id="hf-tl8g" class="hero-box-bg"></div><span data-hf-id="hf-kxyw">Actually Buys You</span></div></div>
+
+      <div data-hf-id="hf-r7tu" id="endslate-box" style="margin-top:46px;display:flex;flex-direction:column;align-items:center;">
+        <svg data-hf-id="hf-35sn" viewBox="0 0 200 84" style="width:200px;height:76px;pointer-events:none;margin-bottom:10px;">
+          <defs data-hf-id="hf-s11df">
+            <mask data-hf-id="hf-s11mk" id="s11-arrow-mask"><path data-hf-id="hf-s11mp" id="s11-arrow-mask-path" d="M 100 4 Q 118 40 100 72" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-dasharray="160" stroke-dashoffset="160" stroke-linecap="round" /></mask>
+          </defs>
+          <path data-hf-id="hf-lxyq" id="s11-arrow" d="M 100 4 Q 118 40 100 72" fill="none" stroke="#804526" stroke-width="4" stroke-dasharray="10 7" stroke-linecap="round" mask="url(#s11-arrow-mask)" />
+          <path data-hf-id="hf-g6ic" id="s11-arrowhead" d="M 86 58 L 100 75 L 114 58" fill="none" stroke="#804526" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+
+        <div data-hf-id="hf-s11fw" id="s11-follow-wrap" style="position:relative;display:inline-block;">
+          <div data-hf-id="hf-s11rg" id="s11-follow-ring" style="position:absolute;inset:-8px;border:3px solid #804526;opacity:0;pointer-events:none;"></div>
+          <div data-hf-id="hf-ng47" id="s11-follow-btn" class="vox-cta" style="font-size:32px;padding:20px 46px 17px;">FOLLOW FOR DAY 2</div>
+          <svg data-hf-id="hf-s11cr" id="s11-cursor" viewBox="0 0 48 56" style="position:absolute;right:-26px;bottom:-30px;width:54px;height:62px;z-index:10;filter:drop-shadow(2px 4px 0 rgba(43,45,49,0.28));pointer-events:none;">
+            <path data-hf-id="hf-s11cp" d="M8 4 L8 42 L18 33 L25 48 L32 45 L25 30 L38 30 Z" fill="#FAFAFA" stroke="#2B2D31" stroke-width="3.5" stroke-linejoin="round" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ defaults: { ease: "steps(3)", overwrite: "auto" }, paused: true });
+    // 1. Center logo unit slams in cleanly
+    tl.fromTo("#s11-logo", { y: -18, scale: 1.08, rotation: -0.6, opacity: 0 }, { y: 0, scale: 1.0, rotation: -0.6, opacity: 1, duration: 0.30, ease: "back.out(1.4)" }, 0.04);
+
+    // 2. Centered heading below logo
+    tl.fromTo("#scene-11-b1", { x: -24, y: 8, scale: 1.05, rotation: -2.2, opacity: 0 }, { x: 0, y: 0, scale: 1.0, rotation: -1.2, opacity: 1, duration: 0.30, ease: "steps(4)" }, 0.14);
+    tl.fromTo("#scene-11-b2", { x: 24, y: 8, scale: 1.06, rotation: 2.0, opacity: 0 }, { x: 0, y: 0, scale: 1.0, rotation: 1.0, opacity: 1, duration: 0.32, ease: "back.out(1.35)" }, 0.24);
+
+    // 3. 0.36s–1.45s: VO "Follow for day two." -> ink arrow draws + Follow button pops + Vox cursor click & ripple
+    tl.to("#s11-arrow-mask-path", { strokeDashoffset: 0, duration: 0.38, ease: "power2.out" }, 0.30);
+    tl.fromTo("#s11-arrowhead", { opacity: 0 }, { opacity: 1, duration: 0.16 }, 0.60);
+    tl.fromTo("#s11-follow-btn", { opacity: 0, y: 18, scale: 0.92 }, { opacity: 1, y: 0, scale: 1.0, duration: 0.34, ease: "back.out(1.5)" }, 0.38);
+    tl.fromTo("#s11-cursor", { opacity: 0, x: 34, y: 34 }, { opacity: 1, x: 0, y: 0, duration: 0.28, ease: "steps(4)" }, 0.72);
+    tl.to("#s11-cursor", { scale: 0.86, x: -4, y: -4, duration: 0.10, ease: "power2.in" }, 1.04);
+    tl.to("#s11-follow-btn", { scale: 0.94, duration: 0.10, ease: "power2.in" }, 1.04);
+    tl.to("#s11-cursor", { scale: 1.0, x: 0, y: 0, duration: 0.16, ease: "back.out(1.6)" }, 1.14);
+    tl.to("#s11-follow-btn", { scale: 1.04, duration: 0.16, ease: "back.out(1.6)" }, 1.14);
+    tl.to("#s11-follow-btn", { scale: 1.0, duration: 0.20, ease: "power2.out" }, 1.32);
+    tl.fromTo("#s11-follow-ring", { opacity: 0.85, scale: 1.0 }, { opacity: 0, scale: 1.18, duration: 0.45, ease: "power2.out" }, 1.12);
+
+    // 4. 2.50s: VO "what two and a half crore actually buys you" -> punch Actually Buys You box
+    tl.to("#scene-11-b2", { scale: 1.08, duration: 0.20, ease: "power2.out" }, 2.50);
+    tl.to("#scene-11-b2", { scale: 1.0, duration: 0.28, ease: "power2.inOut" }, 2.72);
+
+    window.__timelines["scene-11"] = tl;
+    tl.seek(0);
+  </script>
+</template>
