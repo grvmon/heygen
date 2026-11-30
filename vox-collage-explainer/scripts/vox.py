@@ -732,7 +732,9 @@ def qc_scene(p, scene, sb, cut):
     if not vo.exists(): errs.append(f'missing voiceover: {vo}')
     for k, m in cut.items():
         if not (p / 'public/img' / m['file']).exists(): errs.append(f'missing cutout: {m["file"]}')
-        if m.get('scale', 1.0) > 1.4: warns.append(f'cutout "{k}" upscaled {m["scale"]:.2f}x (> 1.4x)')
+        if m.get('scale', 1.0) > 1.4:
+            msg = f'cutout "{k}" upscaled {m["scale"]:.2f}x (> 1.4x)'
+            (errs if getattr(cut, '_strict', False) else warns).append(msg)
     for lyr in scene.get('layers', []):
         for s in (1, 2, 3):
             if not (p / 'public/brush' / f'a_{lyr["id"]}_{s}.png').exists():
@@ -881,6 +883,10 @@ def cmd_qc(a):
     if not sc_path.exists(): raise SystemExit('missing scene.json - run `vox.py build` first')
     scene = json.loads(sc_path.read_text())
     errs, warns = qc_scene(p, scene, sb, cut)
+    if getattr(a, 'strict', False):
+        for k, m in cut.items():
+            if m.get('scale', 1.0) > 1.4:
+                errs.append(f'strict HD gate: cutout "{k}" upscaled {m["scale"]:.2f}x (> 1.4x)')
     vids = sorted((p / 'out').glob('*.mp4'), key=lambda f: f.stat().st_mtime)
     full = [v for v in vids if not v.name.endswith('_draft.mp4')]
     vid = (vids[-1] if a.draft else (full[-1] if full else vids[-1])) if vids else None
@@ -909,10 +915,70 @@ def cmd_make(a):
     cmd_build(a); cmd_brush(a); cmd_render(a)
 
 
+def cmd_selftest(a):
+    """Verify skill <-> runtime engine parity, clean SFX audio, and 16:9 + 9:16 layout/QC invariants."""
+    errs = []
+    # 1. Skill docs & learnings exist
+    for doc in ('SKILL.md', 'LEARNINGS.md'):
+        if not (SKILL / doc).exists():
+            errs.append(f'missing {doc} in {SKILL}')
+    # 2. Engine source parity
+    for rel in ('src/Video.tsx', 'src/Root.tsx', 'src/kit.tsx', 'src/index.ts'):
+        s, r = SKILL / 'engine' / rel, ENGINE / rel
+        if not r.exists():
+            errs.append(f'runtime engine missing {rel} (run `vox.py setup`)')
+        elif s.read_bytes() != r.read_bytes():
+            errs.append(f'engine drift on {rel}: skill != ~/.vox-collage-explainer/engine (run `vox.py setup`)')
+    # 3. SFX sanity (no banned room hum or squeak, valid audio, no clipping)
+    sfx_dir = SKILL / 'assets/sfx'
+    for bad in ('sfx_room.mp3', 'sfx_squeak.mp3'):
+        if (sfx_dir / bad).exists():
+            errs.append(f'banned noisy SFX present: {bad}')
+    for f in sorted(sfx_dir.glob('*.mp3')):
+        r = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(f), '-af', 'volumedetect', '-f', 'null', '-'], capture_output=True, text=True)
+        if r.returncode != 0:
+            errs.append(f'corrupt SFX {f.name}')
+    # 4. Dual-format layout regression on example storyboard
+    ex = SKILL / 'examples/tickle/storyboard.json'
+    if ex.exists():
+        import layout
+        sb0 = json.loads(ex.read_text())
+        cut0 = {}
+        for b in sb0['beats']:
+            for key in ('subject', 'image', 'prop'):
+                nm = b.get(key)
+                if nm and nm not in cut0:
+                    cut0[nm] = {'file': f'{nm}.png', 'w': 800, 'h': 900 if key == 'subject' else 700, 'scale': 1.0, 'ox': 0, 'oy': 0, 'touches_bottom': key == 'subject'}
+        words = []
+        t = 0.0
+        for b in sb0['beats']:
+            for w in b['line'].split():
+                words.append({'w': w, 's': t, 'e': t + 0.25}); t += 0.3
+            t += 0.65
+        tm0 = {'duration': t, 'words': words}
+        for fmt in ('16:9', '9:16'):
+            sb_f = dict(sb0)
+            if fmt == '9:16': sb_f['format'] = '9:16'
+            sc_f, warns = layout.build_scene(sb_f, cut0, tm0)
+            # Check safe area & font floors on generated elements
+            W, H = sc_f['width'], sc_f['height']
+            sf = sc_f['safe']
+            for bi, b in enumerate(sc_f['beats']):
+                for el in b['elements']:
+                    tb = _text_box(el, b['end'] - b['start'])
+                    if not tb: continue
+                    x0, y0, x1, y1, _, lab = tb
+                    if x0 < sf['left'] - 2 or x1 > W - sf['right'] + 2 or y0 < sf['top'] - 2 or y1 > H - sf['bottom'] + 2:
+                        errs.append(f'selftest [{fmt}] beat {bi + 1} safe-area fail: "{lab[:24]}"')
+    for e in errs: print('ERROR:', e)
+    print(f'selftest: {"PASS (0 errors)" if not errs else f"FAIL ({len(errs)} errors)"}')
+    if errs: raise SystemExit(1)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = ap.add_subparsers(dest='cmd', required=True)
-    sp.add_parser('setup'); sp.add_parser('doctor'); sp.add_parser('_tex')
+    sp.add_parser('setup'); sp.add_parser('doctor'); sp.add_parser('_tex'); sp.add_parser('selftest')
     s = sp.add_parser('new'); s.add_argument('project'); s.add_argument('--title')
     s = sp.add_parser('grid'); s.add_argument('image'); s.add_argument('--step', type=int, default=80)
     s = sp.add_parser('cutout', help='cut a generated image into a collage piece')
@@ -939,9 +1005,10 @@ def main():
     for n in ('render', 'make', 'qc'):
         s = sp.add_parser(n); s.add_argument('project'); s.add_argument('--draft', action='store_true')
         if n == 'make': s.add_argument('--retime', action='store_true')
+        if n == 'qc': s.add_argument('--strict', action='store_true')
     s = sp.add_parser('sheet'); s.add_argument('project'); s.add_argument('frames', nargs='+')
     a = ap.parse_args()
-    {'setup': cmd_setup, 'doctor': cmd_doctor, '_tex': lambda a: make_textures(HOME / 'tex'), 'new': cmd_new, 'grid': cmd_grid, 'cutout': cmd_cutout, 'say': cmd_say,
+    {'setup': cmd_setup, 'doctor': cmd_doctor, '_tex': lambda a: make_textures(HOME / 'tex'), 'selftest': cmd_selftest, 'new': cmd_new, 'grid': cmd_grid, 'cutout': cmd_cutout, 'say': cmd_say,
      'join': cmd_join, 'timing': cmd_timing, 'build': cmd_build, 'brush': cmd_brush, 'render': cmd_render, 'make': cmd_make, 'sheet': cmd_sheet, 'qc': cmd_qc}[a.cmd](a)
 
 

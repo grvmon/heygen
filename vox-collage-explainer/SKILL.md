@@ -100,6 +100,14 @@ Give the user:
 - 2–4 source links;
 - a summary of generated assets (and approximate credit cost if using a paid connector like ElevenLabs — ~200 credits/voice take, ~190/image, ~430/reference edit, ~17/SFX; optional music bed asks first).
 
+### 9. Post-Delivery Evolution (Self-Learning Loop)
+
+Whenever the user corrects an output, requests a reusable visual/audio change, or `VOX qc` surfaces a new defect class:
+1. **Log (`LEARNINGS.md`):** Add a new `L-0XX` entry with symptom, root cause, invariant, and enforcement tier.
+2. **Graduate to Code:** Port reusable fixes from project `storyboard.json` into `layout.py` / `Video.tsx` / `vox.py qc` (promote new failure modes to `ERROR:` gates so they can never recur).
+3. **Verify (`VOX selftest`):** Run `VOX selftest` and `npx tsc --noEmit` to confirm skill ↔ runtime engine parity, clean SFX audio, and 0 errors in both `16:9` and `9:16`.
+4. **Publish:** Sync `~/.vox-collage-explainer/` via `VOX setup` and push updated skill files to git (`grvmon/heygen`).
+
 ## Guardrails & Mandatory QC
 
 Follow these non-negotiable rules learned from production runs:

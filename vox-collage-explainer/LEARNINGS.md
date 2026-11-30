@@ -1,0 +1,21 @@
+# Skill Learnings & Evolution Log (`vox-collage-explainer`)
+
+Every user correction, QC failure, or production improvement is logged here and **graduated** through three tiers so the same mistake cannot happen twice:
+
+1. **Tier 1 — Guardrail (`SKILL.md`):** Documented as an explicit rule.
+2. **Tier 2 — Default (`layout.py` / `Video.tsx`):** Baked into template/engine defaults.
+3. **Tier 3 — Hard Gate (`vox.py qc` / `vox.py selftest`):** Enforced automatically with non-zero exit (`ERROR:`).
+
+---
+
+## Active Learnings
+
+| ID | Date | Symptom | Root Cause | Permanent Fix & Rule | Enforced By |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **L-001** | 2026-11-30 | Audible 60Hz hum & shrill FM squeak in audio | Synthetic `sfx_room.mp3` (60/120Hz) & `sfx_squeak.mp3` (FM chirp) | Removed both files; use organic mid-frequency foley (`sfx_marker`, `sfx_tape`, `sfx_sheet`, `sfx_slap`). | `assets/sfx/` + `vox.py selftest` |
+| **L-002** | 2026-11-30 | Heavy box behind captions | Old pill-box caption styling | Replicated `vox-ank` floating 3-word captions (`bottom: 72px` 16:9 / `295px` 9:16), terracotta active-word highlight. | `Video.tsx` + `SKILL.md` |
+| **L-003** | 2026-11-30 | Inconsistent `Newsreader` & `Ransom` cutout blocks | Mixed fonts (`Newsreader`, `Playfair`, `Archivo`) on headlines & `stat`/`closer` | Standardized on **Cormorant Garamond Bold (700)** across headlines, clippings, closer cards, and `#FAFAFA` pill-backed `stat` numbers. | `Video.tsx` + `layout.py` |
+| **L-004** | 2026-12-01 | Descending terracotta chart stroke crossed `69-POINT SCORE` pill (`2.64:1`) | `series[1]` brush layer emitted after `series[0]` pill tag | Defer all chart `tag`/`label` pills into `post_els` after all `brush` strokes; place lower-series tag below start dot when another series starts higher. | `layout.py` + `vox.py qc` |
+| **L-005** | 2026-12-01 | Text clipped near right/bottom platform UI in 9:16 & 16:9 | `qc_scene` only warned on raw canvas edges (`W`, `H`) | Embedded explicit `safe` bounds (`16:9`: `60/60/50/120`, `9:16`: `60/140/100/420`) and promoted violations to hard `ERROR:`. | `layout.py` + `vox.py qc` + `SKILL.md` |
+| **L-006** | 2026-12-01 | `Source:` (`19px`) & `xlabels` (`22px`) too small at phone size | Desktop-sized labels reused in 9:16 mobile | Enforced `24px` (16:9) / `26px` (9:16) `elite` floor, `24px` `tag`, `44px` `hand`, `44px` `9:16` captions as hard `ERROR:`. | `Video.tsx` + `layout.py` + `vox.py qc` |
+| **L-007** | 2026-12-01 | Soft cutouts (`1.52×–1.66×` upscale warnings) | Source crops < 1400px wide or downscaled before `VOX cutout` | Prepare 2K (`2048px+`) sharpened sources or native 1:1 crops so every cutout stays `<= 1.4×`. | `vox.py qc --strict` + `SKILL.md` |
