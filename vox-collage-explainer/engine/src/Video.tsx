@@ -40,7 +40,7 @@ const FONTS: Record<string, React.CSSProperties> = {
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type El = Record<string, any>;
-type Beat = { start: number; end: number; dots?: boolean; push?: number; pan?: [number, number]; freeze_at?: number; elements: El[]; top?: El[] };
+type Beat = { start: number; end: number; dots?: boolean; push?: number; pan?: [number, number]; origin?: [number, number]; freeze_at?: number; whip?: boolean; peel?: boolean; elements: El[]; top?: El[] };
 export type CapWord = { w: string; s: number; e: number };
 export type CapCfg = { style: string; words: CapWord[] };
 export type Safe = { left: number; right: number; top: number; bottom: number };
@@ -66,19 +66,30 @@ const Board: React.FC<{ dots?: boolean }> = ({ dots }) => (
   </AbsoluteFill>
 );
 
-// Slow stepped push-in with optional linear pan and stepped freeze frame.
-const Camera: React.FC<{ id: string; children: React.ReactNode; push: number; dur: number; pan?: [number, number]; freezeAt?: number }> = ({ id, children, push, dur, pan, freezeAt }) => {
+const CamCtx = React.createContext<{ dx: number; dy: number; ds: number }>({ dx: 0, dy: 0, ds: 0 });
+
+// Eased stepped push-in with entry settle, focal origin, optional linear pan, and freeze frame.
+const Camera: React.FC<{ id: string; children: React.ReactNode; push: number; dur: number; pan?: [number, number]; origin?: [number, number]; freezeAt?: number; whip?: boolean }> = ({ id, children, push, dur, pan, origin, freezeAt, whip }) => {
+  const { width } = useVideoConfig();
   const raw = useStepped(2);
   const step = freezeAt !== undefined ? Math.min(raw, freezeAt) : raw;
   const t = Math.min(1, step / Math.max(1, dur));
-  const s = 1 + push * t;
-  const px = (pan?.[0] ?? 0) * t;
-  const py = (pan?.[1] ?? 0) * t;
+  const easeT = Easing.out(Easing.quad)(t);
+  const settle = interpolate(step, [0, 8], [0.018, 0], clamp);
+  const ds = push * easeT + settle;
+  const s = 1 + ds;
+  const whipX = whip ? interpolate(step, [0, 6], [width * 0.14, 0], { ...clamp, easing: Easing.out(Easing.cubic) }) : 0;
+  const px = (pan?.[0] ?? 0) * easeT + whipX;
+  const py = (pan?.[1] ?? 0) * easeT;
   const j = boil(`cam${id}`, Math.floor(step / 6), 0.8);
+  const ox = origin ? `${origin[0]}%` : "50%";
+  const oy = origin ? `${origin[1]}%` : "50%";
   return (
-    <AbsoluteFill style={{ transform: `translate(${j.x + px}px, ${j.y + py}px) scale(${s}) rotate(${j.r * 0.2}deg)` }}>
-      {children}
-    </AbsoluteFill>
+    <CamCtx.Provider value={{ dx: px, dy: py, ds }}>
+      <AbsoluteFill style={{ transformOrigin: `${ox} ${oy}`, transform: `translate(${j.x + px}px, ${j.y + py}px) scale(${s}) rotate(${j.r * 0.2}deg)` }}>
+        {children}
+      </AbsoluteFill>
+    </CamCtx.Provider>
   );
 };
 
@@ -119,12 +130,14 @@ const Slapped: React.FC<{ id: string; el: El; children: React.ReactNode; shadow?
 
 const Cutout: React.FC<{ el: El; id: string }> = ({ el, id }) => {
   const step = useStepped(2);
+  const at = el.at ?? 0;
   const wg = el.wiggle;
   let rot = 0;
   if (wg && step >= wg.from && step < wg.to) rot = [-6, 3, -3, 6, -5, 2][Math.floor(step / 4) % 6];
+  const breathY = step > at + 8 ? Math.sin((step - at) * 0.14) * 1.3 : 0;
   return (
     <Slapped id={id} el={el}>
-      <Img src={staticFile(el.src)} style={{ width: "100%", height: "100%" }} />
+      <Img src={staticFile(el.src)} style={{ width: "100%", height: "100%", transform: `translateY(${breathY}px)` }} />
       {wg && (
         <Img src={staticFile(wg.src)} style={{
           position: "absolute", left: wg.x, top: wg.y, width: wg.w, height: wg.h,
@@ -146,7 +159,7 @@ const Grid: React.FC<{ el: El }> = ({ el }) => {
   );
 };
 
-// A clipped newspaper column with a real headline and body copy.
+// A clipped newspaper column with translucent masking tape on top corners.
 const Clipping: React.FC<{ el: El; id: string }> = ({ el, id }) => (
   <Slapped id={id} el={el}>
     <div style={{
@@ -163,6 +176,8 @@ const Clipping: React.FC<{ el: El; id: string }> = ({ el, id }) => (
         {el.body}
       </div>
     </div>
+    <div style={{ position: "absolute", left: 18, top: -8, width: 64, height: 18, background: "rgba(242,232,208,0.78)", transform: "rotate(-14deg)", boxShadow: "0 1px 2px rgba(40,30,10,0.14)" }} />
+    <div style={{ position: "absolute", right: 16, top: -6, width: 58, height: 18, background: "rgba(242,232,208,0.78)", transform: "rotate(11deg)", boxShadow: "0 1px 2px rgba(40,30,10,0.14)" }} />
   </Slapped>
 );
 
@@ -187,12 +202,16 @@ const Tag: React.FC<{ el: El }> = ({ el }) => {
 
 const TypedLines: React.FC<{ el: El }> = ({ el }) => {
   const step = useStepped(2);
-  const showPill = Boolean(el.pill && el.lines.some((ln: El) => step >= ln.at));
+  const hasStarted = el.lines.some((ln: El) => step >= ln.at);
+  const showPill = Boolean(el.pill && hasStarted);
+  const showCard = Boolean(el.card && hasStarted);
   return (
     <div style={{
       position: "absolute", left: el.x, top: el.y, color: INK,
-      textAlign: el.align ?? "left", transform: el.align === "center" ? "translateX(-50%)" : undefined,
-      ...(showPill ? { background: "#FAFAFA", padding: "3px 8px 1px", boxShadow: "0 1px 2px rgba(40,30,10,0.12)" } : {}),
+      textAlign: el.align ?? "left",
+      transform: `${el.align === "center" ? "translateX(-50%) " : ""}${showCard ? "rotate(-1.5deg)" : ""}`.trim() || undefined,
+      ...(showPill && !showCard ? { background: "#FAFAFA", padding: "4px 12px 2px", boxShadow: "0 1px 2px rgba(40,30,10,0.12)" } : {}),
+      ...(showCard ? { background: "#FAFAFA", padding: "18px 36px 14px", border: "3px solid #9E3F23", boxShadow: "inset 0 0 0 2px #E88D67, 0 8px 18px rgba(40,30,10,0.22)" } : {}),
     }}>
       {el.lines.map((ln: El, i: number) => (
         <Typed key={i} text={ln.text} from={ln.at} cps={el.cps ?? 2}
@@ -251,7 +270,7 @@ const Ransom: React.FC<{ el: El }> = ({ el }) => {
   );
 };
 
-// Beige sheet with a torn left edge.
+// Beige sheet with a torn left edge and corner tape.
 const Sheet: React.FC<{ el: El }> = ({ el }) => (
   <div style={{
     position: "absolute", left: el.x, top: el.y, width: el.w, height: el.h, background: el.color === "paper" ? PAPER : BEIGE,
@@ -259,6 +278,7 @@ const Sheet: React.FC<{ el: El }> = ({ el }) => (
     filter: "drop-shadow(-6px 0 10px rgba(40,30,10,0.2))",
   }}>
     <Tex src="tex/paper.jpg" style={{ mixBlendMode: "multiply", opacity: 0.45 }} />
+    <div style={{ position: "absolute", right: 26, top: 10, width: 72, height: 20, background: "rgba(242,232,208,0.78)", transform: "rotate(12deg)", boxShadow: "0 1px 2px rgba(40,30,10,0.14)" }} />
   </div>
 );
 
@@ -269,9 +289,10 @@ const Slide: React.FC<{ el: El }> = ({ el }) => {
   const at = el.at ?? 0;
   const targetX = width > height ? 70 : 30;
   const left = interpolate(frame, [at, at + 7], [width + 80, targetX], { ...clamp, easing: Easing.out(Easing.cubic) });
+  const rot = interpolate(frame, [at, at + 8], [1.2, 0], { ...clamp, easing: Easing.out(Easing.cubic) });
   const torn = Array.from({ length: 24 }, (_, i) => `${(random(`torn${i}`) * 2.2).toFixed(2)}% ${(100 - i * 100 / 23).toFixed(2)}%`);
   return (
-    <div style={{ position: "absolute", left, top: -60, width: width + 80, height: height + 120, filter: "drop-shadow(-10px 0 14px rgba(40,30,10,0.25))" }}>
+    <div style={{ position: "absolute", left, top: -60, width: width + 80, height: height + 120, transform: `rotate(${rot}deg)`, filter: "drop-shadow(-10px 0 14px rgba(40,30,10,0.25))" }}>
       <div style={{ position: "absolute", inset: 0, background: "#FAFAFA", clipPath: `polygon(3% 0, 100% 0, 100% 100%, ${torn.join(", ")})` }}>
         <Tex src="tex/paper.jpg" style={{ mixBlendMode: "multiply", opacity: 0.18 }} />
         {el.grid && (
@@ -302,32 +323,49 @@ const Dots: React.FC<{ el: El }> = ({ el }) => {
 };
 
 const Element: React.FC<{ el: El; id: string }> = ({ el, id }) => {
-  switch (el.t) {
-    case "grid": return <Grid el={el} />;
-    case "clipping": return <Clipping el={el} id={id} />;
-    case "cutout": return <Cutout el={el} id={id} />;
-    case "brush": return <BrushLayer id={el.id} from={el.from} to={el.to} until={el.until} ease={el.ease} />;
-    case "tag": return <Tag el={el} />;
-    case "typed": return <TypedLines el={el} />;
-    case "hand": return <Hand el={el} />;
-    case "ransom": return <Ransom el={el} />;
-    case "sheet": return <Sheet el={el} />;
-    case "slide": return <Slide el={el} />;
-    case "dots": return <Dots el={el} />;
-    default: return null;
-  }
+  const { dx, dy, ds } = React.useContext(CamCtx);
+  const isBg = el.t === "grid" || el.t === "sheet" || (el.t === "brush" && (String(el.id).endsWith("_block") || String(el.id).endsWith("_disc")));
+  const isFg = el.t === "hand" || el.t === "tag";
+  const depth = isBg ? -0.35 : isFg ? 0.16 : 0;
+  const node = (() => {
+    switch (el.t) {
+      case "grid": return <Grid el={el} />;
+      case "clipping": return <Clipping el={el} id={id} />;
+      case "cutout": return <Cutout el={el} id={id} />;
+      case "brush": return <BrushLayer id={el.id} from={el.from} to={el.to} until={el.until} ease={el.ease} />;
+      case "tag": return <Tag el={el} />;
+      case "typed": return <TypedLines el={el} />;
+      case "hand": return <Hand el={el} />;
+      case "ransom": return <Ransom el={el} />;
+      case "sheet": return <Sheet el={el} />;
+      case "slide": return <Slide el={el} />;
+      case "dots": return <Dots el={el} />;
+      default: return null;
+    }
+  })();
+  if (!node || depth === 0) return node;
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none", transform: `translate(${dx * depth}px, ${dy * depth}px) scale(${1 + ds * depth * 0.45})` }}>
+      {node}
+    </AbsoluteFill>
+  );
 };
 
-const BeatView: React.FC<{ beat: Beat; index: number }> = ({ beat, index }) => (
-  <AbsoluteFill>
-    <Board dots={beat.dots} />
-    <Camera id={`b${index}`} dur={beat.end - beat.start} push={beat.push ?? 0.03} pan={beat.pan} freezeAt={beat.freeze_at}>
-      {beat.elements.map((el, k) => <Element key={k} el={el} id={`b${index}e${k}`} />)}
-    </Camera>
-    <PaperOverlay />
-    {(beat.top ?? []).map((el, k) => <Element key={k} el={el} id={`b${index}t${k}`} />)}
-  </AbsoluteFill>
-);
+const BeatView: React.FC<{ beat: Beat; index: number }> = ({ beat, index }) => {
+  const step = useStepped(2);
+  const p = beat.peel ? interpolate(step, [0, 8], [0, 100], { ...clamp, easing: Easing.out(Easing.cubic) }) : 100;
+  const clip = beat.peel && p < 100 ? `polygon(0 0, ${p * 1.4}% 0, 0 ${p * 1.4}%)` : undefined;
+  return (
+    <AbsoluteFill style={{ clipPath: clip }}>
+      <Board dots={beat.dots} />
+      <Camera id={`b${index}`} dur={beat.end - beat.start} push={beat.push ?? 0.03} pan={beat.pan} origin={beat.origin} freezeAt={beat.freeze_at} whip={beat.whip}>
+        {beat.elements.map((el, k) => <Element key={k} el={el} id={`b${index}e${k}`} />)}
+      </Camera>
+      <PaperOverlay />
+      {(beat.top ?? []).map((el, k) => <Element key={k} el={el} id={`b${index}t${k}`} />)}
+    </AbsoluteFill>
+  );
+};
 
 const Captions: React.FC<{ cfg: CapCfg; safe?: Safe }> = ({ cfg, safe = { left: 60, right: 120, top: 40, bottom: 400 } }) => {
   const { width, height } = useVideoConfig();

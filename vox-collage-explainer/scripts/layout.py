@@ -185,7 +185,14 @@ class Scene:
             s, e = self.beats_t[i]
             b = dict(start=s, end=e, dots=kind in ('diagram', 'chart', 'stat', 'closer'), push=beat.get('push', 0.03), elements=[], top=[])
             if 'pan' in beat: b['pan'] = beat['pan']
+            if 'origin' in beat: b['origin'] = beat['origin']
             if 'freeze_at' in beat: b['freeze_at'] = beat['freeze_at']
+            if i and beat.get('enter') == 'whip':
+                b['whip'] = True
+                self.sfx.append(['slide', max(0, s - 1), 12, 0.42])
+            if i and beat.get('enter') == 'peel':
+                b['peel'] = True
+                self.sfx.append(['sheet', max(0, s - 1), 14, 0.35])
             fn(i, beat, b)
             self.beats.append(b)
 
@@ -333,6 +340,14 @@ class Scene:
             return [cx + rx * 1.12, cy + ry * 0.3] if side == 'right' else [cx, cy + ry]
         return p
 
+    def apply_focus(self, beat, b, mp):
+        fc = beat.get('focus')
+        if not fc: return
+        p = self.point(beat, fc, mp)
+        b['origin'] = [round(max(10, min(90, p[0] / self.W * 100)), 1), round(max(10, min(90, p[1] / self.H * 100)), 1)]
+        if b.get('push', 0.03) <= 0.03:
+            b['push'] = 0.065
+
     # ------------------------------------------------------------ beat types
     def beat_subject(self, i, beat, b):
         name = beat['subject']; c = self.cut[name]
@@ -373,6 +388,7 @@ class Scene:
         x = min(max(880 - w / 2, 240), 1385 - w)
         self.cut_scale = c['scale']
         mp = self.place(name, x, y, k)
+        self.apply_focus(beat, b, mp)
         E = b['elements']
         E.append(dict(t='grid', x=110, y=110, w=600, h=540, rot=-1.5))
         if beat.get('clipping'):
@@ -458,6 +474,7 @@ class Scene:
         x, y = 700 - w / 2, 533 - h / 2
         self.cut_scale = c['scale']
         mp = self.place(name, x, y, k)
+        self.apply_focus(beat, b, mp)
         E = b['elements']
         E.append(dict(t='grid', x=1250, y=120, w=640, h=470, rot=1))
         r = 0.424 * max(w, h); cx0, cy0 = x + w / 2, y + h / 2 + 7
@@ -615,7 +632,7 @@ class Scene:
             num = beat['number']
             size = min(195, int(760 / (len(num) * 0.82)))
             at = self.cue(i, beat.get('number_cue'), 6)
-            E.append(dict(t='typed', x=510, y=590 - size * 0.56, size=size, lh=1.0, font='serif', align='center', pill=True, cps=3,
+            E.append(dict(t='typed', x=510, y=590 - size * 0.62, size=size, lh=1.0, font='serif', align='center', card=True, cps=3,
                           lines=[dict(text=num, at=at)]))
             cap = beat.get('caption') or []
             if isinstance(cap, str): cap = [cap]
@@ -633,7 +650,7 @@ class Scene:
         num = beat['number']
         size = min(210, int(1250 / (len(num) * 0.82)))
         at = self.cue(i, beat.get('number_cue'), 6)
-        E.append(dict(t='typed', x=960, y=410 - size * 0.56, size=size, lh=1.0, font='serif', align='center', pill=True, cps=3,
+        E.append(dict(t='typed', x=960, y=410 - size * 0.62, size=size, lh=1.0, font='serif', align='center', card=True, cps=3,
                       lines=[dict(text=num, at=at)]))
         cap = beat.get('caption') or []
         if isinstance(cap, str): cap = [cap]
@@ -677,6 +694,8 @@ class Scene:
                 uy = ry + size + 10
                 ul = self.highlight(f'b{i}_underline', [[[115, uy], [300, uy - 4], [115 + min(520, len(rw) * 44), uy - 8]]], weight=6.0, reveal=90)
                 E.append(dict(t='brush', id=ul, **{'from': at + 8, 'to': at + 18}, ease='outcubic'))
+            if beat.get('cta'):
+                E.append(dict(t='tag', text=beat['cta'], x=115, y=475, at=at + 14, size=26, rot=-1))
             src = self.sb.get('source')
             if src:
                 words, rows, cur = src.split(), [], ''
@@ -693,6 +712,7 @@ class Scene:
         y = H + 30 - h if c.get('touches_bottom') else H - h - 70
         self.cut_scale = c['scale']
         mp = self.place(name, x, y, k)
+        self.apply_focus(beat, b, mp)
         E = b['elements']
         bw = max(w * 0.60, 560)
         poly = [[x + w * 0.042, y + h * 0.07], [x + bw * 0.983, y + h * 0.07], [x + bw * 1.045, y + h * 0.865], [x + w * 0.017, y + h * 0.92]]
@@ -718,6 +738,8 @@ class Scene:
             uy = ry + size + 10
             ul = self.highlight(f'b{i}_underline', [[[1300, uy], [1480, uy - 4], [1300 + min(575, len(rw) * 52), uy - 8]]], weight=6.5, reveal=90)
             E.append(dict(t='brush', id=ul, **{'from': at + 8, 'to': at + 18}, ease='outcubic'))
+        if beat.get('cta'):
+            E.append(dict(t='tag', text=beat['cta'], x=1300, y=610, at=38, size=26, rot=-1))
         src = self.sb.get('source')
         if src:
             words, rows, cur = src.split(), [], ''
