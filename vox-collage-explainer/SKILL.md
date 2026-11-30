@@ -137,6 +137,10 @@ Follow these non-negotiable rules learned from production runs:
    - **Labels / X-Axis / Source (`typed` `elite`):** `>= 24px` in `16:9` and `>= 26px` in `9:16` so text stays legible at phone size (`390px` wide). *(Newspaper `clipping` body copy is exempted as decorative archival texture.)*
    - **`vox-ank` Captions:** `~38px` in `16:9`, `~44px` in `9:16`.
 11. **Chart Label Z-Order:** In `beat_chart`, always emit `tag` and `label` pills after all `brush` layers so morphed strokes never cross over pill text.
+12. **Arrow Routing & Obstacle Clearance (Hard `VOX qc` Error Gate):**
+   - Never set `arrow_to` on an uncircled person/face point inside a cutout — arrows may only target **circled** elements (stopping at the outer rim), chart series points, or non-cutout targets.
+   - Ensure chart `label` (`at`) and `clipping` boxes do not sit in the path of a `note` arrow.
+   - `VOX qc` rejects any `_arrow` stroke that crosses non-source text/labels, crosses a `clipping`, targets an uncircled cutout interior, or slices across a cutout's head/face zone as an **`ERROR:`**.
 
 ## Good judgment calls
 

@@ -17,7 +17,7 @@
   sheet <project> F1 F2 ...  contact sheet of specific frames from the last render
   qc <project>               audit scene.json geometry & rendered 1080p WCAG 7AAA contrast
 """
-import os, sys, json, shutil, subprocess, hashlib, re, difflib, glob, argparse, platform
+import os, sys, json, shutil, subprocess, hashlib, re, difflib, glob, argparse, platform, math
 from pathlib import Path
 
 SKILL = Path(__file__).resolve().parent.parent
@@ -739,6 +739,7 @@ def qc_scene(p, scene, sb, cut):
         for s in (1, 2, 3):
             if not (p / 'public/brush' / f'a_{lyr["id"]}_{s}.png').exists():
                 errs.append(f'missing brush asset: a_{lyr["id"]}_{s}.png')
+    layers_by_id = {lyr['id']: lyr for lyr in scene.get('layers', []) if 'id' in lyr}
     beats = scene.get('beats', [])
     for bi, b in enumerate(beats):
         dur = b['end'] - b['start']
@@ -746,7 +747,7 @@ def qc_scene(p, scene, sb, cut):
         elif dur < 45: warns.append(f'beat {bi + 1} is brief ({dur} frames = {dur / 30:.2f}s)')
         if bi + 1 < len(beats) and beats[bi + 1]['start'] != b['end']:
             warns.append(f'beat {bi + 1} ends at {b["end"]} but beat {bi + 2} starts at {beats[bi + 1]["start"]}')
-        boxes = []
+        boxes, cutouts, clippings, circle_pts, arrow_ids = [], [], [], [], []
         for el in b.get('elements', []) + b.get('top', []):
             if el.get('t') in ('cutout', 'img'):
                 ex, ey, ew, eh = el['x'], el['y'], el.get('w', 0), el.get('h', 0)
@@ -754,6 +755,21 @@ def qc_scene(p, scene, sb, cut):
                     errs.append(f'beat {bi + 1} cutout "{el.get("src")}" completely outside frame')
                 elif el.get('at', 0) > 5 and (ey + eh > H - 25 or ex + ew > W - 15):
                     warns.append(f'beat {bi + 1} prop "{el.get("src")}" sits tight against frame edge ({int(ex + ew)},{int(ey + eh)})')
+                if el.get('t') == 'cutout':
+                    cutouts.append((ex, ey, ew, eh))
+                continue
+            if el.get('t') == 'clipping':
+                clippings.append((el['x'], el['y'], el.get('w', 0), el.get('h', 0)))
+                continue
+            if el.get('t') == 'brush' and el.get('id'):
+                lid = el['id']
+                lyr = layers_by_id.get(lid, {})
+                lx, ly = lyr.get('x', 0), lyr.get('y', 0)
+                if '_circle' in lid:
+                    for st in lyr.get('strokes', []):
+                        circle_pts.extend((pt[0] + lx, pt[1] + ly) for pt in st)
+                elif lid.endswith('_arrow'):
+                    arrow_ids.append(lid)
                 continue
             tb = _text_box(el, dur)
             if not tb: continue
@@ -779,6 +795,45 @@ def qc_scene(p, scene, sb, cut):
                 ox, oy = min(ax1, bx1) - max(ax0, bx0), min(ay1, by1) - max(ay0, by0)
                 if ox > 8 and oy > 8:
                     warns.append(f'beat {bi + 1} potential text overlap ({int(ox)}x{int(oy)}px): "{alab[:20]}" vs "{blab[:20]}"')
+        for aid in arrow_ids:
+            lyr = layers_by_id.get(aid, {})
+            lx, ly = lyr.get('x', 0), lyr.get('y', 0)
+            strokes = lyr.get('strokes', [])
+            if not strokes or len(strokes[0]) < 2: continue
+            shaft = [(pt[0] + lx, pt[1] + ly) for pt in strokes[0]]
+            samples = []
+            for si in range(len(shaft) - 1):
+                p0, p1 = shaft[si], shaft[si + 1]
+                steps = max(6, int(math.hypot(p1[0] - p0[0], p1[1] - p0[1]) / 12))
+                for k in range(steps + 1):
+                    t_s = k / steps
+                    samples.append((p0[0] + (p1[0] - p0[0]) * t_s, p0[1] + (p1[1] - p0[1]) * t_s))
+            sx_pt, sy_pt = shaft[0]
+            ex_pt, ey_pt = shaft[-1]
+            # 1. Arrow vs non-source text/label boxes
+            for bx0, by0, bx1, by1, _, blab in boxes:
+                # Ignore the source note box if arrow starts within 60px of it
+                dx_src = max(bx0 - sx_pt, 0, sx_pt - bx1)
+                dy_src = max(by0 - sy_pt, 0, sy_pt - by1)
+                if math.hypot(dx_src, dy_src) < 60:
+                    continue
+                if any(bx0 - 2 <= px <= bx1 + 2 and by0 - 2 <= py <= by1 + 2 for px, py in samples[max(1, len(samples) // 6):]):
+                    errs.append(f'beat {bi + 1} arrow crosses text/label "{blab[:24]}"')
+            # 2. Arrow vs clipping boxes
+            for cx, cy, cw, ch in clippings:
+                if any(cx + 4 <= px <= cx + cw - 4 and cy + 4 <= py <= cy + ch - 4 for px, py in samples):
+                    errs.append(f'beat {bi + 1} arrow crosses clipping')
+            # 3. Arrow vs uncircled cutout interior / face zone
+            min_cdist = min((math.hypot(ex_pt - cp[0], ey_pt - cp[1]) for cp in circle_pts), default=1e9)
+            mid_samples = samples[max(1, int(len(samples) * 0.15)):max(2, int(len(samples) * 0.85))]
+            for ux, uy, uw, uh in cutouts:
+                if min_cdist > 55:
+                    if (ux + 0.12 * uw < ex_pt < ux + 0.88 * uw) and (uy + 0.08 * uh < ey_pt < uy + 0.72 * uh):
+                        errs.append(f'beat {bi + 1} arrow targets uncircled cutout interior ({int(ex_pt)},{int(ey_pt)})')
+                    elif any((ux + 0.10 * uw < px < ux + 0.90 * uw) and (uy + 0.05 * uh < py < uy + 0.62 * uh) for px, py in mid_samples):
+                        errs.append(f'beat {bi + 1} arrow crosses uncircled cutout subject/face zone')
+                elif ey_pt > uy + 0.42 * uh and any((ux + 0.15 * uw < px < ux + 0.85 * uw) and (uy + 0.05 * uh < py < uy + 0.35 * uh) for px, py in mid_samples):
+                    errs.append(f'beat {bi + 1} arrow crosses cutout head/face zone above target circle')
 
     # validate word-synced captions if present
     captions = scene.get('captions')
@@ -970,6 +1025,22 @@ def cmd_selftest(a):
                     x0, y0, x1, y1, _, lab = tb
                     if x0 < sf['left'] - 2 or x1 > W - sf['right'] + 2 or y0 < sf['top'] - 2 or y1 > H - sf['bottom'] + 2:
                         errs.append(f'selftest [{fmt}] beat {bi + 1} safe-area fail: "{lab[:24]}"')
+    # 5. Arrow-routing guardrail regression check (uncircled cutout interior, text crossing, clipping crossing)
+    dummy_sb = {'voice': 'audio/vo.mp3', 'beats': [{'type': 'subject', 'line': 'test'}]}
+    dummy_scene = {
+        'width': 1920, 'height': 1080,
+        'layers': [{'id': 'b0_note_arrow', 'x': 0, 'y': 0, 'strokes': [[[200, 200], [500, 350], [800, 450]]]}],
+        'beats': [{'start': 0, 'end': 60, 'elements': [
+            {'t': 'cutout', 'src': 'x.png', 'x': 400, 'y': 200, 'w': 600, 'h': 700},
+            {'t': 'clipping', 'x': 450, 'y': 300, 'w': 200, 'h': 200},
+            {'t': 'typed', 'x': 470, 'y': 320, 'size': 48, 'lines': [{'text': 'Blocking Label', 'at': 0}]},
+            {'t': 'brush', 'id': 'b0_note_arrow', 'from': 10, 'to': 20},
+        ], 'top': []}],
+    }
+    a_errs, _ = qc_scene(SKILL, dummy_scene, dummy_sb, {})
+    for expected in ('arrow targets uncircled cutout interior', 'arrow crosses text/label', 'arrow crosses clipping'):
+        if not any(expected in e for e in a_errs):
+            errs.append(f'selftest arrow guardrail missed: {expected}')
     for e in errs: print('ERROR:', e)
     print(f'selftest: {"PASS (0 errors)" if not errs else f"FAIL ({len(errs)} errors)"}')
     if errs: raise SystemExit(1)

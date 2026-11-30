@@ -383,7 +383,7 @@ class Scene:
             span = (self.cue(i, wig.get('from'), 6), self.cue(i, wig.get('to'), b['end'] - b['start'] - 14)) if wig else None
             E.append(self.cutout_el(name, x, y, k, 2, wiggle_span=span))
             if beat.get('clipping'):
-                cl = beat['clipping']; E.append(dict(t='clipping', x=60, y=1130, w=295, h=315, rot=-2, at=6, **cl))
+                cl = beat['clipping']; E.append(dict(t='clipping', x=60, y=1160, w=285, h=305, rot=-2, at=6, **cl))
             circles = self.annotations(i, beat, b, mp, k)
             ny = self.title_column(i, beat, b, 68, 280, 62, 70, 225) + 22
             note = self.note(i, beat, b, 78, ny, 56, 32, max_w=540)
