@@ -1,0 +1,421 @@
+{
+  "title": "What acre&key Does",
+  "source": "acrenkey.com \u2014 Karnataka RERA Registered Home Buyer Concierge",
+  "voice": "audio/vo.mp3",
+  "captions": {
+    "enabled": true,
+    "style": "vox-highlighter"
+  },
+  "beats": [
+    {
+      "type": "subject",
+      "line": "Buying a home in Bengaluru feels like a maze.",
+      "subject": "hook_couple",
+      "push": 0.02,
+      "points": {
+        "face_w": [
+          1024,
+          552
+        ],
+        "tablet": [
+          1192,
+          976
+        ]
+      },
+      "fig": "FIG. 01",
+      "title": [
+        "Bengaluru",
+        "Home Search"
+      ],
+      "title_cues": [
+        4,
+        "Bengaluru"
+      ],
+      "note": {
+        "text": "overwhelming.",
+        "cue": "maze-4",
+        "arrow_to": "tablet"
+      },
+      "annotate": [
+        {
+          "circle": "tablet",
+          "size": [
+            224,
+            176
+          ],
+          "cue": "feels-4"
+        }
+      ],
+      "clipping": {
+        "headline": "BENGALURU HOME BUYER AUDIT",
+        "dek": "Buyers face fragmented listings and hidden project risks before booking.",
+        "body": "Across 363 Bengaluru neighbourhoods, buyers often compare brochure claims without RERA verification, total acquisition cost breakdowns, or unit-level checks."
+      },
+      "prop": "magnifier"
+    },
+    {
+      "type": "diagram",
+      "enter": "wipe",
+      "line": "Most portals push listings instead of checking what actually fits your life.",
+      "image": "floorplan_tower",
+      "push": 0.02,
+      "points": {
+        "balcony": [
+          380,
+          410
+        ],
+        "kitchen": [
+          920,
+          435
+        ],
+        "office": [
+          1270,
+          580
+        ]
+      },
+      "fig": "FIG. 02",
+      "title": [
+        "Pushed",
+        "listings."
+      ],
+      "title_cues": [
+        4,
+        "listings-4"
+      ],
+      "note": {
+        "text": "zero buyer\nfit checks",
+        "cue": "fits-4"
+      },
+      "arrows": [
+        {
+          "path": [
+            [
+              260,
+              160
+            ],
+            [
+              320,
+              280
+            ],
+            [
+              375,
+              360
+            ]
+          ],
+          "cue": "push-4",
+          "dashed": true
+        },
+        {
+          "path": [
+            [
+              990,
+              175
+            ],
+            [
+              955,
+              300
+            ],
+            [
+              925,
+              390
+            ]
+          ],
+          "cue": "checking-4"
+        }
+      ],
+      "circles": [
+        {
+          "at": "kitchen",
+          "size": [
+            175,
+            135
+          ],
+          "cue": "life-6"
+        }
+      ],
+      "tags": [
+        {
+          "text": "SPONSORED",
+          "at": "balcony",
+          "cue": "portals-2",
+          "dx": -140,
+          "dy": -160
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "line": "acre and key flips that with sixty-nine checks before you sign anything.",
+      "fig": "FIG. 03",
+      "number": "69",
+      "number_cue": "sixty-nine",
+      "caption": [
+        "point evaluation before",
+        "you ever sign a cheque"
+      ],
+      "caption_cues": [
+        "checks",
+        "sign"
+      ],
+      "note": {
+        "text": "buyer-first!",
+        "cue": "flips-2"
+      }
+    },
+    {
+      "type": "subject",
+      "line": "First, we map your commute, budget, and true total cost.",
+      "subject": "advisor_map",
+      "push": 0.02,
+      "points": {
+        "face": [
+          1108,
+          320
+        ],
+        "pen": [
+          915,
+          907
+        ]
+      },
+      "fig": "FIG. 04",
+      "title": [
+        "Map Your",
+        "True Cost"
+      ],
+      "title_cues": [
+        4,
+        "cost-4"
+      ],
+      "note": {
+        "text": "68 calculators.",
+        "cue": "budget-4",
+        "arrow_to": "face"
+      },
+      "annotate": [
+        {
+          "circle": "face",
+          "size": [
+            215,
+            245
+          ],
+          "cue": "map-2"
+        }
+      ],
+      "prop": "magnifier"
+    },
+    {
+      "type": "chart",
+      "line": "Next, we compare builder track records, RERA filings, and hidden charges.",
+      "push": 0.0,
+      "fig": "FIG. 05",
+      "title": "Builder Risk vs. Verified Fit",
+      "zero": true,
+      "series": [
+        {
+          "values": [
+            32,
+            48,
+            65,
+            84,
+            96
+          ],
+          "dots": true,
+          "style": "ink",
+          "cue": "compare-2",
+          "tag": "69-POINT SCORE",
+          "label": {
+            "text": "verified",
+            "at": 0.72,
+            "dy": -105
+          }
+        },
+        {
+          "values": [
+            82,
+            78,
+            74,
+            72,
+            70
+          ],
+          "style": "highlight",
+          "cue": "hidden-4",
+          "tag": "HIDDEN RISK",
+          "morph": [
+            {
+              "scale": 0.45,
+              "cue": "RERA"
+            },
+            {
+              "scale": 0.1,
+              "cue": "charges-2"
+            }
+          ]
+        }
+      ],
+      "xlabels": [
+        "RERA",
+        "TITLE",
+        "BUILDER",
+        "DENSITY",
+        "COSTS"
+      ],
+      "note": {
+        "text": "risks caught.",
+        "cue": "charges-2",
+        "arrow_to": [
+          1,
+          0.85
+        ]
+      }
+    },
+    {
+      "type": "diagram",
+      "line": "Every shortlisted flat gets inspected for light, airflow, and layout flaws.",
+      "image": "floorplan_unit",
+      "push": 0.02,
+      "points": {
+        "balcony": [
+          555,
+          225
+        ],
+        "living": [
+          570,
+          495
+        ],
+        "bedroom": [
+          945,
+          420
+        ]
+      },
+      "fig": "FIG. 06",
+      "title": [
+        "Unit-Level",
+        "Inspection"
+      ],
+      "title_cues": [
+        4,
+        "layout-4"
+      ],
+      "note": {
+        "text": "light &\nairflow",
+        "cue": "airflow-2"
+      },
+      "arrows": [
+        {
+          "path": [
+            [
+              490,
+              80
+            ],
+            [
+              520,
+              155
+            ],
+            [
+              545,
+              200
+            ]
+          ],
+          "cue": "light-4",
+          "spark": true
+        },
+        {
+          "path": [
+            [
+              1120,
+              260
+            ],
+            [
+              1040,
+              340
+            ],
+            [
+              975,
+              400
+            ]
+          ],
+          "cue": "airflow-2",
+          "dashed": true
+        }
+      ],
+      "circles": [
+        {
+          "at": "living",
+          "size": [
+            155,
+            130
+          ],
+          "cue": "layout-4",
+          "label": "LAYOUT CHECK"
+        }
+      ],
+      "tags": [
+        {
+          "text": "DAYLIGHT",
+          "at": "balcony",
+          "cue": "light-4",
+          "dx": -180,
+          "dy": -120
+        }
+      ]
+    },
+    {
+      "type": "subject",
+      "line": "Then we negotiate terms and coordinate loans right up to possession.",
+      "subject": "diligence_meeting",
+      "push": 0.02,
+      "points": {
+        "advisor": [
+          747,
+          721
+        ],
+        "buyers": [
+          1340,
+          773
+        ]
+      },
+      "fig": "FIG. 07",
+      "title": [
+        "Negotiate",
+        "& Close"
+      ],
+      "title_cues": [
+        4,
+        "loans-4"
+      ],
+      "note": {
+        "text": "up to keys.",
+        "cue": "possession-4",
+        "arrow_to": "advisor"
+      },
+      "annotate": [
+        {
+          "circle": "advisor",
+          "size": [
+            232,
+            257
+          ],
+          "cue": "negotiate-4"
+        }
+      ]
+    },
+    {
+      "type": "closer",
+      "line": "All for zero buyer fee. Your move, backed by data.",
+      "subject": "family_closer",
+      "push": 0.0,
+      "scribble": false,
+      "headline": [
+        "ZERO FEE.",
+        "THE MODEL:"
+      ],
+      "headline_cues": [
+        "zero",
+        "move"
+      ],
+      "ransom": "ACRE&KEY.",
+      "ransom_cue": "data-4",
+      "annotate": []
+    }
+  ]
+}
