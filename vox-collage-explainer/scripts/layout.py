@@ -81,6 +81,9 @@ def text_w(text, size, k=0.56):
 class Scene:
     def __init__(self, sb, cutouts, timing):
         self.sb, self.cut, self.timing = sb, cutouts, timing
+        self.portrait = sb.get('format') == '9:16'
+        self.W = 1080 if self.portrait else W
+        self.H = 1920 if self.portrait else H
         self.layers, self.beats, self.sfx, self.warn = [], [], [], []
 
     # -- brush layers (geometry in comp px, stored relative to the layer canvas)
@@ -195,8 +198,12 @@ class Scene:
         if any(b['top'] for b in self.beats): self.wipe_layer()
         self.auto_sfx()
         voice = self.sb.get('voice', 'audio/vo.mp3')
-        res = dict(fps=FPS, width=W, height=H, duration=self.beats[-1]['end'], voice=dict(src=voice, start=VO_START),
+        res = dict(fps=FPS, width=self.W, height=self.H, duration=self.beats[-1]['end'], voice=dict(src=voice, start=VO_START),
                    layers=self.layers, beats=self.beats, sfx=sorted(self.sfx, key=lambda s: s[1]))
+        default_safe = {'left': 60, 'right': 140, 'top': 100, 'bottom': 420} if self.portrait else {'left': 60, 'right': 60, 'top': 50, 'bottom': 120}
+        res['safe'] = self.sb.get('safe', default_safe)
+        if self.portrait:
+            res['format'] = '9:16'
         caps = self.build_captions()
         if caps: res['captions'] = caps
         return res
@@ -228,11 +235,13 @@ class Scene:
 
     def wipe_layer(self):
         r = random.Random(4); scr = []
-        for row in range(12):
+        rows = 19 if self.portrait else 12
+        cols = 7 if self.portrait else 10
+        for row in range(rows):
             y0 = -120 + row * 115
-            pts = [[-160 + k * 260 + r.uniform(-25, 25), y0 + (135 if k % 2 else 0) + r.uniform(-20, 20)] for k in range(10)]
+            pts = [[-160 + k * 260 + r.uniform(-25, 25), y0 + (135 if k % 2 else 0) + r.uniform(-20, 20)] for k in range(cols)]
             scr.append(pts if row % 2 == 0 else pts[::-1])
-        self.layers.append(dict(id='wipe', x=0, y=0, w=W, h=H, kind='scribble', strokes=scr, color='#9E3F23', gradient=['#B84B29', '#8A3319'], weight=22, reveal=220))
+        self.layers.append(dict(id='wipe', x=0, y=0, w=self.W, h=self.H, kind='scribble', strokes=scr, color='#9E3F23', gradient=['#B84B29', '#8A3319'], weight=22, reveal=220))
 
     def auto_sfx(self):
         for b in self.beats:
@@ -327,6 +336,37 @@ class Scene:
     # ------------------------------------------------------------ beat types
     def beat_subject(self, i, beat, b):
         name = beat['subject']; c = self.cut[name]
+        if self.portrait:
+            k = min(1.0, 880 / c['w'], 760 / c['h'])
+            w, h = c['w'] * k, c['h'] * k
+            x = min(max(510 - w / 2, 60), 960 - w)
+            y = 1420 - h if c.get('touches_bottom') else 1390 - h
+            self.cut_scale = c['scale']
+            mp = self.place(name, x, y, k)
+            E = b['elements']
+            E.append(dict(t='grid', x=520, y=90, w=460, h=380, rot=1.5))
+            pe = self.prop_el(beat.get('prop'), 720, 160, 210, -24, 12)
+            if pe: E.append(pe)
+            bw = max(w * 0.72, 560)
+            bx = x + w * 0.5
+            poly = [[bx - bw * 0.46, y + h * 0.13], [bx + bw * 0.47, y + h * 0.076], [bx + bw * 0.53, y + h * 0.68], [bx - bw * 0.40, y + h * 0.725]]
+            E.append(dict(t='brush', id=self.block(f'b{i}_block', poly), **{'from': 0, 'to': 9}, ease='out'))
+            if beat.get('scribble', True):
+                sx0 = max(36, bx - bw * 0.56)
+                E.append(dict(t='brush', id=self.ink(f'b{i}_scribble', [zigzag(sx0, y + h * 0.13, sx0 + bw * 0.22, y + h * 0.10, 5, 30, i + 3)], 1.7, 54),
+                              **{'from': 14, 'to': 24}))
+            wig = beat.get('wiggle')
+            span = (self.cue(i, wig.get('from'), 6), self.cue(i, wig.get('to'), b['end'] - b['start'] - 14)) if wig else None
+            E.append(self.cutout_el(name, x, y, k, 2, wiggle_span=span))
+            if beat.get('clipping'):
+                cl = beat['clipping']; E.append(dict(t='clipping', x=60, y=1080, w=360, h=350, rot=-2, at=6, **cl))
+            circles = self.annotations(i, beat, b, mp, k)
+            ny = self.title_column(i, beat, b, 68, 178, 66, 74, 122) + 28
+            note = self.note(i, beat, b, 78, ny, 60, 32, max_w=540)
+            if note and beat['note'].get('arrow_to'):
+                ref = beat['note']['arrow_to']
+                self.note_arrow(i, b, note, self.arrow_target(circles, ref, self.point(beat, ref, mp)), kind='down')
+            return
         k = min(1.0, 1000 / c['w'], 900 / c['h'])
         w, h = c['w'] * k, c['h'] * k
         y = H + 40 - h if c.get('touches_bottom') else H - h - 70
@@ -352,8 +392,11 @@ class Scene:
         E.append(self.cutout_el(name, x, y, k, 2, wiggle_span=span))
         circles = self.annotations(i, beat, b, mp, k)
         cx = max(1420, x + w + 30)
-        ny = self.title_column(i, beat, b, cx - 2, 340, 76, 85, 282) + 46
-        note = self.note(i, beat, b, cx + 10, ny, 92, 32, max_w=1880 - cx - 30)
+        t_lines = beat.get('title') or []
+        ml = max((len(l) for l in t_lines), default=1)
+        t_sz = min(76, int((1855 - cx) / (ml * 0.56))) if ml else 76
+        ny = self.title_column(i, beat, b, cx - 2, 340, t_sz, int(t_sz * 1.12), 282) + 46
+        note = self.note(i, beat, b, cx + 10, ny, 92, 32, max_w=1850 - cx - 20)
         if note and beat['note'].get('arrow_to'):
             ref = beat['note']['arrow_to']
             self.note_arrow(i, b, note, self.arrow_target(circles, ref, self.point(beat, ref, mp)))
@@ -361,6 +404,55 @@ class Scene:
 
     def beat_diagram(self, i, beat, b):
         name = beat['image']; c = self.cut[name]
+        if self.portrait:
+            k = min(1.0, 840 / c['w'], 660 / c['h'])
+            w, h = c['w'] * k, c['h'] * k
+            x, y = 510 - w / 2, 970 - h / 2
+            self.cut_scale = c['scale']
+            mp = self.place(name, x, y, k)
+            E = b['elements']
+            E.append(dict(t='grid', x=510, y=90, w=470, h=380, rot=1))
+            r = 0.424 * max(w, h); cx0, cy0 = x + w / 2, y + h / 2 + 7
+            disc = [[cx0 + math.cos(a) * r * (1 + 0.025 * math.sin(5 * a)), cy0 + math.sin(a) * r * (1 + 0.025 * math.sin(5 * a))]
+                    for a in [q / 40 * 2 * math.pi for q in range(40)]]
+            E.append(dict(t='brush', id=self.block(f'b{i}_disc', disc, rows=7), **{'from': 0, 'to': 10}, ease='out'))
+            E.append(self.cutout_el(name, x, y, k, 2))
+            pe = self.prop_el(beat.get('prop'), 720, 160, 210, -14, 22)
+            if pe: E.append(pe)
+            for n, ar in enumerate(beat.get('arrows', [])):
+                pts = [self.point(beat, p, mp) for p in ar['path']]
+                body = bez(pts, n=12 * len(pts))
+                strokes = [body] + head(body, 30)
+                if ar.get('spark'):
+                    sx, sy = pts[0]
+                    strokes += [[[sx + math.cos(a) * 20, sy + math.sin(a) * 20], [sx + math.cos(a) * 44, sy + math.sin(a) * 44]]
+                                for a in (math.radians(d) for d in (-150, -110, -70, -30))]
+                at = self.cue(i, ar.get('cue'), 12 + 20 * n)
+                if ar.get('dashed'):
+                    lid = self.layer(f'b{i}_arrow{n}', 'dashed', strokes, color=INK, weight=2.5, dashed=[0], dash=24, gap=16, reveal=48)
+                else:
+                    lid = self.ink(f'b{i}_arrow{n}', strokes, weight=2.2, reveal=50)
+                E.append(dict(t='brush', id=lid, **{'from': at, 'to': at + 15}, ease='sin' if ar.get('dashed') else 'inout'))
+            for n, ci in enumerate(beat.get('circles', [])):
+                p = self.point(beat, ci['at'], mp)
+                rx, ry = [v * k * self.cut_scale for v in ci.get('size', [150, 100])]
+                at = self.cue(i, ci.get('cue'), 30)
+                strokes = [ellipse_pts(p[0], p[1] + 4, rx, ry, 190, 1.08, -8, seed=n + 5)]
+                lx0 = p[0] + rx * 1.1
+                if ci.get('label'):
+                    strokes.append([[lx0, p[1] + 10], [min(700, lx0 + 80), p[1] + 18]])
+                lid = self.ink(f'b{i}_circle{n}', strokes, weight=2.1, reveal=44)
+                E.append(dict(t='brush', id=lid, **{'from': at, 'to': at + 11}))
+                if ci.get('label'):
+                    E.append(dict(t='tag', text=ci['label'], x=min(700, lx0 + 84), y=p[1] - 2, at=at + 6, size=24, rot=2))
+            for n, tg in enumerate(beat.get('tags', [])):
+                p = self.point(beat, tg['at'], mp)
+                tx = min(max(65, p[0] + tg.get('dx', -180) * 0.7), 700)
+                ty = max(470, p[1] + tg.get('dy', -106) * 0.85)
+                E.append(dict(t='tag', text=tg['text'], x=tx, y=ty, at=self.cue(i, tg.get('cue'), 14), size=24, rot=-3))
+            ny = self.title_column(i, beat, b, 68, 178, 66, 74, 122, default_at=6, gap=14) + 28
+            self.note(i, beat, b, 78, ny, 48, 60, swipe=False, max_w=460)
+            return
         k = min(1.0, 880 / c['w'], 700 / c['h'])
         w, h = c['w'] * k, c['h'] * k
         x, y = 700 - w / 2, 533 - h / 2
@@ -400,25 +492,37 @@ class Scene:
             lid = self.ink(f'b{i}_circle{n}', strokes, weight=2.1, reveal=44)
             E.append(dict(t='brush', id=lid, **{'from': at, 'to': at + 11}))
             if ci.get('label'):
-                E.append(dict(t='tag', text=ci['label'], x=lx0 + 108, y=p[1] - 2, at=at + 6, size=22, rot=2))
+                E.append(dict(t='tag', text=ci['label'], x=lx0 + 108, y=p[1] - 2, at=at + 6, size=24, rot=2))
         for n, tg in enumerate(beat.get('tags', [])):
             p = self.point(beat, tg['at'], mp)
             E.append(dict(t='tag', text=tg['text'], x=p[0] + tg.get('dx', -225), y=p[1] + tg.get('dy', -106),
-                          at=self.cue(i, tg.get('cue'), 14), size=22, rot=-3))
+                          at=self.cue(i, tg.get('cue'), 14), size=24, rot=-3))
         ny = self.title_column(i, beat, b, 1298, 246, 72, 79, 190, default_at=6, gap=14) + 62
         self.note(i, beat, b, 1310, ny, 50, 60, swipe=False, max_w=560)
 
     def beat_chart(self, i, beat, b):
         E = b['elements']
         E.append(dict(t='slide', at=0, grid=True))
-        if beat.get('fig'): E.append(dict(t='tag', text=beat['fig'], x=232, y=112, at=7))
-        title = beat.get('title')
-        if title:
-            E.append(dict(t='typed', x=230, y=168, size=72, lh=1.1, font='serif',
-                          lines=[dict(text=title if isinstance(title, str) else title[0], at=9)]))
-        pe = self.prop_el(beat.get('prop'), 1680, 535, 255, -14, 14)
-        if pe: E.append(pe)
-        X0, X1, Y0, Y1 = 230, 1690, 360, 840
+        if self.portrait:
+            if beat.get('fig'): E.append(dict(t='tag', text=beat['fig'], x=70, y=120, at=7))
+            title = beat.get('title')
+            if title:
+                t_txt = title if isinstance(title, str) else title[0]
+                t_sz = min(54, int(860 / max(1, len(t_txt) * 0.56)))
+                E.append(dict(t='typed', x=70, y=182, size=t_sz, lh=1.1, font='serif',
+                              lines=[dict(text=t_txt, at=9)]))
+            pe = self.prop_el(beat.get('prop'), 740, 150, 200, -14, 14)
+            if pe: E.append(pe)
+            X0, X1, Y0, Y1 = 100, 880, 480, 1160
+        else:
+            if beat.get('fig'): E.append(dict(t='tag', text=beat['fig'], x=232, y=112, at=7))
+            title = beat.get('title')
+            if title:
+                E.append(dict(t='typed', x=230, y=168, size=72, lh=1.1, font='serif',
+                              lines=[dict(text=title if isinstance(title, str) else title[0], at=9)]))
+            pe = self.prop_el(beat.get('prop'), 1680, 535, 255, -14, 14)
+            if pe: E.append(pe)
+            X0, X1, Y0, Y1 = 230, 1690, 360, 840
         series = beat['series']
         vals = [self.series_values(s) for s in series]
         allv = []
@@ -434,6 +538,7 @@ class Scene:
         ymap = lambda v: Y1 - (v - lo) / (hi - lo) * (Y1 - Y0)
         pts_of = lambda vv: [[X0 + (X1 - X0) * q / (len(vv) - 1), ymap(v)] for q, v in enumerate(vv)]
         finals = []
+        post_els = []
         for n, (s, vv) in enumerate(zip(series, vals)):
             at = max(8, self.cue(i, s.get('cue'), 11 + 22 * n))     # the sheet is still sliding in before frame 8
             style = s.get('style', 'ink')
@@ -464,17 +569,25 @@ class Scene:
                 E.append(dict(t='dots', pts=[[round(p[0], 1), round(p[1], 1)] for p in pts], at=at + dur, r=7, every=1))
             if s.get('label'):
                 lb = s['label']; f = lb.get('at', 0.2); p = pts[min(len(pts) - 1, int(f * (len(pts) - 1)))]
-                E.append(dict(t='hand', text=lb['text'], x=p[0] - 20, y=p[1] + lb.get('dy', -150), size=52, rot=-5,
-                              pill=True, **{'from': at + 9, 'to': at + 18}))
+                post_els.append(dict(t='hand', text=lb['text'], x=p[0] - 20, y=p[1] + lb.get('dy', -150), size=52, rot=-5,
+                                     pill=True, **{'from': at + 9, 'to': at + 18}))
             if s.get('tag'):
-                ty = pts[0][1] - 46 if pts[0][1] > (Y0 + Y1) / 2 else pts[0][1] + 18
-                E.append(dict(t='typed', x=X0 + 2, y=ty, size=24, font='elite', cps=3, pill=True, lines=[dict(text=s['tag'], at=at + 6)]))
+                has_higher = any(pts_of(vals[m])[0][1] < pts[0][1] for m in range(len(series)) if m != n)
+                if has_higher:
+                    ty = pts[0][1] + 20
+                else:
+                    ty = pts[0][1] - 46 if pts[0][1] > (Y0 + Y1) / 2 else pts[0][1] + 18
+                tag_sz = 26 if self.portrait else 24
+                post_els.append(dict(t='typed', x=X0 + 2, y=ty, size=tag_sz, font='elite', cps=3, pill=True, lines=[dict(text=s['tag'], at=at + 6)]))
+        E.extend(post_els)
+        xl_sz = 26 if self.portrait else 24
         for n, xl in enumerate(beat.get('xlabels', [])):
             xl = xl if isinstance(xl, dict) else dict(text=xl, at=n / max(1, len(beat['xlabels']) - 1))
-            E.append(dict(t='typed', x=X0 + (X1 - X0) * xl['at'] - 30, y=Y1 + 26, size=22, font='elite', cps=4, lines=[dict(text=xl['text'], at=12)]))
+            E.append(dict(t='typed', x=X0 + (X1 - X0) * xl['at'] - 30, y=Y1 + 26, size=xl_sz, font='elite', cps=4, lines=[dict(text=xl['text'], at=12)]))
         n = beat.get('note')
         if n:
-            note = self.note(i, beat, b, 1420, 246, 54, 60, swipe=False, max_w=460)
+            nx, ny = (520, 320) if self.portrait else (1420, 246)
+            note = self.note(i, beat, b, nx, ny, 50 if self.portrait else 54, 60, swipe=False, max_w=380 if self.portrait else 420)
             if n.get('arrow_to'):
                 si, f = n['arrow_to']; fp = finals[si]; p = fp[min(len(fp) - 1, int(f * (len(fp) - 1)))]
                 self.note_arrow(i, b, note, [p[0] + 12, p[1] - 10], kind='down')
@@ -492,6 +605,25 @@ class Scene:
 
     def beat_stat(self, i, beat, b):
         E = b['elements']
+        if self.portrait:
+            E.append(dict(t='grid', x=500, y=1040, w=460, h=380, rot=1.5))
+            poly = [[110, 440], [910, 412], [932, 745], [88, 778]]
+            E.append(dict(t='brush', id=self.block(f'b{i}_block', poly), **{'from': 0, 'to': 9}, ease='out'))
+            pe = self.prop_el(beat.get('prop'), 100, 1080, 240, -14, 14)
+            if pe: E.append(pe)
+            if beat.get('fig'): E.append(dict(t='tag', text=beat['fig'], x=115, y=355, at=4))
+            num = beat['number']
+            size = min(195, int(760 / (len(num) * 0.82)))
+            at = self.cue(i, beat.get('number_cue'), 6)
+            E.append(dict(t='typed', x=510, y=590 - size * 0.56, size=size, lh=1.0, font='serif', align='center', pill=True, cps=3,
+                          lines=[dict(text=num, at=at)]))
+            cap = beat.get('caption') or []
+            if isinstance(cap, str): cap = [cap]
+            if cap:
+                E.append(dict(t='typed', x=510, y=840, size=52, lh=1.18, font='serif', align='center',
+                              lines=[dict(text=t, at=self.cue(i, (beat.get('caption_cues') or [None] * 9)[q], at + 10 + 14 * q)) for q, t in enumerate(cap)]))
+            self.note(i, beat, b, 460, 1140, 62, at + 24, max_w=450)
+            return
         E.append(dict(t='grid', x=1380, y=640, w=460, h=380, rot=1.5))
         poly = [[470, 245], [1450, 212], [1478, 575], [445, 612]]
         E.append(dict(t='brush', id=self.block(f'b{i}_block', poly), **{'from': 0, 'to': 9}, ease='out'))
@@ -501,16 +633,60 @@ class Scene:
         num = beat['number']
         size = min(210, int(1250 / (len(num) * 0.82)))
         at = self.cue(i, beat.get('number_cue'), 6)
-        E.append(dict(t='ransom', text=num, x=960, y=410 - size * 0.62, at=at, size=size, align='center'))
+        E.append(dict(t='typed', x=960, y=410 - size * 0.56, size=size, lh=1.0, font='serif', align='center', pill=True, cps=3,
+                      lines=[dict(text=num, at=at)]))
         cap = beat.get('caption') or []
         if isinstance(cap, str): cap = [cap]
         if cap:
             E.append(dict(t='typed', x=960, y=660, size=60, lh=1.15, font='serif', align='center',
                           lines=[dict(text=t, at=self.cue(i, (beat.get('caption_cues') or [None] * 9)[q], at + 10 + 14 * q)) for q, t in enumerate(cap)]))
-        self.note(i, beat, b, 1150, 880, 64, at + 24, max_w=640)
+        self.note(i, beat, b, 1150, 860, 64, at + 24, max_w=640)
 
     def beat_closer(self, i, beat, b):
         name = beat['subject']; c = self.cut[name]
+        if self.portrait:
+            k = min(1.0, 840 / c['w'], 680 / c['h'])
+            w, h = c['w'] * k, c['h'] * k
+            x = max(60, 510 - w / 2)
+            y = 1490 - h
+            self.cut_scale = c['scale']
+            mp = self.place(name, x, y, k)
+            E = b['elements']
+            E.append(dict(t='sheet', x=60, y=105, w=880, h=640))
+            if beat.get('scribble', False):
+                E.append(dict(t='brush', id=self.ink(f'b{i}_scribble', [zigzag(120, 520, 340, 510, 6, 24, i + 9)], 1.7, 54), **{'from': 20, 'to': 30}))
+            pe = self.prop_el(beat.get('prop'), 720, 480, 190, -35, 18)
+            if pe: E.append(pe)
+            bw = max(w * 0.72, 520)
+            bx = x + w * 0.5
+            poly = [[bx - bw * 0.45, y + h * 0.08], [bx + bw * 0.47, y + h * 0.08], [bx + bw * 0.50, y + h * 0.88], [bx - bw * 0.44, y + h * 0.92]]
+            E.append(dict(t='brush', id=self.block(f'b{i}_block', poly), **{'from': 0, 'to': 8}, ease='out'))
+            E.append(self.cutout_el(name, x, y, k, 2))
+            circles = self.annotations(i, beat, b, mp, k, default_at=34)
+            lines = beat.get('headline') or []
+            cues = beat.get('headline_cues') or [None] * len(lines)
+            E.append(dict(t='typed', x=115, y=165, size=66, lh=1.1, font='serif', cps=3,
+                          lines=[dict(text=t, at=self.cue(i, cu, 5 + 14 * q)) for q, (t, cu) in enumerate(zip(lines, cues))]))
+            rw = beat.get('ransom')
+            if rw:
+                size = 76
+                ry = 165 + 76 * len(lines) + 20
+                at = self.cue(i, beat.get('ransom_cue'), 26)
+                E.append(dict(t='typed', x=115, y=ry, size=size, lh=1.1, font='serif', cps=3,
+                              lines=[dict(text=rw, at=at)]))
+                uy = ry + size + 10
+                ul = self.highlight(f'b{i}_underline', [[[115, uy], [300, uy - 4], [115 + min(520, len(rw) * 44), uy - 8]]], weight=6.0, reveal=90)
+                E.append(dict(t='brush', id=ul, **{'from': at + 8, 'to': at + 18}, ease='outcubic'))
+            src = self.sb.get('source')
+            if src:
+                words, rows, cur = src.split(), [], ''
+                for wd in words:
+                    if len(cur) + len(wd) + 1 > 34 and cur: rows.append(cur); cur = wd
+                    else: cur = (cur + ' ' + wd).strip()
+                rows.append(cur)
+                E.append(dict(t='typed', x=115, y=620, size=26, lh=1.3, font='elite', cps=6,
+                              lines=[dict(text=('Source: ' if q == 0 else '') + r, at=14 + 6 * q) for q, r in enumerate(rows[:3])]))
+            return
         k = min(1.0, 1180 / c['w'], 900 / c['h'])
         w, h = c['w'] * k, c['h'] * k
         x = max(60, 650 - w / 2) if w < 1100 else 60
@@ -546,11 +722,11 @@ class Scene:
         if src:
             words, rows, cur = src.split(), [], ''
             for wd in words:
-                if len(cur) + len(wd) + 1 > 32 and cur: rows.append(cur); cur = wd
+                if len(cur) + len(wd) + 1 > 28 and cur: rows.append(cur); cur = wd
                 else: cur = (cur + ' ' + wd).strip()
             rows.append(cur)
-            E.append(dict(t='typed', x=1302, y=918, size=20, lh=1.35, font='elite', cps=6,
-                          lines=[dict(text=('Source: ' if q == 0 else '') + r, at=14 + 6 * q) for q, r in enumerate(rows[:3])]))
+            E.append(dict(t='typed', x=1302, y=882, size=24, lh=1.3, font='elite', cps=6,
+                          lines=[dict(text=('Source: ' if q == 0 else '') + r, at=14 + 6 * q) for q, r in enumerate(rows[:2])]))
         n = beat.get('note')
         if n:
             ref = n.get('under') or next(iter(circles), None)

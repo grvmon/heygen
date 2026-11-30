@@ -703,7 +703,9 @@ def _text_box(el, beat_dur):
         return x0, el['y'], x0 + w, el['y'] + h, f0, txt
     if t == 'hand':
         txt = el.get('text', ''); sz = el.get('size', 48)
-        return el['x'], el['y'], el['x'] + max(40, len(txt) * sz * 0.52), el['y'] + sz * 1.15, el.get('from', 0), txt
+        lines = txt.split('\n')
+        mw = max((len(l) for l in lines), default=1)
+        return el['x'], el['y'], el['x'] + max(40, mw * sz * 0.52), el['y'] + sz * 1.15 * len(lines), el.get('from', 0), txt
     if t == 'ransom':
         txt = el.get('text', ''); sz = el.get('size', 90)
         w = max(60, len(txt) * sz * 0.85); h = sz * 1.3
@@ -716,9 +718,16 @@ def _text_box(el, beat_dur):
 
 
 def qc_scene(p, scene, sb, cut):
-    """Validate scene.json geometry, assets, overlaps, and bounds -> (errors, warnings)."""
+    """Validate scene.json geometry, assets, overlaps, safe area, and font floors -> (errors, warnings)."""
     errs, warns = [], []
     W, H = scene.get('width', 1920), scene.get('height', 1080)
+    portrait = H > W
+    default_safe = {'left': 60, 'right': 140, 'top': 100, 'bottom': 420} if portrait else {'left': 60, 'right': 60, 'top': 50, 'bottom': 120}
+    safe = scene.get('safe') or default_safe
+    sx0, sy0 = safe.get('left', default_safe['left']), safe.get('top', default_safe['top'])
+    sx1, sy1 = W - safe.get('right', default_safe['right']), H - safe.get('bottom', default_safe['bottom'])
+    if sx0 < default_safe['left'] or safe.get('right', 0) < default_safe['right'] or sy0 < default_safe['top'] or safe.get('bottom', 0) < default_safe['bottom']:
+        errs.append(f'safe area {safe} is narrower than platform minimum {default_safe}')
     vo = p / 'public' / sb.get('voice', 'audio/vo.mp3')
     if not vo.exists(): errs.append(f'missing voiceover: {vo}')
     for k, m in cut.items():
@@ -747,8 +756,19 @@ def qc_scene(p, scene, sb, cut):
             tb = _text_box(el, dur)
             if not tb: continue
             x0, y0, x1, y1, f0, label = tb
-            if x0 < -10 or x1 > W + 10 or y0 < -10 or y1 > H + 10:
-                warns.append(f'beat {bi + 1} text near/outside edge ({int(x0)},{int(y0)}..{int(x1)},{int(y1)}): "{label[:32]}"')
+            if x0 < sx0 - 2 or x1 > sx1 + 2 or y0 < sy0 - 2 or y1 > sy1 + 2:
+                errs.append(f'beat {bi + 1} text outside safe area [{sx0}..{sx1}, {sy0}..{sy1}] ({int(x0)},{int(y0)}..{int(x1)},{int(y1)}): "{label[:32]}"')
+            et = el.get('t')
+            sz = el.get('size', 36)
+            if et == 'tag' and sz < 24:
+                errs.append(f'beat {bi + 1} tag "{label[:24]}" font {sz}px < 24px minimum')
+            elif et == 'hand' and sz < 44:
+                errs.append(f'beat {bi + 1} hand "{label[:24]}" font {sz}px < 44px minimum')
+            elif et == 'typed':
+                fnt = el.get('font', 'serif')
+                min_sz = (26 if portrait else 24) if fnt == 'elite' else 48
+                if sz < min_sz:
+                    errs.append(f'beat {bi + 1} typed ({fnt}) "{label[:24]}" font {sz}px < {min_sz}px minimum')
             boxes.append((x0, y0, x1, y1, f0, label))
         for i in range(len(boxes)):
             ax0, ay0, ax1, ay1, _, alab = boxes[i]

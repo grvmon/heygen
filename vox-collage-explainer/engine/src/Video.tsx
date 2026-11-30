@@ -264,12 +264,14 @@ const Sheet: React.FC<{ el: El }> = ({ el }) => (
 
 // A big sheet of warm paper that slides in from the right with its torn edge leading; optional graph grid.
 const Slide: React.FC<{ el: El }> = ({ el }) => {
+  const { width, height } = useVideoConfig();
   const frame = useCurrentFrame();
   const at = el.at ?? 0;
-  const left = interpolate(frame, [at, at + 7], [2000, 70], { ...clamp, easing: Easing.out(Easing.cubic) });
+  const targetX = width > height ? 70 : 30;
+  const left = interpolate(frame, [at, at + 7], [width + 80, targetX], { ...clamp, easing: Easing.out(Easing.cubic) });
   const torn = Array.from({ length: 24 }, (_, i) => `${(random(`torn${i}`) * 2.2).toFixed(2)}% ${(100 - i * 100 / 23).toFixed(2)}%`);
   return (
-    <div style={{ position: "absolute", left, top: -60, width: 1960, height: 1200, filter: "drop-shadow(-10px 0 14px rgba(40,30,10,0.25))" }}>
+    <div style={{ position: "absolute", left, top: -60, width: width + 80, height: height + 120, filter: "drop-shadow(-10px 0 14px rgba(40,30,10,0.25))" }}>
       <div style={{ position: "absolute", inset: 0, background: "#FAFAFA", clipPath: `polygon(3% 0, 100% 0, 100% 100%, ${torn.join(", ")})` }}>
         <Tex src="tex/paper.jpg" style={{ mixBlendMode: "multiply", opacity: 0.18 }} />
         {el.grid && (
@@ -341,9 +343,9 @@ const Captions: React.FC<{ cfg: CapCfg; safe?: Safe }> = ({ cfg, safe = { left: 
   const active = chunks.find((ch) => frame >= ch[0].s && frame <= ch[ch.length - 1].e + 4);
   if (!active || cfg.style === "none") return null;
 
-  const bottom = height > width ? Math.max(48, safe.bottom - 105) : 72;
+  const bottom = height > width ? Math.max(48, safe.bottom - 125) : 72;
   const cx = (safe.left + width - safe.right) / 2;
-  const fSize = height > width ? 36 : 34;
+  const fSize = height > width ? 42 : 36;
 
   if (cfg.style === "vox-dymo-tape") {
     return (

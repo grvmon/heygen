@@ -11,12 +11,12 @@ The user gives a topic. You deliver a finished MP4 (1920x1080, H.264/AAC, defaul
 
 It is a paper collage animated by hand. On a crisp Titanium Frost (`#FAFAFA`) board, a black-and-white photo or engraving is cut out with a thin `#FAFAFA` edge and a newspaper halftone dot screen, and slapped down on a painted terracotta gradient block (`#E88D67` → `#9E3F23`). Obsidian Black (`#2B2D31`) felt-pen notes circle and point at things, gradient brush underlines sit cleanly beneath key words, a grid panel and a clipped newspaper column sit behind, and big serif titles type on. The last beat lands on a ransom-note word. Everything moves "on twos", while the textures and line jitter move slowly, so it feels handmade rather than jittery, and every text element maintains WCAG 7AAA (`>= 7.0:1`) contrast. `#E88D67` → `#9E3F23` is the only accent gradient—don't use a dark background.
 
-### Word-synced captions
+### Word-synced captions (`vox-ank` style)
 Every video automatically generates word-synced captions rendered above the beats:
-- **Chunking:** 3–5 word chunks grouped cleanly on natural pauses and sentence punctuation, aligned to word-level timestamps in `timing.json`.
-- **Instagram safe area:** Placed safely above platform UI controls (`bottom: >= 400px`, `left: >= 60px`, `right: >= 120px`), horizontally centered.
-- **Typography & contrast:** Rendered in **Manrope** (600 weight) at 32px with `#2B2D31` Obsidian Black text on an organic torn-edge paper badge.
-- **Hand-drawn highlighter wash:** The currently spoken word dynamically pops inside an asymmetric chisel-tip marker stroke with rough hand-torn edges, a -1.2° hand-tilt, and terracotta/deep-earth gouache gradient with `#FAFAFA` text (exceeding WCAG 7AAA `>= 7.0:1` contrast).
+- **Chunking:** 3-word chunks grouped cleanly and aligned to word-level timestamps in `timing.json`.
+- **Safe area:** Placed cleanly inside platform safe bounds (`bottom: 72px` in 16:9 YouTube; `bottom: 295px` in 9:16 Instagram Reels / YouTube Shorts, centered between `safe.left` and `width - safe.right`).
+- **Typography & contrast:** Rendered in **Cormorant Garamond Bold (700)** (`~38px` in 16:9, `~44px` in 9:16) with `#2B2D31` Obsidian Black resting text and zero pill container box.
+- **Highlighter wash:** The currently spoken word highlights with `linear-gradient(135deg, #E88D67, #9E3F23)` terracotta gradient fill, `#FFFFFF` text, and subtle ambient shadow.
 
 The engine handles all of this; your job is the story, the pictures and where the notes point.
 
@@ -118,6 +118,17 @@ Follow these non-negotiable rules learned from production runs:
    - Keep arrows, tags, and circles non-intersecting—extend arrows to within `15–20px` of their target and place diagram tags clear of disc borders.
 7. **Mandatory `VOX qc` gate:** Never deliver before running `VOX make <project>` -> visually inspecting `contact.jpg` & full-res frames -> running `VOX qc <project>` cleanly with `0 errors`.
 8. **Keep global edits clean:** Prefer `storyboard.json` or prompt fixes for one-off tweaks. Only edit `engine/` for reusable bugs, and run `VOX setup` afterward to sync `~/.vox-collage-explainer/engine/`.
+9. **Platform Safe Areas (Hard `VOX qc` Error Gate):**
+   - **16:9 (`1920×1080` YouTube / Desktop):** `safe = { left: 60, right: 60, top: 50, bottom: 120 }` → all text (`typed`, `tag`, `hand`, `clipping`, `num`) must stay inside `x ∈ [60, 1860]`, `y ∈ [50, 960]` to clear player bars and `vox-ank` captions.
+   - **9:16 (`1080×1920` Instagram Reels & YouTube Shorts):** Set `"format": "9:16"` in `storyboard.json`; `safe = { left: 60, right: 140, top: 100, bottom: 420 }` → all text must stay inside `x ∈ [60, 940]`, `y ∈ [100, 1500]` to clear right-side social icons, top status bar, bottom app UI, and `vox-ank` captions.
+   - `VOX qc` rejects any text crossing `safe` as an **`ERROR:`** (non-zero exit).
+10. **Desktop & Mobile Minimum Font Sizes (Hard `VOX qc` Error Gate):**
+   - **Titles / Headlines (`serif`):** `>= 48px` (`54–96px` typical; use Cormorant Garamond Bold 700, including `#FAFAFA` pill-backed `stat` numbers and `closer` cards instead of `Ransom` cutouts).
+   - **Handwritten Notes (`hand`):** `>= 44px` (`48–64px` typical).
+   - **Tags (`tag`):** `>= 24px`.
+   - **Labels / X-Axis / Source (`typed` `elite`):** `>= 24px` in `16:9` and `>= 26px` in `9:16` so text stays legible at phone size (`390px` wide). *(Newspaper `clipping` body copy is exempted as decorative archival texture.)*
+   - **`vox-ank` Captions:** `~38px` in `16:9`, `~44px` in `9:16`.
+11. **Chart Label Z-Order:** In `beat_chart`, always emit `tag` and `label` pills after all `brush` layers so morphed strokes never cross over pill text.
 
 ## Good judgment calls
 
