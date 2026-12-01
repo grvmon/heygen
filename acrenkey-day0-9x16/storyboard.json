@@ -1,6 +1,6 @@
 {
   "title": "Acre&Key Day 0: 69-Point Check (9x16)",
-  "source": "acrenkey.com — 69-Point Bengaluru Buyer Due Diligence",
+  "source": "acrenkey.com — Bengaluru's Home Buyer Concierge",
   "voice": "audio/vo.mp3",
   "format": "9:16",
   "safe": {
@@ -16,13 +16,13 @@
   "beats": [
     {
       "type": "stat",
-      "line": "We run a 69-point check before you buy in Bengaluru.",
+      "line": "We run a 69-point check before you buy or invest in Bengaluru.",
       "fig": "FIG. 01",
       "number": "69",
       "number_cue": "69",
       "caption": [
-        "point check before",
-        "you buy in Bengaluru"
+        "point check before you",
+        "buy or invest in Bengaluru"
       ],
       "caption_cues": [
         "check",
@@ -30,7 +30,7 @@
       ],
       "note": {
         "text": "before you sign.",
-        "cue": "buy",
+        "cue": "invest",
         "swipe": true
       },
       "prop": "magnifier",
@@ -38,13 +38,13 @@
     },
     {
       "type": "subject",
-      "line": "Most buyers spend months comparing base prices, missing red flags in the fine print.",
+      "line": "Most real estate buyers and investors in Bengaluru miss the red flags hiding in the fine print.",
       "subject": "investor_contract",
       "enter": "whip",
       "push": 0.045,
       "points": {
-        "face": [450, 175],
-        "fine_print": [500, 830]
+        "face": [450, 200],
+        "fine_print": [465, 790]
       },
       "fig": "FIG. 02",
       "title": [
@@ -52,11 +52,11 @@
         "Price Trap"
       ],
       "title_cues": [
-        "months",
-        "base"
+        "real",
+        "investors"
       ],
       "note": {
-        "text": "fine print trap.",
+        "text": "the fine print.",
         "cue": "fine",
         "arrow_to": "fine_print"
       },
@@ -68,15 +68,15 @@
         }
       ],
       "clipping": {
-        "headline": "BASE RATE != TOTAL COST",
-        "dek": "Excludes PLC, floor-rise, GST, stamp duty & legal clauses.",
-        "body": "Comparing base price per sqft alone hides 18-24% in total acquisition costs and RERA risks."
+        "headline": "THE HIDDEN COST GAP",
+        "dek": "Why brochure base rates mislead buyers.",
+        "body": "Base rate excludes 18-24% in PLC, floor-rise, GST, stamp duty, and RERA legal risks."
       },
       "focus": "fine_print"
     },
     {
       "type": "diagram",
-      "line": "Wrong location. Inflated pricing. Weak legal checks.",
+      "line": "The wrong location. A price that's too high. Hidden legal problems.",
       "image": "redflags_dossier",
       "enter": "peel",
       "push": 0.035,
@@ -91,34 +91,34 @@
         "Blind Spots"
       ],
       "title_cues": [
-        "Wrong",
-        "Inflated"
+        "wrong",
+        "price"
       ],
       "note": {
         "text": "all avoidable.",
-        "cue": "Weak"
+        "cue": "legal"
       },
       "tags": [
         {
           "text": "WRONG LOCATION",
           "at": "loc",
-          "cue": "Wrong",
+          "cue": "wrong",
           "dx": 90,
           "dy": -110,
           "size": 30
         },
         {
-          "text": "INFLATED PRICING",
+          "text": "PRICED TOO HIGH",
           "at": "price",
-          "cue": "Inflated",
+          "cue": "price",
           "dx": -95,
           "dy": -60,
           "size": 30
         },
         {
-          "text": "WEAK LEGAL CHECKS",
+          "text": "HIDDEN LEGAL RISK",
           "at": "legal",
-          "cue": "Weak",
+          "cue": "legal",
           "dx": 120,
           "dy": -20,
           "size": 30
@@ -128,13 +128,13 @@
         {
           "at": "legal",
           "size": [95, 85],
-          "cue": "Inflated"
+          "cue": "legal"
         }
       ]
     },
     {
       "type": "subject",
-      "line": "So we built due diligence from real on-ground research.",
+      "line": "That's why we built a due diligence approach from real on-ground research.",
       "subject": "field_research",
       "enter": "whip",
       "push": 0.035,
@@ -167,7 +167,7 @@
     },
     {
       "type": "chart",
-      "line": "For 30 days, we're decoding Bengaluru real estate, one lesson a day,",
+      "line": "For the next 30 days, we're decoding Bengaluru real estate, one lesson a day,",
       "enter": "slide",
       "push": 0.0,
       "fig": "FIG. 05",
@@ -211,14 +211,14 @@
         "DAY 30"
       ],
       "note": {
-        "text": "1/day.",
-        "cue": "day",
+        "text": "Day 1 to 30.",
+        "cue": "one",
         "arrow_to": [1, 0.85]
       }
     },
     {
       "type": "diagram",
-      "line": "so you move forward with clarity, not guesswork.",
+      "line": "so you make your property decision with clarity, not guesswork.",
       "image": "clarity_dossier",
       "enter": "peel",
       "push": 0.035,
@@ -233,7 +233,7 @@
         "Clarity"
       ],
       "title_cues": [
-        "forward",
+        "property",
         "clarity"
       ],
       "note": {
@@ -243,7 +243,7 @@
       "arrows": [
         {
           "path": ["sun_in", "sun_living"],
-          "cue": "forward",
+          "cue": "property",
           "spark": true
         }
       ],
@@ -258,7 +258,7 @@
     },
     {
       "type": "closer",
-      "line": "Follow Acre and Key for Day 1, and help Bengaluru buy better.",
+      "line": "Follow Acre and Key for Day 1. Bengaluru's home buyer concierge.",
       "subject": "closer_keys_model",
       "push": 0.0,
       "scribble": false,
@@ -268,12 +268,12 @@
       ],
       "headline_cues": [
         "Follow",
-        "Day"
+        "for"
       ],
       "ransom": "ACRE&KEY.",
-      "ransom_cue": "Acre",
+      "ransom_cue": "Day",
       "annotate": [],
-      "cta": "FOLLOW @ACRENKEY"
+      "cta": "ACRENKEY.COM"
     }
   ]
 }
