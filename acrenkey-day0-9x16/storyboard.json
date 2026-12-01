@@ -1,0 +1,279 @@
+{
+  "title": "Acre&Key Day 0: 69-Point Check (9x16)",
+  "source": "acrenkey.com — 69-Point Bengaluru Buyer Due Diligence",
+  "voice": "audio/vo.mp3",
+  "format": "9:16",
+  "safe": {
+    "left": 65,
+    "right": 140,
+    "top": 269,
+    "bottom": 672
+  },
+  "captions": {
+    "enabled": true,
+    "style": "vox-highlighter"
+  },
+  "beats": [
+    {
+      "type": "stat",
+      "line": "We run a 69-point check before you buy in Bengaluru.",
+      "fig": "FIG. 01",
+      "number": "69",
+      "number_cue": "69",
+      "caption": [
+        "point check before",
+        "you buy in Bengaluru"
+      ],
+      "caption_cues": [
+        "check",
+        "Bengaluru"
+      ],
+      "note": {
+        "text": "before you sign.",
+        "cue": "buy",
+        "swipe": true
+      },
+      "prop": "magnifier",
+      "push": 0.025
+    },
+    {
+      "type": "subject",
+      "line": "Most buyers spend months comparing base prices, missing red flags in the fine print.",
+      "subject": "investor_contract",
+      "enter": "whip",
+      "push": 0.045,
+      "points": {
+        "face": [450, 175],
+        "fine_print": [500, 830]
+      },
+      "fig": "FIG. 02",
+      "title": [
+        "The Base",
+        "Price Trap"
+      ],
+      "title_cues": [
+        "months",
+        "base"
+      ],
+      "note": {
+        "text": "fine print trap.",
+        "cue": "fine",
+        "arrow_to": "fine_print"
+      },
+      "annotate": [
+        {
+          "circle": "fine_print",
+          "size": [145, 95],
+          "cue": "red"
+        }
+      ],
+      "clipping": {
+        "headline": "BASE RATE != TOTAL COST",
+        "dek": "Excludes PLC, floor-rise, GST, stamp duty & legal clauses.",
+        "body": "Comparing base price per sqft alone hides 18-24% in total acquisition costs and RERA risks."
+      },
+      "focus": "fine_print"
+    },
+    {
+      "type": "diagram",
+      "line": "Wrong location. Inflated pricing. Weak legal checks.",
+      "image": "redflags_dossier",
+      "enter": "peel",
+      "push": 0.035,
+      "points": {
+        "loc": [256, 176],
+        "price": [560, 575],
+        "legal": [256, 895]
+      },
+      "fig": "FIG. 03",
+      "title": [
+        "Three Costly",
+        "Blind Spots"
+      ],
+      "title_cues": [
+        "Wrong",
+        "Inflated"
+      ],
+      "note": {
+        "text": "all avoidable.",
+        "cue": "Weak"
+      },
+      "tags": [
+        {
+          "text": "WRONG LOCATION",
+          "at": "loc",
+          "cue": "Wrong",
+          "dx": 90,
+          "dy": -110,
+          "size": 30
+        },
+        {
+          "text": "INFLATED PRICING",
+          "at": "price",
+          "cue": "Inflated",
+          "dx": -95,
+          "dy": -60,
+          "size": 30
+        },
+        {
+          "text": "WEAK LEGAL CHECKS",
+          "at": "legal",
+          "cue": "Weak",
+          "dx": 120,
+          "dy": -20,
+          "size": 30
+        }
+      ],
+      "circles": [
+        {
+          "at": "legal",
+          "size": [95, 85],
+          "cue": "Inflated"
+        }
+      ]
+    },
+    {
+      "type": "subject",
+      "line": "So we built due diligence from real on-ground research.",
+      "subject": "field_research",
+      "enter": "whip",
+      "push": 0.035,
+      "points": {
+        "face": [357, 192],
+        "clipboard": [378, 796]
+      },
+      "fig": "FIG. 04",
+      "title": [
+        "Built On",
+        "Ground Truth"
+      ],
+      "title_cues": [
+        "due",
+        "on-ground"
+      ],
+      "note": {
+        "text": "zero guesswork.",
+        "cue": "research",
+        "arrow_to": "clipboard"
+      },
+      "annotate": [
+        {
+          "circle": "clipboard",
+          "size": [140, 155],
+          "cue": "on-ground"
+        }
+      ],
+      "prop": "magnifier"
+    },
+    {
+      "type": "chart",
+      "line": "For 30 days, we're decoding Bengaluru real estate, one lesson a day,",
+      "enter": "slide",
+      "push": 0.0,
+      "fig": "FIG. 05",
+      "title": "30 Days. 30 Real Lessons.",
+      "zero": true,
+      "series": [
+        {
+          "values": [20, 42, 65, 84, 98],
+          "dots": true,
+          "style": "ink",
+          "cue": "30",
+          "tag": "BUYER CLARITY",
+          "label": {
+            "text": "30 lessons",
+            "at": 0.42,
+            "dy": -105
+          }
+        },
+        {
+          "values": [85, 80, 76, 72, 68],
+          "style": "highlight",
+          "cue": "decoding",
+          "tag": "GUESSWORK",
+          "morph": [
+            {
+              "scale": 0.45,
+              "cue": "real"
+            },
+            {
+              "scale": 0.12,
+              "cue": "lesson"
+            }
+          ]
+        }
+      ],
+      "xlabels": [
+        "DAY 01",
+        "DAY 07",
+        "DAY 15",
+        "DAY 22",
+        "DAY 30"
+      ],
+      "note": {
+        "text": "1/day.",
+        "cue": "day",
+        "arrow_to": [1, 0.85]
+      }
+    },
+    {
+      "type": "diagram",
+      "line": "so you move forward with clarity, not guesswork.",
+      "image": "clarity_dossier",
+      "enter": "peel",
+      "push": 0.035,
+      "points": {
+        "sun_in": [427, 128],
+        "sun_living": [619, 224],
+        "seal": [683, 491]
+      },
+      "fig": "FIG. 06",
+      "title": [
+        "Move With",
+        "Clarity"
+      ],
+      "title_cues": [
+        "forward",
+        "clarity"
+      ],
+      "note": {
+        "text": "not guesswork.",
+        "cue": "guesswork"
+      },
+      "arrows": [
+        {
+          "path": ["sun_in", "sun_living"],
+          "cue": "forward",
+          "spark": true
+        }
+      ],
+      "circles": [
+        {
+          "at": "seal",
+          "size": [145, 145],
+          "cue": "clarity",
+          "label": "RERA VERIFIED"
+        }
+      ]
+    },
+    {
+      "type": "closer",
+      "line": "Follow Acre and Key for Day 1, and help Bengaluru buy better.",
+      "subject": "closer_keys_model",
+      "push": 0.0,
+      "scribble": false,
+      "headline": [
+        "FOLLOW FOR",
+        "DAY 01:"
+      ],
+      "headline_cues": [
+        "Follow",
+        "Day"
+      ],
+      "ransom": "ACRE&KEY.",
+      "ransom_cue": "Acre",
+      "annotate": [],
+      "cta": "FOLLOW @ACRENKEY"
+    }
+  ]
+}

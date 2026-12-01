@@ -476,9 +476,11 @@ class Scene:
                     E.append(dict(t='tag', text=ci['label'], x=min(620, lx0 + 84), y=p[1] - 2, at=at + 6, size=24, rot=2))
             for n, tg in enumerate(beat.get('tags', [])):
                 p = self.point(beat, tg['at'], mp)
-                tx = min(max(65, p[0] + tg.get('dx', -180) * 0.7), 680)
+                tsz = tg.get('size', 24)
+                est_w = max(80, len(tg['text']) * tsz * 0.72 + 30)
+                tx = min(max(68, p[0] + tg.get('dx', -180) * 0.7), 910 - est_w)
                 ty = max(510, p[1] + tg.get('dy', -106) * 0.85)
-                E.append(dict(t='tag', text=tg['text'], x=tx, y=ty, at=self.cue(i, tg.get('cue'), 14), size=24, rot=-3))
+                E.append(dict(t='tag', text=tg['text'], x=tx, y=ty, at=self.cue(i, tg.get('cue'), 14), size=tsz, rot=-3))
             ny = self.title_column(i, beat, b, 96, 366, 56, 64, 312, default_at=6, gap=14) + 14
             self.note(i, beat, b, 102, ny, 46, 60, swipe=False, max_w=460)
             return
@@ -543,7 +545,7 @@ class Scene:
                               lines=[dict(text=t_txt, at=9)]))
             pe = self.prop_el(beat.get('prop'), 740, 290, 175, -14, 14)
             if pe: E.append(pe)
-            X0, X1, Y0, Y1 = 110, 875, 570, 1060
+            X0, X1, Y0, Y1 = 110, 845, 570, 1060
         else:
             if beat.get('fig'): E.append(dict(t='tag', text=beat['fig'], x=232, y=112, at=7))
             title = beat.get('title')
