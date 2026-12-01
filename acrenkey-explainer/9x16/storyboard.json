@@ -427,9 +427,9 @@
   ],
   "format": "9:16",
   "safe": {
-    "left": 60,
+    "left": 65,
     "right": 140,
-    "top": 220,
-    "bottom": 420
+    "top": 269,
+    "bottom": 672
   }
 }

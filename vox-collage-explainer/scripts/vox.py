@@ -722,7 +722,7 @@ def qc_scene(p, scene, sb, cut):
     errs, warns = [], []
     W, H = scene.get('width', 1920), scene.get('height', 1080)
     portrait = H > W
-    default_safe = {'left': 60, 'right': 140, 'top': 220, 'bottom': 420} if portrait else {'left': 60, 'right': 60, 'top': 80, 'bottom': 120}
+    default_safe = {'left': round(0.06 * W), 'right': max(140, round(0.06 * W)), 'top': round(0.14 * H), 'bottom': round(0.35 * H)} if portrait else {'left': 60, 'right': 60, 'top': 80, 'bottom': 120}
     safe = scene.get('safe') or default_safe
     sx0, sy0 = safe.get('left', default_safe['left']), safe.get('top', default_safe['top'])
     sx1, sy1 = W - safe.get('right', default_safe['right']), H - safe.get('bottom', default_safe['bottom'])
