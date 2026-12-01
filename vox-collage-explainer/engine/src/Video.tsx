@@ -381,7 +381,7 @@ const Captions: React.FC<{ cfg: CapCfg; safe?: Safe }> = ({ cfg, safe = { left: 
   const active = chunks.find((ch) => frame >= ch[0].s && frame <= ch[ch.length - 1].e + 4);
   if (!active || cfg.style === "none") return null;
 
-  const bottom = height > width ? Math.max(48, safe.bottom - 125) : 72;
+  const bottom = height > width ? Math.max(48, safe.bottom - 55) : 72;
   const cx = (safe.left + width - safe.right) / 2;
   const fSize = height > width ? 42 : 36;
 

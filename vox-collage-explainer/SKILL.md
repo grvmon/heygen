@@ -129,7 +129,7 @@ Follow these non-negotiable rules learned from production runs:
 9. **Platform Safe Areas (Hard `VOX qc` Error Gate):**
    - **16:9 (`1920×1080` YouTube / Desktop):** `safe = { left: 60, right: 60, top: 80, bottom: 120 }` → all text (`typed`, `tag`, `hand`, `clipping`, `num`) must stay inside `x ∈ [60, 1860]`, `y ∈ [80, 960]` to clear player bars and `vox-ank` captions.
    - **9:16 (`1080×1920` Instagram Reels & YouTube Shorts):** Set `"format": "9:16"` in `storyboard.json`; `safe = { left: 60, right: 140, top: 220, bottom: 420 }` → all text must stay inside `x ∈ [60, 940]`, `y ∈ [220, 1500]` to clear right-side social icons, top status bar / Reels header, bottom app UI, and `vox-ank` captions.
-   - `VOX qc` rejects any text crossing `safe` as an **`ERROR:`** (non-zero exit).
+   - `VOX qc` rejects any text crossing `safe` (both at `t=0` and after `Camera` `push`/`pan` at `t=1`) as an **`ERROR:`** (non-zero exit).
 10. **Desktop & Mobile Minimum Font Sizes (Hard `VOX qc` Error Gate):**
    - **Titles / Headlines (`serif`):** `>= 48px` (`54–96px` typical; use Cormorant Garamond Bold 700, including `#FAFAFA` pill-backed `stat` numbers and `closer` cards instead of `Ransom` cutouts).
    - **Handwritten Notes (`hand`):** `>= 44px` (`48–64px` typical).

@@ -748,7 +748,9 @@ def qc_scene(p, scene, sb, cut):
         if bi + 1 < len(beats) and beats[bi + 1]['start'] != b['end']:
             warns.append(f'beat {bi + 1} ends at {b["end"]} but beat {bi + 2} starts at {beats[bi + 1]["start"]}')
         boxes, cutouts, clippings, circle_pts, arrow_ids = [], [], [], [], []
-        for el in b.get('elements', []) + b.get('top', []):
+        cam_s = 1.0 + b.get('push', 0.03)
+        pan_x, pan_y = (b.get('pan') or [0, 0])
+        for in_cam, el in [(True, e) for e in b.get('elements', [])] + [(False, e) for e in b.get('top', [])]:
             if el.get('t') in ('cutout', 'img'):
                 ex, ey, ew, eh = el['x'], el['y'], el.get('w', 0), el.get('h', 0)
                 if ex + ew <= 0 or ex >= W or ey + eh <= 0 or ey >= H:
@@ -776,6 +778,17 @@ def qc_scene(p, scene, sb, cut):
             x0, y0, x1, y1, f0, label = tb
             if x0 < sx0 - 2 or x1 > sx1 + 2 or y0 < sy0 - 2 or y1 > sy1 + 2:
                 errs.append(f'beat {bi + 1} text outside safe area [{sx0}..{sx1}, {sy0}..{sy1}] ({int(x0)},{int(y0)}..{int(x1)},{int(y1)}): "{label[:32]}"')
+            elif in_cam:
+                et_fg = el.get('t') in ('hand', 'tag')
+                eff_s = cam_s + ((cam_s - 1.0) * 0.072 if et_fg else 0.0)
+                eff_px = pan_x * (1.16 if et_fg else 1.0)
+                eff_py = pan_y * (1.16 if et_fg else 1.0)
+                ex0 = W / 2 + (x0 - W / 2) * eff_s + eff_px
+                ex1 = W / 2 + (x1 - W / 2) * eff_s + eff_px
+                ey0 = H / 2 + (y0 - H / 2) * eff_s + eff_py
+                ey1 = H / 2 + (y1 - H / 2) * eff_s + eff_py
+                if ex0 < sx0 - 2 or ex1 > sx1 + 2 or ey0 < sy0 - 2 or ey1 > sy1 + 2:
+                    errs.append(f'beat {bi + 1} text drifts outside safe area after camera push/pan [{sx0}..{sx1}, {sy0}..{sy1}] ({int(ex0)},{int(ey0)}..{int(ex1)},{int(ey1)}): "{label[:32]}"')
             et = el.get('t')
             sz = el.get('size', 36)
             if et == 'tag' and sz < 24:

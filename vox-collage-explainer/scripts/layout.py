@@ -385,8 +385,8 @@ class Scene:
             if beat.get('clipping'):
                 cl = beat['clipping']; E.append(dict(t='clipping', x=60, y=1160, w=285, h=305, rot=-2, at=6, **cl))
             circles = self.annotations(i, beat, b, mp, k)
-            ny = self.title_column(i, beat, b, 68, 280, 62, 70, 225) + 22
-            note = self.note(i, beat, b, 78, ny, 56, 32, max_w=540)
+            ny = self.title_column(i, beat, b, 92, 322, 62, 94, 268) + 22
+            note = self.note(i, beat, b, 100, ny, 56, 32, max_w=520)
             if note and beat['note'].get('arrow_to'):
                 ref = beat['note']['arrow_to']
                 tpt = self.point(beat, ref, mp)
@@ -422,7 +422,7 @@ class Scene:
         cx = max(1420, x + w + 30)
         t_lines = beat.get('title') or []
         ml = max((len(l) for l in t_lines), default=1)
-        t_sz = min(76, int((1855 - cx) / (ml * 0.56))) if ml else 76
+        t_sz = min(76, int((1805 - cx) / (ml * 0.56))) if ml else 76
         ny = self.title_column(i, beat, b, cx - 2, 340, t_sz, int(t_sz * 1.12), 282) + 46
         note = self.note(i, beat, b, cx + 10, ny, 92, 32, max_w=1850 - cx - 20)
         if note and beat['note'].get('arrow_to'):
@@ -469,18 +469,18 @@ class Scene:
                 strokes = [ellipse_pts(p[0], p[1] + 4, rx, ry, 190, 1.08, -8, seed=n + 5)]
                 lx0 = p[0] + rx * 1.1
                 if ci.get('label'):
-                    strokes.append([[lx0, p[1] + 10], [min(700, lx0 + 80), p[1] + 18]])
+                    strokes.append([[lx0, p[1] + 10], [min(616, lx0 + 80), p[1] + 18]])
                 lid = self.ink(f'b{i}_circle{n}', strokes, weight=2.1, reveal=44)
                 E.append(dict(t='brush', id=lid, **{'from': at, 'to': at + 11}))
                 if ci.get('label'):
-                    E.append(dict(t='tag', text=ci['label'], x=min(700, lx0 + 84), y=p[1] - 2, at=at + 6, size=24, rot=2))
+                    E.append(dict(t='tag', text=ci['label'], x=min(620, lx0 + 84), y=p[1] - 2, at=at + 6, size=24, rot=2))
             for n, tg in enumerate(beat.get('tags', [])):
                 p = self.point(beat, tg['at'], mp)
                 tx = min(max(65, p[0] + tg.get('dx', -180) * 0.7), 700)
                 ty = max(470, p[1] + tg.get('dy', -106) * 0.85)
                 E.append(dict(t='tag', text=tg['text'], x=tx, y=ty, at=self.cue(i, tg.get('cue'), 14), size=24, rot=-3))
-            ny = self.title_column(i, beat, b, 68, 280, 62, 70, 225, default_at=6, gap=14) + 22
-            self.note(i, beat, b, 78, ny, 48, 60, swipe=False, max_w=460)
+            ny = self.title_column(i, beat, b, 92, 322, 62, 94, 268, default_at=6, gap=14) + 22
+            self.note(i, beat, b, 100, ny, 48, 60, swipe=False, max_w=460)
             return
         k = min(1.0, 880 / c['w'], 700 / c['h'])
         w, h = c['w'] * k, c['h'] * k
@@ -534,16 +534,16 @@ class Scene:
         E = b['elements']
         E.append(dict(t='slide', at=0, grid=True))
         if self.portrait:
-            if beat.get('fig'): E.append(dict(t='tag', text=beat['fig'], x=70, y=225, at=7))
+            if beat.get('fig'): E.append(dict(t='tag', text=beat['fig'], x=94, y=268, at=7))
             title = beat.get('title')
             if title:
                 t_txt = title if isinstance(title, str) else title[0]
-                t_sz = min(54, int(860 / max(1, len(t_txt) * 0.56)))
-                E.append(dict(t='typed', x=70, y=285, size=t_sz, lh=1.1, font='serif',
+                t_sz = min(54, int(820 / max(1, len(t_txt) * 0.56)))
+                E.append(dict(t='typed', x=92, y=322, size=t_sz, lh=1.1, font='serif',
                               lines=[dict(text=t_txt, at=9)]))
-            pe = self.prop_el(beat.get('prop'), 740, 235, 190, -14, 14)
+            pe = self.prop_el(beat.get('prop'), 740, 250, 190, -14, 14)
             if pe: E.append(pe)
-            X0, X1, Y0, Y1 = 100, 880, 540, 1200
+            X0, X1, Y0, Y1 = 105, 880, 540, 1200
         else:
             if beat.get('fig'): E.append(dict(t='tag', text=beat['fig'], x=232, y=112, at=7))
             title = beat.get('title')
