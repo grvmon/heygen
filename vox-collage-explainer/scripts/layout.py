@@ -360,10 +360,10 @@ class Scene:
     def beat_subject(self, i, beat, b):
         name = beat['subject']; c = self.cut[name]
         if self.portrait:
-            k = min(1.0, 820 / c['w'], 560 / c['h'])
+            k = min(1.0, 800 / c['w'], 500 / c['h'])
             w, h = c['w'] * k, c['h'] * k
             x = min(max(510 - w / 2, 65), 940 - w)
-            y = 1235 - h if c.get('touches_bottom') else 1215 - h
+            y = 1160 - h
             self.cut_scale = c['scale']
             mp = self.place(name, x, y, k)
             self.apply_focus(beat, b, mp)
@@ -383,7 +383,7 @@ class Scene:
             span = (self.cue(i, wig.get('from'), 6), self.cue(i, wig.get('to'), b['end'] - b['start'] - 14)) if wig else None
             E.append(self.cutout_el(name, x, y, k, 2, wiggle_span=span))
             if beat.get('clipping'):
-                cl = beat['clipping']; E.append(dict(t='clipping', x=65, y=970, w=265, h=275, rot=-2, at=6, **cl))
+                cl = beat['clipping']; E.append(dict(t='clipping', x=65, y=915, w=255, h=245, rot=-2, at=6, **cl))
             circles = self.annotations(i, beat, b, mp, k)
             ny = self.title_column(i, beat, b, 96, 366, 56, 64, 312) + 14
             note = self.note(i, beat, b, 102, ny, 50, 32, max_w=520)
@@ -433,9 +433,9 @@ class Scene:
     def beat_diagram(self, i, beat, b):
         name = beat['image']; c = self.cut[name]
         if self.portrait:
-            k = min(1.0, 820 / c['w'], 530 / c['h'])
+            k = min(1.0, 800 / c['w'], 470 / c['h'])
             w, h = c['w'] * k, c['h'] * k
-            x, y = 510 - w / 2, 950 - h / 2
+            x, y = 510 - w / 2, 910 - h / 2
             self.cut_scale = c['scale']
             mp = self.place(name, x, y, k)
             self.apply_focus(beat, b, mp)
@@ -543,7 +543,7 @@ class Scene:
                               lines=[dict(text=t_txt, at=9)]))
             pe = self.prop_el(beat.get('prop'), 740, 290, 175, -14, 14)
             if pe: E.append(pe)
-            X0, X1, Y0, Y1 = 110, 875, 570, 1120
+            X0, X1, Y0, Y1 = 110, 875, 570, 1060
         else:
             if beat.get('fig'): E.append(dict(t='tag', text=beat['fig'], x=232, y=112, at=7))
             title = beat.get('title')
@@ -636,10 +636,10 @@ class Scene:
     def beat_stat(self, i, beat, b):
         E = b['elements']
         if self.portrait:
-            E.append(dict(t='grid', x=500, y=870, w=430, h=350, rot=1.5))
+            E.append(dict(t='grid', x=500, y=830, w=430, h=320, rot=1.5))
             poly = [[110, 405], [910, 380], [930, 680], [90, 710]]
             E.append(dict(t='brush', id=self.block(f'b{i}_block', poly), **{'from': 0, 'to': 9}, ease='out'))
-            pe = self.prop_el(beat.get('prop'), 100, 970, 220, -14, 14)
+            pe = self.prop_el(beat.get('prop'), 100, 930, 210, -14, 14)
             if pe: E.append(pe)
             if beat.get('fig'): E.append(dict(t='tag', text=beat['fig'], x=115, y=325, at=4))
             num = beat['number']
@@ -652,7 +652,7 @@ class Scene:
             if cap:
                 E.append(dict(t='typed', x=510, y=765, size=50, lh=1.18, font='serif', align='center',
                               lines=[dict(text=t, at=self.cue(i, (beat.get('caption_cues') or [None] * 9)[q], at + 10 + 14 * q)) for q, t in enumerate(cap)]))
-            self.note(i, beat, b, 460, 1060, 60, at + 24, max_w=450)
+            self.note(i, beat, b, 460, 1020, 60, at + 24, max_w=450)
             return
         E.append(dict(t='grid', x=1380, y=640, w=460, h=380, rot=1.5))
         poly = [[470, 245], [1450, 212], [1478, 575], [445, 612]]
@@ -675,15 +675,15 @@ class Scene:
     def beat_closer(self, i, beat, b):
         name = beat['subject']; c = self.cut[name]
         if self.portrait:
-            k = min(1.0, 740 / c['w'], 440 / c['h'])
+            k = min(1.0, 720 / c['w'], 400 / c['h'])
             w, h = c['w'] * k, c['h'] * k
             x = max(65, 510 - w / 2)
-            y = 1235 - h
+            y = 1160 - h
             self.cut_scale = c['scale']
             mp = self.place(name, x, y, k)
             self.apply_focus(beat, b, mp)
             E = b['elements']
-            E.append(dict(t='sheet', x=65, y=275, w=870, h=510))
+            E.append(dict(t='sheet', x=65, y=275, w=870, h=470))
             if beat.get('scribble', False):
                 E.append(dict(t='brush', id=self.ink(f'b{i}_scribble', [zigzag(120, 560, 340, 550, 6, 24, i + 9)], 1.7, 54), **{'from': 20, 'to': 30}))
             pe = self.prop_el(beat.get('prop'), 720, 540, 170, -35, 18)

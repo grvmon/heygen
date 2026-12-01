@@ -728,6 +728,8 @@ def qc_scene(p, scene, sb, cut):
     sx1, sy1 = W - safe.get('right', default_safe['right']), H - safe.get('bottom', default_safe['bottom'])
     if sx0 < default_safe['left'] or safe.get('right', 0) < default_safe['right'] or sy0 < default_safe['top'] or safe.get('bottom', 0) < default_safe['bottom']:
         errs.append(f'safe area {safe} is narrower than platform minimum {default_safe}')
+    caps_cfg = scene.get('captions')
+    cap_y0 = (sy1 - 66) if (portrait and isinstance(caps_cfg, dict) and caps_cfg.get('style', 'vox-highlighter') != 'none') else None
     vo = p / 'public' / sb.get('voice', 'audio/vo.mp3')
     if not vo.exists(): errs.append(f'missing voiceover: {vo}')
     for k, m in cut.items():
@@ -759,9 +761,13 @@ def qc_scene(p, scene, sb, cut):
                     warns.append(f'beat {bi + 1} prop "{el.get("src")}" sits tight against frame edge ({int(ex + ew)},{int(ey + eh)})')
                 if el.get('t') == 'cutout':
                     cutouts.append((ex, ey, ew, eh))
+                    if cap_y0 and ey + eh > cap_y0 + 6:
+                        errs.append(f'beat {bi + 1} cutout "{el.get("src")}" overlaps reserved caption band (y={int(ey + eh)} > {cap_y0 + 6})')
                 continue
             if el.get('t') == 'clipping':
                 clippings.append((el['x'], el['y'], el.get('w', 0), el.get('h', 0)))
+                if cap_y0 and el['y'] + el.get('h', 0) > cap_y0:
+                    errs.append(f'beat {bi + 1} clipping overlaps reserved caption band (y={int(el["y"] + el.get("h", 0))} > {cap_y0})')
                 continue
             if el.get('t') == 'brush' and el.get('id'):
                 lid = el['id']
@@ -778,6 +784,8 @@ def qc_scene(p, scene, sb, cut):
             x0, y0, x1, y1, f0, label = tb
             if x0 < sx0 - 2 or x1 > sx1 + 2 or y0 < sy0 - 2 or y1 > sy1 + 2:
                 errs.append(f'beat {bi + 1} text outside safe area [{sx0}..{sx1}, {sy0}..{sy1}] ({int(x0)},{int(y0)}..{int(x1)},{int(y1)}): "{label[:32]}"')
+            elif cap_y0 and y1 > cap_y0:
+                errs.append(f'beat {bi + 1} text overlaps reserved caption band (y={int(y1)} > {cap_y0}): "{label[:32]}"')
             elif in_cam:
                 et_fg = el.get('t') in ('hand', 'tag')
                 eff_s = cam_s + ((cam_s - 1.0) * 0.072 if et_fg else 0.0)
@@ -789,6 +797,8 @@ def qc_scene(p, scene, sb, cut):
                 ey1 = H / 2 + (y1 - H / 2) * eff_s + eff_py
                 if ex0 < sx0 - 2 or ex1 > sx1 + 2 or ey0 < sy0 - 2 or ey1 > sy1 + 2:
                     errs.append(f'beat {bi + 1} text drifts outside safe area after camera push/pan [{sx0}..{sx1}, {sy0}..{sy1}] ({int(ex0)},{int(ey0)}..{int(ex1)},{int(ey1)}): "{label[:32]}"')
+                elif cap_y0 and ey1 > cap_y0:
+                    errs.append(f'beat {bi + 1} text drifts into reserved caption band (y={int(ey1)} > {cap_y0}): "{label[:32]}"')
             et = el.get('t')
             sz = el.get('size', 36)
             if et == 'tag' and sz < 24:
