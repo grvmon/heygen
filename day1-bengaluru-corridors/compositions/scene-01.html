@@ -389,7 +389,20 @@
     font-weight: 800;
     color: var(--obsidian-black);
   }
-</style>
+
+  .vox-human-cutout {
+    position: absolute;
+    pointer-events: none;
+    filter: drop-shadow(8px 12px 18px rgba(43, 45, 49, 0.28));
+    z-index: 24;
+  }
+  .vox-human-cutout img {
+    height: 100%;
+    width: auto;
+    display: block;
+  }
+
+  </style>
   <svg data-hf-id="hf-9nk2" width="0" height="0" style="position:absolute;pointer-events:none;">
     <defs data-hf-id="hf-mh0t">
       <filter data-hf-id="hf-daav" id="torn-paper-edge" x="-5%" y="-10%" width="110%" height="120%">
@@ -425,6 +438,11 @@
       <div data-hf-id="hf-lr2b" id="scene-01-b3" class="hero-box obsidian-box"><div data-hf-id="hf-sebd" class="hero-box-bg"></div><span data-hf-id="hf-2ass">Different Realities.</span></div>
     </div>
     
+  
+    <div id="s1-human" class="clip vox-human-cutout" data-start="0" data-duration="6.00" data-track-index="3" style="right: 16px; top: 770px; height: 460px;">
+      <img src="assets/cutouts/human_uhni_couple.png" alt="UHNI editorial cutout" />
+    </div>
+
   </div>
   <script>
     const tl = gsap.timeline({ defaults: { ease: "steps(3)", overwrite: "auto" }, paused: true });
@@ -459,6 +477,9 @@
     // 3.96s: Clean fade out into Scene 2 (DAY 1/30 & acre&key stay locked)
     tl.to(["#scene-01-icon .vox-icon-img", "#lbl-whitefield", "#lbl-sarjapur", "#lbl-north", "#lbl-south"], { opacity: 0, duration: 0.22, ease: "power2.in" }, 3.96);
     tl.to(["#scene-01-b1", "#scene-01-b2", "#scene-01-b3"], { y: -22, opacity: 0, duration: 0.22, ease: "power3.in" }, 3.96);
+
+    
+    tl.fromTo("#s1-human", { x: 40, opacity: 0, scale: 0.94 }, { x: 0, opacity: 1, scale: 1, duration: 0.36, ease: "steps(3)" }, 0.15);
 
     window.__timelines["scene-01"] = tl;
     tl.seek(0);

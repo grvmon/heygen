@@ -180,6 +180,19 @@
     margin-right: 18px;
     border-radius: 2px;
   }
+  
+  .vox-human-cutout {
+    position: absolute;
+    pointer-events: none;
+    filter: drop-shadow(8px 12px 18px rgba(43, 45, 49, 0.28));
+    z-index: 24;
+  }
+  .vox-human-cutout img {
+    height: 100%;
+    width: auto;
+    display: block;
+  }
+
   </style>
 
   <svg width="0" height="0" style="position:absolute;pointer-events:none;">
@@ -212,6 +225,11 @@
     </div>
   </div>
 
+  
+    <div id="a4-human" class="clip vox-human-cutout" data-start="0" data-duration="6.00" data-track-index="3" style="right: 16px; top: 750px; height: 460px;">
+      <img src="assets/cutouts/human_uhni_founder.png" alt="UHNI editorial cutout" />
+    </div>
+
   <script>
     const tl = gsap.timeline({ defaults: { ease: "steps(3)", overwrite: "auto" }, paused: true });
     
@@ -221,6 +239,9 @@
     tl.fromTo("#s4-b3", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.28 }, 0.42);
 
     tl.fromTo("#s4-card", { scale: 0.90, opacity: 0, y: 30 }, { scale: 1, opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.4)" }, 0.85);
+
+    
+    tl.fromTo("#a4-human", { x: 40, opacity: 0, scale: 0.94 }, { x: 0, opacity: 1, scale: 1, duration: 0.36, ease: "steps(3)" }, 0.15);
 
     window.__timelines["scene-04"] = tl;
     tl.seek(0);

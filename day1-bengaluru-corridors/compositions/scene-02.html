@@ -201,6 +201,19 @@
     position: relative;
     z-index: 1;
   }
+  
+  .vox-human-cutout {
+    position: absolute;
+    pointer-events: none;
+    filter: drop-shadow(8px 12px 18px rgba(43, 45, 49, 0.28));
+    z-index: 24;
+  }
+  .vox-human-cutout img {
+    height: 100%;
+    width: auto;
+    display: block;
+  }
+
   </style>
   <svg data-hf-id="hf-9nk2" width="0" height="0" style="position:absolute;pointer-events:none;">
     <defs data-hf-id="hf-mh0t">
@@ -227,6 +240,11 @@
     <div data-hf-id="hf-i934" id="scene-02-stats" class="clip vox-stat-row" data-start="0" data-duration="4.60" data-track-index="2">
       <div data-hf-id="hf-g391" id="s2-note-2" class="hero-box obsidian-box"><div data-hf-id="hf-9tp9" class="hero-box-bg"></div><span data-hf-id="hf-8qv8">Strong Resale</span></div>
     </div>
+  
+    <div id="s2-human" class="clip vox-human-cutout" data-start="0" data-duration="6.00" data-track-index="3" style="right: 16px; top: 760px; height: 440px;">
+      <img src="assets/cutouts/human_uhni_founder.png" alt="UHNI editorial cutout" />
+    </div>
+
   </div>
   <script>
     const tl = gsap.timeline({ defaults: { ease: "steps(3)", overwrite: "auto" }, paused: true });
@@ -248,6 +266,9 @@
     // Cut-the-Curve whip-left exit into Scene 3 (keep DAY 1/30 & acre&key locked)
     tl.to("#scene-02-icon .vox-icon-img", { x: -56, opacity: 0, duration: 0.26, ease: "power3.in" }, 4.32);
     tl.to(["#scene-02-b1", "#scene-02-b2", "#s2-note-2"], { x: -42, opacity: 0, duration: 0.24, ease: "power3.in" }, 4.34);
+
+    
+    tl.fromTo("#s2-human", { x: 40, opacity: 0, scale: 0.94 }, { x: 0, opacity: 1, scale: 1, duration: 0.36, ease: "steps(3)" }, 0.15);
 
     window.__timelines["scene-02"] = tl;
     tl.seek(0);

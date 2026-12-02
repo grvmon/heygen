@@ -187,6 +187,19 @@
     font-weight: 700;
     color: var(--obsidian-black);
   }
+  
+  .vox-human-cutout {
+    position: absolute;
+    pointer-events: none;
+    filter: drop-shadow(8px 12px 18px rgba(43, 45, 49, 0.28));
+    z-index: 24;
+  }
+  .vox-human-cutout img {
+    height: 100%;
+    width: auto;
+    display: block;
+  }
+
   </style>
   <svg data-hf-id="hf-9nk2" width="0" height="0" style="position:absolute;pointer-events:none;">
     <defs data-hf-id="hf-mh0t">
@@ -242,6 +255,11 @@
         </div>
       </div>
     </div>
+  
+    <div id="s10-human" class="clip vox-human-cutout" data-start="0" data-duration="6.00" data-track-index="3" style="right: 12px; bottom: 160px; height: 450px; z-index: 29;">
+      <img src="assets/cutouts/human_uhni_advisor.png" alt="UHNI editorial cutout" />
+    </div>
+
   </div>
   <script>
     const tl = gsap.timeline({ defaults: { ease: "steps(3)", overwrite: "auto" }, paused: true });
@@ -263,6 +281,9 @@
     // Sweep-up exit into Scene 11 endslate
     tl.to(["#vc-1", "#vc-2", "#vc-3", "#vb-line-1", "#vb-line-2"], { y: -38, opacity: 0, duration: 0.26, ease: "power3.in" }, 5.82);
     tl.to(["#scene-10-b1", "#scene-10-b2", "#scene-10-b3"], { y: -28, opacity: 0, duration: 0.24, ease: "power3.in" }, 5.84);
+
+    
+    tl.fromTo("#s10-human", { x: 40, opacity: 0, scale: 0.94 }, { x: 0, opacity: 1, scale: 1, duration: 0.36, ease: "steps(3)" }, 0.25);
 
     window.__timelines["scene-10"] = tl;
     tl.seek(0);

@@ -192,6 +192,19 @@
     color: var(--text-copper-card-aaa);
     margin-bottom: 6px;
   }
+  
+  .vox-human-cutout {
+    position: absolute;
+    pointer-events: none;
+    filter: drop-shadow(8px 12px 18px rgba(43, 45, 49, 0.28));
+    z-index: 24;
+  }
+  .vox-human-cutout img {
+    height: 100%;
+    width: auto;
+    display: block;
+  }
+
   </style>
   <svg data-hf-id="hf-9nk2" width="0" height="0" style="position:absolute;pointer-events:none;">
     <defs data-hf-id="hf-mh0t">
@@ -231,6 +244,11 @@
         </div>
       </div>
     </div>
+  
+    <div id="s6-human" class="clip vox-human-cutout" data-start="0" data-duration="6.00" data-track-index="3" style="right: 16px; top: 760px; height: 440px;">
+      <img src="assets/cutouts/human_uhni_couple.png" alt="UHNI editorial cutout" />
+    </div>
+
   </div>
   <script>
     const tl = gsap.timeline({ defaults: { ease: "steps(3)", overwrite: "auto" }, paused: true });
@@ -250,6 +268,9 @@
     // Sweep-right exit into Scene 7
     tl.to(["#scene-06-icon .vox-icon-img", "#scene-06-chart"], { x: 56, opacity: 0, duration: 0.25, ease: "power3.in" }, 3.16);
     tl.to(["#scene-06-b1", "#scene-06-b2"], { x: 42, opacity: 0, duration: 0.23, ease: "power3.in" }, 3.18);
+
+    
+    tl.fromTo("#s6-human", { x: 40, opacity: 0, scale: 0.94 }, { x: 0, opacity: 1, scale: 1, duration: 0.36, ease: "steps(3)" }, 0.15);
 
     window.__timelines["scene-06"] = tl;
     tl.seek(0);
