@@ -272,6 +272,10 @@
     
     tl.fromTo("#s6-human", { x: 40, opacity: 0, scale: 0.94 }, { x: 0, opacity: 1, scale: 1, duration: 0.36, ease: "steps(3)" }, 0.15);
 
+    // Gain Framing pulse on #scene-06-b2
+    tl.to("#scene-06-b2", { scale: 1.06, duration: 0.18, ease: "power2.out" }, 0.90);
+    tl.to("#scene-06-b2", { scale: 1.0, duration: 0.24, ease: "power2.inOut" }, 1.10);
+
     window.__timelines["scene-06"] = tl;
     tl.seek(0);
   </script>

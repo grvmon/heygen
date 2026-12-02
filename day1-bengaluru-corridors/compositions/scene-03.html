@@ -249,6 +249,10 @@
     tl.to("#scene-03-icon .vox-icon-img", { y: -48, opacity: 0, duration: 0.25, ease: "power3.in" }, 4.68);
     tl.to(["#scene-03-b1", "#scene-03-b2", "#s3-note-2"], { y: -32, opacity: 0, duration: 0.23, ease: "power3.in" }, 4.70);
 
+    // Loss Aversion pulse on #scene-03-b2
+    tl.to("#scene-03-b2", { scale: 1.06, duration: 0.18, ease: "power2.out" }, 1.10);
+    tl.to("#scene-03-b2", { scale: 1.0, duration: 0.24, ease: "power2.inOut" }, 1.30);
+
     window.__timelines["scene-03"] = tl;
     tl.seek(0);
   </script>
