@@ -43,21 +43,20 @@
 
   <div id="root" data-composition-id="scene-07" data-start="0" data-duration="4.00" data-width="1080" data-height="1920">
     
-    <div id="s7-center" class="clip" data-start="0" data-duration="4.00" data-track-index="1" style="position:absolute;left:88px;right:88px;top:400px;z-index:28;display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px;">
-      <div id="s7-stamp" style="border:4px solid #AE5032;color:#AE5032;background:#FAFAFA;padding:14px 36px;font-size:36px;font-weight:700;letter-spacing:4px;transform:rotate(-3deg);opacity:0;box-shadow:6px 8px 0 rgba(43,45,49,0.22);">ACRE&amp;KEY VERIFIED</div>
-      <div id="s7-t1" class="hero-box grid-paper" style="opacity:0;"><div class="hero-box-bg"></div><span>NO GUESSWORK.</span></div>
-      <div id="s7-t2" class="hero-box obsidian-box" style="margin-left:0;opacity:0;"><div class="hero-box-bg"></div><span>NO SALES PITCHES.</span></div>
-      <div id="s7-t3" class="hero-box copper-box" style="margin-left:0;opacity:0;"><div class="hero-box-bg"></div><span>BUYERS FIRST.</span></div>
+    <div id="s7-hdr" class="clip vox-hero-stack" data-start="0" data-duration="4.00" data-track-index="1">
+      <div><div id="s7-b1" class="hero-box grid-paper"><div class="hero-box-bg"></div><span>Independent</span></div></div>
+      <div><div id="s7-b2" class="hero-box copper-box"><div class="hero-box-bg"></div><span>Advice.</span></div></div>
+    </div>
+    <div id="s7-stage" class="clip vox-cutout-stage" data-start="0" data-duration="4.00" data-track-index="2">
+      <img id="s7-img" class="vox-cutout-img" src="assets/cutouts/scene4_precision_seal.png" alt="Precision Verification Seal" />
     </div>
 
   </div>
   <script>
     const tl = gsap.timeline({ defaults: { ease: "steps(3)", overwrite: "auto" }, paused: true });
     
-    tl.fromTo("#s7-stamp", { scale: 1.4, opacity: 0 }, { scale: 1.0, opacity: 1, duration: 0.25 }, 0.10);
-    tl.to("#s7-t1", { opacity: 1, duration: 0.22 }, 0.60);
-    tl.to("#s7-t2", { opacity: 1, duration: 0.22 }, 1.50);
-    tl.to("#s7-t3", { opacity: 1, scale: 1.04, duration: 0.25 }, 2.40);
+    gsap.set("#s7-b1", { rotation: -1.0 }); gsap.set("#s7-b2", { rotation: 0.9 });
+    tl.fromTo("#s7-img", { scale: 0.90, opacity: 0 }, { scale: 1.0, opacity: 1, duration: 0.30 }, 0.10);
 
     
         tl.to("#root > .clip", { x: -60, opacity: 0, duration: 0.24, ease: "steps(3)" }, 3.74);
