@@ -4,129 +4,30 @@
   @font-face {
     font-family: 'Cormorant Garamond';
     src: url('assets/brand-kit/bkit_c9b3d415b3/Cormorant-Garamond-700-font-1-woff2-abe816658119.woff2') format('woff2');
-    font-weight: 700;
-    font-style: normal;
-    font-display: swap;
-  }
-  @font-face {
-    font-family: 'Josefin Sans';
-    src: url('assets/brand-kit/bkit_c9b3d415b3/Josefin-Sans-400-font-0-woff2-94970cbe38a0.woff2') format('woff2');
-    font-weight: 400;
-    font-style: normal;
-    font-display: swap;
+    font-weight: 700; font-style: normal; font-display: swap;
   }
   @font-face {
     font-family: 'Josefin Sans';
     src: url('assets/brand-kit/bkit_c9b3d415b3/Josefin-Sans-600-font-0-woff2-94970cbe38a0.woff2') format('woff2');
-    font-weight: 600;
-    font-style: normal;
-    font-display: swap;
+    font-weight: 600; font-style: normal; font-display: swap;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  #root {
-    width: 1080px;
-    height: 1920px;
-    position: relative;
-    overflow: hidden;
-    background: transparent;
-    font-family: 'Josefin Sans', sans-serif;
-    pointer-events: none;
-  }
-  .vox-hero-stack {
-    position: absolute;
-    top: 260px;
-    left: 88px;
-    right: 64px;
-    z-index: 28;
-  }
-  .series-badge-row {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    margin-bottom: 18px;
-  }
-  .day-badge {
-    background: #2B2D31;
-    color: #FAFAFA;
-    font-family: 'Josefin Sans', sans-serif;
-    font-weight: 600;
-    font-size: 28px;
-    letter-spacing: 3px;
-    padding: 8px 18px 6px;
-    border: 2px solid #9E3F23;
-  }
-  .label-maker-strip {
-    display: inline-flex;
-    align-items: center;
-    background: #2B2D31;
-    color: #FFFFFF;
-    font-family: 'Josefin Sans', sans-serif;
-    font-weight: 600;
-    font-size: 26px;
-    letter-spacing: 3.5px;
-    padding: 8px 20px 6px;
-    box-shadow: 4px 5px 0 rgba(43,45,49,0.22);
-  }
-  .hero-box {
-    display: inline-block;
-    position: relative;
-    padding: 12px 28px 14px;
-    filter: drop-shadow(0 6px 12px rgba(43, 45, 49, 0.20));
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-weight: 700;
-    font-size: 74px;
-    line-height: 1.04;
-    letter-spacing: -0.4px;
-    margin-bottom: 10px;
-  }
-  .hero-box-bg {
-    position: absolute;
-    inset: 0;
-    filter: url(#torn-paper-edge);
-    z-index: 0;
-  }
+  #root { width: 1080px; height: 1920px; position: relative; overflow: hidden; background: transparent; font-family: 'Josefin Sans', sans-serif; pointer-events: none; }
+  .vox-hero-stack { position: absolute; top: 260px; left: 88px; right: 64px; z-index: 28; }
+  .series-badge-row { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+  .day-badge { background: #2B2D31; color: #FAFAFA; font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 28px; letter-spacing: 3px; padding: 8px 18px 6px; border: 2px solid #8F381D; }
+  .hero-box { display: inline-block; position: relative; padding: 12px 28px 14px; filter: drop-shadow(0 6px 12px rgba(43, 45, 49, 0.20)); font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 72px; line-height: 1.04; letter-spacing: -0.4px; margin-bottom: 10px; }
+  .hero-box-bg { position: absolute; inset: 0; filter: url(#torn-paper-edge); z-index: 0; }
   .hero-box span { position: relative; z-index: 2; }
   .hero-box.grid-paper { color: #2B2D31; }
-  .hero-box.grid-paper .hero-box-bg {
-    background-color: #FAFAFA;
-    background-image: linear-gradient(to right, rgba(43,45,49,0.06) 1px, transparent 1px),
-                      linear-gradient(to bottom, rgba(43,45,49,0.06) 1px, transparent 1px);
-    background-size: 24px 24px;
-  }
+  .hero-box.grid-paper .hero-box-bg { background-color: #FAFAFA; background-image: linear-gradient(to right, rgba(43,45,49,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(43,45,49,0.06) 1px, transparent 1px); background-size: 24px 24px; }
   .hero-box.copper-box { color: #FFFFFF; margin-left: 28px; }
-  .hero-box.copper-box .hero-box-bg {
-    background: linear-gradient(135deg, #8F381D 0%, #682410 100%);
-  }
+  .hero-box.copper-box .hero-box-bg { background: linear-gradient(135deg, #8F381D 0%, #682410 100%); }
   .hero-box.obsidian-box { color: #FFFFFF; margin-left: 14px; }
   .hero-box.obsidian-box .hero-box-bg { background: #2B2D31; }
-  .vox-cutout-stage {
-    position: absolute;
-    left: 72px;
-    right: 72px;
-    top: 560px;
-    height: 620px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 24;
-  }
-  .vox-cutout-img {
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
-    filter: drop-shadow(10px 14px 22px rgba(43, 45, 49, 0.28));
-  }
-  .vox-cta {
-    background: #2B2D31;
-    color: #FFFFFF;
-    font-family: 'Josefin Sans', sans-serif;
-    font-weight: 600;
-    font-size: 32px;
-    letter-spacing: 3px;
-    padding: 20px 46px 17px;
-    border: 3px solid #9E3F23;
-    box-shadow: 8px 10px 0 rgba(43, 45, 49, 0.28);
-  }
+  .vox-cutout-stage { position: absolute; left: 72px; right: 72px; top: 550px; height: 560px; display: flex; justify-content: center; align-items: center; z-index: 24; }
+  .vox-cutout-img { max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(10px 14px 22px rgba(43, 45, 49, 0.28)); }
+  .vox-cta { background: #2B2D31; color: #FFFFFF; font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 32px; letter-spacing: 3px; padding: 20px 46px 17px; border: 3px solid #8F381D; box-shadow: 8px 10px 0 rgba(43, 45, 49, 0.28); }
 
   
   </style>
@@ -140,41 +41,30 @@
     </defs>
   </svg>
 
-  <div id="root" data-composition-id="scene-03" data-start="0" data-duration="12.50" data-width="1080" data-height="1920">
+  <div id="root" data-composition-id="scene-03" data-start="0" data-duration="5.00" data-width="1080" data-height="1920">
     
-    <div id="s3-hdr" class="clip vox-hero-stack" data-start="0" data-duration="12.50" data-track-index="1">
-      <div class="series-badge-row"><div class="day-badge">30-DAY SERIES</div></div>
-      <div><div id="s3-b1" class="hero-box grid-paper"><div class="hero-box-bg"></div><span>30 Days.</span></div></div>
-      <div><div id="s3-b2" class="hero-box copper-box"><div class="hero-box-bg"></div><span>Broken Down.</span></div></div>
+    <div id="s3-hdr" class="clip vox-hero-stack" data-start="0" data-duration="5.00" data-track-index="1">
+      <div><div id="s3-b1" class="hero-box grid-paper"><div class="hero-box-bg"></div><span>Looks Perfect.</span></div></div>
+      <div><div id="s3-b2" class="hero-box copper-box"><div class="hero-box-bg"></div><span>Look Closer.</span></div></div>
     </div>
-    <div id="s3-stage" class="clip vox-cutout-stage" data-start="0" data-duration="12.50" data-track-index="2" style="top: 550px; height: 520px;">
-      <img id="s3-doc" class="vox-cutout-img" src="assets/cutouts/scene3_due_diligence.png" alt="Due Diligence" />
+    <div id="s3-stage" class="clip vox-cutout-stage" data-start="0" data-duration="5.00" data-track-index="2">
+      <img id="s3-img" class="vox-cutout-img" src="assets/cutouts/scene3_couple_interior.png" alt="Couple Interior" />
     </div>
-    <div id="s3-pills" class="clip" data-start="0" data-duration="12.50" data-track-index="3" style="position:absolute;left:88px;right:88px;top:1100px;display:flex;flex-wrap:wrap;justify-content:center;gap:14px;z-index:28;">
-      <div id="s3-p1" class="day-badge" style="opacity:0;">REAL COSTS</div>
-      <div id="s3-p2" class="day-badge" style="opacity:0;">BUILDER CHECKS</div>
-      <div id="s3-p3" class="day-badge" style="opacity:0;">DOCUMENTS</div>
-      <div id="s3-p4" class="day-badge" style="opacity:0;">NEGOTIATION</div>
+    <div id="s3-tag" class="clip" data-start="0" data-duration="5.00" data-track-index="3" style="position:absolute;left:88px;right:88px;top:1120px;display:flex;justify-content:center;z-index:28;opacity:0;">
+      <div class="day-badge" style="background:#682410;border-color:#2B2D31;">BENEATH THE SURFACE</div>
     </div>
 
   </div>
   <script>
     const tl = gsap.timeline({ defaults: { ease: "steps(3)", overwrite: "auto" }, paused: true });
     
-    gsap.set("#s3-b1", { rotation: -1.1 });
-    gsap.set("#s3-b2", { rotation: 0.9 });
-    tl.fromTo("#s3-doc", { scale: 0.93, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35 }, 0.12);
-    tl.fromTo("#s3-p1", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.22 }, 3.20);
-    tl.fromTo("#s3-p2", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.22 }, 4.40);
-    tl.fromTo("#s3-p3", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.22 }, 5.60);
-    tl.fromTo("#s3-p4", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.22 }, 6.80);
+    gsap.set("#s3-b1", { rotation: -1.0 }); gsap.set("#s3-b2", { rotation: 0.9 });
+    tl.fromTo("#s3-img", { scale: 1.0, opacity: 0 }, { scale: 1.04, opacity: 1, duration: 0.35 }, 0.08);
+    tl.to("#s3-tag", { opacity: 1, y: -6, duration: 0.25 }, 2.20);
 
-    
-    // 12fps Vox paper-boil micro-motion
-    tl.to("#s3-doc", { rotation: 0.8, y: -3, duration: 0.45, ease: "steps(2)", repeat: 8, yoyo: true }, 0.50);
-    // Tactile paper-slide exit transition
-    tl.to("#root > .clip", { x: -60, opacity: 0, duration: 0.26, ease: "steps(3)" }, 8.72);
-    tl.to("#s3-doc", { scale: 1.05, duration: 7.5, ease: "none" }, 0.60);
+        tl.to("#s3-img", { rotation: 0.8, y: -3, duration: 0.45, ease: "steps(2)", repeat: 4, yoyo: true }, 0.40);
+
+        tl.to("#root > .clip", { x: -60, opacity: 0, duration: 0.24, ease: "steps(3)" }, 4.74);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["scene-03"] = tl;
