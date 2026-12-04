@@ -169,6 +169,13 @@
     tl.fromTo("#s3-p3", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.22 }, 5.60);
     tl.fromTo("#s3-p4", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.22 }, 6.80);
 
+    
+    // 12fps Vox paper-boil micro-motion
+    tl.to("#s3-doc", { rotation: 0.8, y: -3, duration: 0.45, ease: "steps(2)", repeat: 8, yoyo: true }, 0.50);
+    // Tactile paper-slide exit transition
+    tl.to("#root > .clip", { x: -60, opacity: 0, duration: 0.26, ease: "steps(3)" }, 8.72);
+    tl.to("#s3-doc", { scale: 1.05, duration: 7.5, ease: "none" }, 0.60);
+
     window.__timelines = window.__timelines || {};
     window.__timelines["scene-03"] = tl;
     tl.seek(0);

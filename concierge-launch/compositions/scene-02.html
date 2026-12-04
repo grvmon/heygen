@@ -166,6 +166,13 @@
     tl.fromTo("#s2-t2", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25 }, 3.10);
     tl.fromTo("#s2-t3", { y: 16, opacity: 0, scale: 0.95 }, { y: 0, opacity: 1, scale: 1, duration: 0.28 }, 4.10);
 
+    
+    // 12fps Vox paper-boil micro-motion
+    tl.to("#s2-map", { rotation: 0.8, y: -3, duration: 0.45, ease: "steps(2)", repeat: 5, yoyo: true }, 0.50);
+    // Tactile paper-slide exit transition
+    tl.to("#root > .clip", { x: -60, opacity: 0, duration: 0.26, ease: "steps(3)" }, 5.72);
+    
+
     window.__timelines = window.__timelines || {};
     window.__timelines["scene-02"] = tl;
     tl.seek(0);
