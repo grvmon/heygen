@@ -49,6 +49,8 @@
     </div>
     <div id="s6-stage" class="clip vox-cutout-stage" data-start="0" data-duration="7.00" data-track-index="2" style="top:560px;height:500px;">
       <img id="s6-home" class="vox-cutout-img" src="assets/cutouts/scene3_couple_interior.png" alt="Find Right Home" style="position:absolute;" />
+      <img id="s6-cost" class="vox-cutout-img" src="assets/cutouts/scene4_price_comparison.png" alt="Understand the Full Cost" style="position:absolute;opacity:0;" />
+      <img id="s6-papers" class="vox-cutout-img" src="assets/cutouts/scene3_due_diligence.png" alt="Check the Papers" style="position:absolute;opacity:0;" />
       <img id="s6-img" class="vox-cutout-img" src="assets/cutouts/scene6_negotiation.png" alt="Negotiation" style="position:absolute;opacity:0;" />
     </div>
     <div id="s6-pills" class="clip" data-start="0" data-duration="7.00" data-track-index="3" style="position:absolute;left:88px;right:88px;top:1080px;display:flex;flex-wrap:wrap;justify-content:center;gap:14px;z-index:28;">
@@ -65,9 +67,13 @@
     gsap.set("#s6-b1", { rotation: -1.0 }); gsap.set("#s6-b2", { rotation: 0.9 });
     tl.to("#s6-p1", { opacity: 1, duration: 0.18 }, 0.40);
     tl.to("#s6-home", { opacity: 0, duration: 0.20 }, 1.80);
-    tl.fromTo("#s6-img", { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.28 }, 1.85);
+    tl.fromTo("#s6-cost", { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.24 }, 1.85);
     tl.to("#s6-p2", { opacity: 1, duration: 0.18 }, 1.90);
-    tl.to("#s6-p3", { opacity: 1, duration: 0.18 }, 3.50);
+    tl.to("#s6-cost", { opacity: 0, duration: 0.18 }, 3.30);
+    tl.fromTo("#s6-papers", { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.24 }, 3.35);
+    tl.to("#s6-p3", { opacity: 1, duration: 0.18 }, 3.35);
+    tl.to("#s6-papers", { opacity: 0, duration: 0.18 }, 4.95);
+    tl.fromTo("#s6-img", { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.24 }, 5.00);
     tl.to("#s6-p4", { opacity: 1, duration: 0.18 }, 5.00);
 
         tl.to("#s6-img", { rotation: 0.8, y: -3, duration: 0.45, ease: "steps(2)", repeat: 6, yoyo: true }, 0.40);
