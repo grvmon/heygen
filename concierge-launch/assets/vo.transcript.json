@@ -4,560 +4,560 @@
   "words": [
     {
       "text": "Every",
-      "start": 0.1,
-      "end": 0.364,
+      "start": 0.0,
+      "end": 0.32,
       "speaker": "speaker_0"
     },
     {
       "text": "seller",
-      "start": 0.393,
-      "end": 0.656,
+      "start": 0.32,
+      "end": 0.72,
       "speaker": "speaker_0"
     },
     {
       "text": "has",
-      "start": 0.686,
-      "end": 0.949,
+      "start": 0.72,
+      "end": 1.04,
       "speaker": "speaker_0"
     },
     {
       "text": "someone",
-      "start": 0.979,
-      "end": 1.242,
+      "start": 1.04,
+      "end": 1.52,
       "speaker": "speaker_0"
     },
     {
       "text": "protecting",
-      "start": 1.271,
-      "end": 1.535,
+      "start": 1.52,
+      "end": 1.98,
       "speaker": "speaker_0"
     },
     {
       "text": "their",
-      "start": 1.564,
-      "end": 1.828,
+      "start": 1.98,
+      "end": 2.22,
       "speaker": "speaker_0"
     },
     {
       "text": "interests.",
-      "start": 1.857,
-      "end": 2.121,
+      "start": 2.22,
+      "end": 2.72,
       "speaker": "speaker_0"
     },
     {
       "text": "Who's",
-      "start": 2.35,
-      "end": 2.95,
+      "start": 3.36,
+      "end": 3.78,
       "speaker": "speaker_0"
     },
     {
       "text": "protecting",
-      "start": 3.017,
-      "end": 3.617,
+      "start": 3.78,
+      "end": 4.16,
       "speaker": "speaker_0"
     },
     {
       "text": "yours?",
-      "start": 3.683,
-      "end": 4.283,
+      "start": 4.16,
+      "end": 4.46,
       "speaker": "speaker_0"
     },
     {
       "text": "For",
-      "start": 4.65,
-      "end": 5.066,
+      "start": 5.34,
+      "end": 5.44,
       "speaker": "speaker_0"
     },
     {
       "text": "the",
-      "start": 5.113,
-      "end": 5.529,
+      "start": 5.44,
+      "end": 5.56,
       "speaker": "speaker_0"
     },
     {
       "text": "next",
-      "start": 5.575,
-      "end": 5.991,
+      "start": 5.56,
+      "end": 5.72,
       "speaker": "speaker_0"
     },
     {
       "text": "30",
-      "start": 6.037,
-      "end": 6.454,
+      "start": 5.72,
+      "end": 6.14,
       "speaker": "speaker_0"
     },
     {
       "text": "days,",
-      "start": 6.5,
-      "end": 6.916,
+      "start": 6.14,
+      "end": 6.44,
       "speaker": "speaker_0"
     },
     {
       "text": "discover",
-      "start": 6.963,
-      "end": 7.379,
+      "start": 6.86,
+      "end": 7.3,
       "speaker": "speaker_0"
     },
     {
       "text": "what",
-      "start": 7.425,
-      "end": 7.841,
+      "start": 7.3,
+      "end": 7.66,
       "speaker": "speaker_0"
     },
     {
       "text": "every",
-      "start": 7.887,
-      "end": 8.304,
+      "start": 7.66,
+      "end": 8.18,
       "speaker": "speaker_0"
     },
     {
-      "text": "Bengaluru",
-      "start": 8.35,
-      "end": 8.766,
+      "text": "Bangaluru",
+      "start": 8.18,
+      "end": 8.64,
       "speaker": "speaker_0"
     },
     {
       "text": "homebuyer",
-      "start": 8.812,
-      "end": 9.229,
+      "start": 8.64,
+      "end": 9.24,
       "speaker": "speaker_0"
     },
     {
       "text": "should",
-      "start": 9.275,
-      "end": 9.691,
+      "start": 9.24,
+      "end": 9.58,
       "speaker": "speaker_0"
     },
     {
       "text": "know.",
-      "start": 9.737,
-      "end": 10.154,
+      "start": 9.58,
+      "end": 9.9,
       "speaker": "speaker_0"
     },
     {
       "text": "A",
-      "start": 10.65,
-      "end": 10.991,
+      "start": 10.48,
+      "end": 10.72,
       "speaker": "speaker_0"
     },
     {
       "text": "home",
-      "start": 11.029,
-      "end": 11.37,
+      "start": 10.72,
+      "end": 11.02,
       "speaker": "speaker_0"
     },
     {
       "text": "may",
-      "start": 11.408,
-      "end": 11.75,
+      "start": 11.02,
+      "end": 11.26,
       "speaker": "speaker_0"
     },
     {
       "text": "look",
-      "start": 11.787,
-      "end": 12.129,
+      "start": 11.26,
+      "end": 11.56,
       "speaker": "speaker_0"
     },
     {
-      "text": "perfect.",
-      "start": 12.167,
-      "end": 12.508,
+      "text": "perfect,",
+      "start": 11.56,
+      "end": 12.06,
       "speaker": "speaker_0"
     },
     {
-      "text": "But",
-      "start": 12.546,
-      "end": 12.887,
+      "text": "but",
+      "start": 12.66,
+      "end": 13.04,
       "speaker": "speaker_0"
     },
     {
       "text": "is",
-      "start": 12.925,
-      "end": 13.266,
+      "start": 13.04,
+      "end": 13.46,
       "speaker": "speaker_0"
     },
     {
       "text": "it",
-      "start": 13.304,
-      "end": 13.645,
+      "start": 13.46,
+      "end": 13.58,
       "speaker": "speaker_0"
     },
     {
       "text": "really",
-      "start": 13.683,
-      "end": 14.025,
+      "start": 13.58,
+      "end": 13.9,
       "speaker": "speaker_0"
     },
     {
       "text": "the",
-      "start": 14.062,
-      "end": 14.404,
+      "start": 13.9,
+      "end": 14.06,
       "speaker": "speaker_0"
     },
     {
       "text": "right",
-      "start": 14.442,
-      "end": 14.783,
+      "start": 14.06,
+      "end": 14.18,
       "speaker": "speaker_0"
     },
     {
       "text": "choice?",
-      "start": 14.821,
-      "end": 15.162,
+      "start": 14.18,
+      "end": 14.52,
       "speaker": "speaker_0"
     },
     {
       "text": "Is",
-      "start": 15.65,
-      "end": 15.93,
+      "start": 15.26,
+      "end": 15.42,
       "speaker": "speaker_0"
     },
     {
       "text": "the",
-      "start": 15.961,
-      "end": 16.241,
+      "start": 15.42,
+      "end": 15.56,
       "speaker": "speaker_0"
     },
     {
       "text": "location",
-      "start": 16.272,
-      "end": 16.552,
+      "start": 15.56,
+      "end": 15.88,
       "speaker": "speaker_0"
     },
     {
       "text": "right?",
-      "start": 16.583,
-      "end": 16.863,
+      "start": 15.88,
+      "end": 16.24,
       "speaker": "speaker_0"
     },
     {
       "text": "Is",
-      "start": 16.894,
-      "end": 17.174,
+      "start": 16.86,
+      "end": 16.98,
       "speaker": "speaker_0"
     },
     {
       "text": "the",
-      "start": 17.206,
-      "end": 17.486,
+      "start": 16.98,
+      "end": 17.1,
       "speaker": "speaker_0"
     },
     {
       "text": "price",
-      "start": 17.517,
-      "end": 17.797,
+      "start": 17.1,
+      "end": 17.36,
       "speaker": "speaker_0"
     },
     {
       "text": "fair?",
-      "start": 17.828,
-      "end": 18.108,
+      "start": 17.36,
+      "end": 17.76,
       "speaker": "speaker_0"
     },
     {
       "text": "Can",
-      "start": 18.139,
-      "end": 18.419,
+      "start": 18.36,
+      "end": 18.52,
       "speaker": "speaker_0"
     },
     {
       "text": "you",
-      "start": 18.45,
-      "end": 18.73,
+      "start": 18.52,
+      "end": 18.64,
       "speaker": "speaker_0"
     },
     {
       "text": "trust",
-      "start": 18.761,
-      "end": 19.041,
+      "start": 18.64,
+      "end": 18.96,
       "speaker": "speaker_0"
     },
     {
       "text": "the",
-      "start": 19.072,
-      "end": 19.352,
+      "start": 18.96,
+      "end": 19.2,
       "speaker": "speaker_0"
     },
     {
       "text": "builder?",
-      "start": 19.383,
-      "end": 19.663,
+      "start": 19.2,
+      "end": 19.48,
       "speaker": "speaker_0"
     },
     {
       "text": "Are",
-      "start": 19.694,
-      "end": 19.974,
+      "start": 20.06,
+      "end": 20.18,
       "speaker": "speaker_0"
     },
     {
       "text": "the",
-      "start": 20.006,
-      "end": 20.286,
+      "start": 20.18,
+      "end": 20.3,
       "speaker": "speaker_0"
     },
     {
       "text": "papers",
-      "start": 20.317,
-      "end": 20.597,
+      "start": 20.3,
+      "end": 20.58,
       "speaker": "speaker_0"
     },
     {
       "text": "in",
-      "start": 20.628,
-      "end": 20.908,
+      "start": 20.58,
+      "end": 20.82,
       "speaker": "speaker_0"
     },
     {
       "text": "order?",
-      "start": 20.939,
-      "end": 21.219,
+      "start": 20.82,
+      "end": 21.02,
       "speaker": "speaker_0"
     },
     {
       "text": "Small",
-      "start": 21.65,
-      "end": 22.113,
+      "start": 21.64,
+      "end": 22.04,
       "speaker": "speaker_0"
     },
     {
-      "text": "details.",
-      "start": 22.164,
-      "end": 22.627,
+      "text": "details,",
+      "start": 22.04,
+      "end": 22.46,
       "speaker": "speaker_0"
     },
     {
-      "text": "Big",
-      "start": 22.679,
-      "end": 23.141,
+      "text": "big",
+      "start": 23.12,
+      "end": 23.4,
       "speaker": "speaker_0"
     },
     {
       "text": "decisions.",
-      "start": 23.193,
-      "end": 23.656,
+      "start": 23.4,
+      "end": 23.88,
       "speaker": "speaker_0"
     },
     {
       "text": "Get",
-      "start": 23.707,
-      "end": 24.17,
+      "start": 24.56,
+      "end": 24.68,
       "speaker": "speaker_0"
     },
     {
       "text": "them",
-      "start": 24.221,
-      "end": 24.684,
+      "start": 24.68,
+      "end": 24.88,
       "speaker": "speaker_0"
     },
     {
       "text": "right.",
-      "start": 24.736,
-      "end": 25.199,
+      "start": 24.88,
+      "end": 25.12,
       "speaker": "speaker_0"
     },
     {
       "text": "Find",
-      "start": 25.65,
-      "end": 26.046,
+      "start": 25.74,
+      "end": 26.14,
       "speaker": "speaker_0"
     },
     {
       "text": "the",
-      "start": 26.09,
-      "end": 26.486,
+      "start": 26.14,
+      "end": 26.36,
       "speaker": "speaker_0"
     },
     {
       "text": "right",
-      "start": 26.53,
-      "end": 26.926,
+      "start": 26.36,
+      "end": 26.62,
       "speaker": "speaker_0"
     },
     {
       "text": "home.",
-      "start": 26.97,
-      "end": 27.366,
+      "start": 26.62,
+      "end": 26.98,
       "speaker": "speaker_0"
     },
     {
       "text": "Understand",
-      "start": 27.41,
-      "end": 27.806,
+      "start": 27.4,
+      "end": 27.9,
       "speaker": "speaker_0"
     },
     {
       "text": "the",
-      "start": 27.85,
-      "end": 28.246,
+      "start": 27.9,
+      "end": 28.14,
       "speaker": "speaker_0"
     },
     {
       "text": "full",
-      "start": 28.29,
-      "end": 28.686,
+      "start": 28.14,
+      "end": 28.44,
       "speaker": "speaker_0"
     },
     {
       "text": "cost.",
-      "start": 28.73,
-      "end": 29.126,
+      "start": 28.44,
+      "end": 28.86,
       "speaker": "speaker_0"
     },
     {
       "text": "Check",
-      "start": 29.17,
-      "end": 29.566,
+      "start": 28.86,
+      "end": 29.48,
       "speaker": "speaker_0"
     },
     {
       "text": "the",
-      "start": 29.61,
-      "end": 30.006,
+      "start": 29.48,
+      "end": 29.68,
       "speaker": "speaker_0"
     },
     {
       "text": "papers.",
-      "start": 30.05,
-      "end": 30.446,
+      "start": 29.68,
+      "end": 30.0,
       "speaker": "speaker_0"
     },
     {
       "text": "Negotiate",
-      "start": 30.49,
-      "end": 30.886,
+      "start": 30.62,
+      "end": 31.26,
       "speaker": "speaker_0"
     },
     {
       "text": "a",
-      "start": 30.93,
-      "end": 31.326,
+      "start": 31.26,
+      "end": 31.46,
       "speaker": "speaker_0"
     },
     {
       "text": "better",
-      "start": 31.37,
-      "end": 31.766,
+      "start": 31.46,
+      "end": 31.84,
       "speaker": "speaker_0"
     },
     {
       "text": "deal.",
-      "start": 31.81,
-      "end": 32.206,
+      "start": 31.84,
+      "end": 32.12,
       "speaker": "speaker_0"
     },
     {
       "text": "No",
-      "start": 32.65,
-      "end": 32.92,
+      "start": 32.72,
+      "end": 32.88,
       "speaker": "speaker_0"
     },
     {
-      "text": "guesswork.",
-      "start": 32.95,
-      "end": 33.22,
+      "text": "guesswork,",
+      "start": 32.88,
+      "end": 33.38,
       "speaker": "speaker_0"
     },
     {
-      "text": "No",
-      "start": 33.25,
-      "end": 33.52,
+      "text": "no",
+      "start": 33.78,
+      "end": 34.02,
       "speaker": "speaker_0"
     },
     {
       "text": "sales",
-      "start": 33.55,
-      "end": 33.82,
+      "start": 34.02,
+      "end": 34.32,
       "speaker": "speaker_0"
     },
     {
       "text": "pitches.",
-      "start": 33.85,
-      "end": 34.12,
+      "start": 34.32,
+      "end": 34.62,
       "speaker": "speaker_0"
     },
     {
       "text": "Just",
-      "start": 34.15,
-      "end": 34.42,
+      "start": 35.12,
+      "end": 35.26,
       "speaker": "speaker_0"
     },
     {
       "text": "independent",
-      "start": 34.45,
-      "end": 34.72,
+      "start": 35.26,
+      "end": 35.9,
       "speaker": "speaker_0"
     },
     {
       "text": "advice",
-      "start": 34.75,
-      "end": 35.02,
+      "start": 35.9,
+      "end": 36.4,
       "speaker": "speaker_0"
     },
     {
       "text": "that",
-      "start": 35.05,
-      "end": 35.32,
+      "start": 36.4,
+      "end": 36.72,
       "speaker": "speaker_0"
     },
     {
       "text": "puts",
-      "start": 35.35,
-      "end": 35.62,
+      "start": 36.72,
+      "end": 37.0,
       "speaker": "speaker_0"
     },
     {
       "text": "buyers",
-      "start": 35.65,
-      "end": 35.92,
+      "start": 37.0,
+      "end": 37.44,
       "speaker": "speaker_0"
     },
     {
       "text": "first.",
-      "start": 35.95,
-      "end": 36.22,
+      "start": 37.44,
+      "end": 37.82,
       "speaker": "speaker_0"
     },
     {
       "text": "Follow",
-      "start": 36.65,
-      "end": 37.248,
+      "start": 38.58,
+      "end": 38.84,
       "speaker": "speaker_0"
     },
     {
-      "text": "Acre&Key.",
-      "start": 37.314,
-      "end": 37.912,
+      "text": "Aikarenki.",
+      "start": 38.84,
+      "end": 39.6,
       "speaker": "speaker_0"
     },
     {
       "text": "Make",
-      "start": 37.979,
-      "end": 38.576,
+      "start": 40.18,
+      "end": 40.3,
       "speaker": "speaker_0"
     },
     {
       "text": "smarter",
-      "start": 38.643,
-      "end": 39.241,
+      "start": 40.3,
+      "end": 40.84,
       "speaker": "speaker_0"
     },
     {
       "text": "home",
-      "start": 39.307,
-      "end": 39.905,
+      "start": 40.84,
+      "end": 41.16,
       "speaker": "speaker_0"
     },
     {
       "text": "buying",
-      "start": 39.971,
-      "end": 40.569,
+      "start": 41.16,
+      "end": 41.34,
       "speaker": "speaker_0"
     },
     {
       "text": "decisions.",
-      "start": 40.636,
-      "end": 41.234,
+      "start": 41.34,
+      "end": 41.76,
       "speaker": "speaker_0"
     }
   ]
