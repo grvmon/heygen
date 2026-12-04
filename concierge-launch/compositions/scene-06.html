@@ -48,7 +48,8 @@
       <div><div id="s6-b2" class="hero-box copper-box"><div class="hero-box-bg"></div><span>Advisory.</span></div></div>
     </div>
     <div id="s6-stage" class="clip vox-cutout-stage" data-start="0" data-duration="7.00" data-track-index="2" style="top:520px;height:520px;">
-      <img id="s6-img" class="vox-cutout-img" src="assets/cutouts/scene6_negotiation.png" alt="Negotiation" />
+      <img id="s6-home" class="vox-cutout-img" src="assets/cutouts/scene3_couple_interior.png" alt="Find Right Home" style="position:absolute;" />
+      <img id="s6-img" class="vox-cutout-img" src="assets/cutouts/scene6_negotiation.png" alt="Negotiation" style="position:absolute;opacity:0;" />
     </div>
     <div id="s6-pills" class="clip" data-start="0" data-duration="7.00" data-track-index="3" style="position:absolute;left:88px;right:88px;top:1080px;display:flex;flex-wrap:wrap;justify-content:center;gap:14px;z-index:28;">
       <div id="s6-p1" class="day-badge" style="opacity:0;">PROPERTY</div>
@@ -62,8 +63,9 @@
     const tl = gsap.timeline({ defaults: { ease: "steps(3)", overwrite: "auto" }, paused: true });
     
     gsap.set("#s6-b1", { rotation: -1.0 }); gsap.set("#s6-b2", { rotation: 0.9 });
-    tl.fromTo("#s6-img", { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.30 }, 0.08);
     tl.to("#s6-p1", { opacity: 1, duration: 0.18 }, 0.40);
+    tl.to("#s6-home", { opacity: 0, duration: 0.20 }, 1.80);
+    tl.fromTo("#s6-img", { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.28 }, 1.85);
     tl.to("#s6-p2", { opacity: 1, duration: 0.18 }, 1.90);
     tl.to("#s6-p3", { opacity: 1, duration: 0.18 }, 3.50);
     tl.to("#s6-p4", { opacity: 1, duration: 0.18 }, 5.00);

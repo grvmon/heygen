@@ -49,6 +49,7 @@
     </div>
     <div id="s4-stage" class="clip vox-cutout-stage" data-start="0" data-duration="6.00" data-track-index="2" style="top:520px;height:520px;">
       <img id="s4-map" class="vox-cutout-img" src="assets/cutouts/scene2_blueprint_map.png" alt="Map" style="position:absolute;" />
+      <img id="s4-price" class="vox-cutout-img" src="assets/cutouts/scene4_price_comparison.png" alt="Price Comparison" style="position:absolute;opacity:0;" />
       <img id="s4-doc" class="vox-cutout-img" src="assets/cutouts/scene3_due_diligence.png" alt="Docs" style="position:absolute;opacity:0;" />
     </div>
     <div id="s4-pills" class="clip" data-start="0" data-duration="6.00" data-track-index="3" style="position:absolute;left:88px;right:88px;top:1080px;display:flex;flex-wrap:wrap;justify-content:center;gap:14px;z-index:28;">
@@ -64,8 +65,10 @@
     
     gsap.set("#s4-b1", { rotation: -1.0 }); gsap.set("#s4-b2", { rotation: 0.9 });
     tl.to("#s4-p1", { opacity: 1, duration: 0.18 }, 0.20);
+    tl.to("#s4-map", { opacity: 0, duration: 0.18 }, 1.50);
+    tl.to("#s4-price", { opacity: 1, duration: 0.18 }, 1.55);
     tl.to("#s4-p2", { opacity: 1, duration: 0.18 }, 1.60);
-    tl.to("#s4-map", { opacity: 0, duration: 0.20 }, 2.90);
+    tl.to("#s4-price", { opacity: 0, duration: 0.20 }, 2.90);
     tl.to("#s4-doc", { opacity: 1, duration: 0.20 }, 2.95);
     tl.to("#s4-p3", { opacity: 1, duration: 0.18 }, 3.10);
     tl.to("#s4-p4", { opacity: 1, duration: 0.18 }, 4.50);
