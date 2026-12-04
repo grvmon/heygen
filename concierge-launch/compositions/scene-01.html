@@ -1,0 +1,172 @@
+<template>
+  <style>
+  
+  @font-face {
+    font-family: 'Cormorant Garamond';
+    src: url('assets/brand-kit/bkit_c9b3d415b3/Cormorant-Garamond-700-font-1-woff2-abe816658119.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Josefin Sans';
+    src: url('assets/brand-kit/bkit_c9b3d415b3/Josefin-Sans-400-font-0-woff2-94970cbe38a0.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Josefin Sans';
+    src: url('assets/brand-kit/bkit_c9b3d415b3/Josefin-Sans-600-font-0-woff2-94970cbe38a0.woff2') format('woff2');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  #root {
+    width: 1080px;
+    height: 1920px;
+    position: relative;
+    overflow: hidden;
+    background: transparent;
+    font-family: 'Josefin Sans', sans-serif;
+    pointer-events: none;
+  }
+  .vox-hero-stack {
+    position: absolute;
+    top: 230px;
+    left: 88px;
+    right: 64px;
+    z-index: 28;
+  }
+  .series-badge-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .day-badge {
+    background: #2B2D31;
+    color: #FAFAFA;
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 600;
+    font-size: 24px;
+    letter-spacing: 3px;
+    padding: 8px 18px 6px;
+    border: 2px solid #9E3F23;
+  }
+  .label-maker-strip {
+    display: inline-flex;
+    align-items: center;
+    background: #2B2D31;
+    color: #FFFFFF;
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 600;
+    font-size: 26px;
+    letter-spacing: 3.5px;
+    padding: 8px 20px 6px;
+    box-shadow: 4px 5px 0 rgba(43,45,49,0.22);
+  }
+  .hero-box {
+    display: inline-block;
+    position: relative;
+    padding: 12px 28px 14px;
+    filter: drop-shadow(0 6px 12px rgba(43, 45, 49, 0.20));
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 700;
+    font-size: 74px;
+    line-height: 1.04;
+    letter-spacing: -0.4px;
+    margin-bottom: 10px;
+  }
+  .hero-box-bg {
+    position: absolute;
+    inset: 0;
+    filter: url(#torn-paper-edge);
+    z-index: 0;
+  }
+  .hero-box span { position: relative; z-index: 2; }
+  .hero-box.grid-paper { color: #2B2D31; }
+  .hero-box.grid-paper .hero-box-bg {
+    background-color: #FAFAFA;
+    background-image: linear-gradient(to right, rgba(43,45,49,0.06) 1px, transparent 1px),
+                      linear-gradient(to bottom, rgba(43,45,49,0.06) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .hero-box.copper-box { color: #FFFFFF; margin-left: 28px; }
+  .hero-box.copper-box .hero-box-bg {
+    background: linear-gradient(135deg, #E88D67 0%, #9E3F23 100%);
+  }
+  .hero-box.obsidian-box { color: #FFFFFF; margin-left: 14px; }
+  .hero-box.obsidian-box .hero-box-bg { background: #2B2D31; }
+  .vox-cutout-stage {
+    position: absolute;
+    left: 72px;
+    right: 72px;
+    top: 560px;
+    height: 620px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 24;
+  }
+  .vox-cutout-img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(10px 14px 22px rgba(43, 45, 49, 0.28));
+  }
+  .vox-cta {
+    background: #2B2D31;
+    color: #FFFFFF;
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 600;
+    font-size: 32px;
+    letter-spacing: 3px;
+    padding: 20px 46px 17px;
+    border: 3px solid #9E3F23;
+    box-shadow: 8px 10px 0 rgba(43, 45, 49, 0.28);
+  }
+
+  
+  </style>
+  
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;">
+    <defs>
+      <filter id="torn-paper-edge" x="-5%" y="-10%" width="110%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.055" numOctaves="4" seed="7" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <div id="root" data-composition-id="scene-01" data-start="0" data-duration="3.50" data-width="1080" data-height="1920">
+    
+    <div id="s1-hdr" class="clip vox-hero-stack" data-start="0" data-duration="3.50" data-track-index="1">
+      <div class="series-badge-row">
+        <div class="day-badge">SERIES LAUNCH</div>
+        <div class="label-maker-strip"><span>acre&amp;key</span></div>
+      </div>
+      <div><div id="s1-b1" class="hero-box grid-paper"><div class="hero-box-bg"></div><span>Every Seller</span></div></div>
+      <div><div id="s1-b2" class="hero-box copper-box"><div class="hero-box-bg"></div><span>Has An Advisor.</span></div></div>
+    </div>
+    <div id="s1-stage" class="clip vox-cutout-stage" data-start="0" data-duration="3.50" data-track-index="2">
+      <img id="s1-couple" class="vox-cutout-img" src="assets/cutouts/human_uhni_couple.png" alt="UHNI Couple" style="max-height: 580px;" />
+    </div>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ defaults: { ease: "steps(3)", overwrite: "auto" }, paused: true });
+    
+    gsap.set("#s1-b1", { rotation: -1.2, opacity: 1 });
+    gsap.set("#s1-b2", { rotation: 1.0, opacity: 1 });
+    gsap.set("#s1-couple", { opacity: 1, scale: 1 });
+    tl.to("#s1-b2", { scale: 1.06, duration: 0.20, ease: "power2.out" }, 1.10);
+    tl.to("#s1-b2", { scale: 1.0, duration: 0.26, ease: "power2.inOut" }, 1.32);
+    tl.to("#s1-couple", { scale: 1.04, duration: 0.45, ease: "power2.out" }, 1.80);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-01"] = tl;
+    tl.seek(0);
+  </script>
+</template>
