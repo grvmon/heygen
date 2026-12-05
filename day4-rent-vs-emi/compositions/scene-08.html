@@ -1,0 +1,92 @@
+<template>
+  <style>
+  @font-face {
+    font-family: 'Cormorant Garamond';
+    src: url('assets/brand-kit/bkit_c9b3d415b3/Cormorant-Garamond-700-font-1-woff2-abe816658119.woff2') format('woff2');
+    font-weight: 700; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: 'Josefin Sans';
+    src: url('assets/brand-kit/bkit_c9b3d415b3/Josefin-Sans-600-font-0-woff2-94970cbe38a0.woff2') format('woff2');
+    font-weight: 600; font-style: normal; font-display: swap;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  #root { width: 1080px; height: 1920px; position: relative; overflow: hidden; background: transparent; pointer-events: none; }
+  .col { position: absolute; left: 122px; width: 656px; top: 380px; z-index: 25; }
+  .eyebrow {
+    display: flex; align-items: center; gap: 14px;
+    font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 28px;
+    letter-spacing: 3px; color: #2B2D31; margin-bottom: 24px;
+  }
+  .eyebrow-rule { width: 28px; height: 2.5px; background: #AE5032; flex-shrink: 0; }
+  .verdict-wrap {
+    position: relative; width: 100%; padding: 44px 36px;
+    filter: drop-shadow(0 12px 26px rgba(43,45,49,0.12));
+  }
+  .verdict-bg {
+    position: absolute; inset: 0; background-color: #FAF6EE;
+    background-image:
+      linear-gradient(to right, rgba(43,45,49,0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(43,45,49,0.045) 1px, transparent 1px);
+    background-size: 22px 22px;
+    border: 1px solid rgba(43,45,49,0.16);
+    filter: url(#d4-deckle-08); z-index: 0;
+  }
+  .vox-tape {
+    position: absolute; top: -10px; left: 50%; transform: translateX(-50%) rotate(-1.2deg);
+    width: 76px; height: 20px; background: rgba(214,192,160,0.92);
+    border-left: 1.5px dashed rgba(43,45,49,0.28); border-right: 1.5px dashed rgba(43,45,49,0.28);
+    z-index: 3;
+  }
+  .verdict-card { position: relative; z-index: 2; }
+  .q-line {
+    font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
+    font-variant-numeric: lining-nums; font-size: 62px; line-height: 1.05; color: #5A5752;
+    margin-bottom: 24px;
+  }
+  .rule { width: 92px; height: 3px; background: #AE5032; margin-bottom: 24px; }
+  .ans-line {
+    font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
+    font-size: 104px; line-height: 0.96; color: #AE5032; margin-bottom: 26px;
+  }
+  .note {
+    font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 28px;
+    letter-spacing: 1.2px; color: #2B2D31; padding-top: 20px;
+    border-top: 1px solid rgba(43,45,49,0.14);
+  }
+  </style>
+
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;">
+    <defs>
+      <filter id="d4-deckle-08" x="-4%" y="-4%" width="108%" height="108%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="51" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <div id="root" data-composition-id="scene-08" data-start="0" data-duration="2.20" data-width="1080" data-height="1920">
+    <div id="s8-col" class="clip col" data-start="0" data-duration="2.20" data-track-index="1">
+      <div class="eyebrow"><span class="eyebrow-rule"></span><span>THE 2-YEAR RULE</span></div>
+      <div class="verdict-wrap">
+        <div class="verdict-bg"></div>
+        <div class="vox-tape"></div>
+        <div class="verdict-card">
+          <div class="q-line">Leaving in 2 Years?</div>
+          <div class="rule"></div>
+          <div id="s8-ans" class="ans-line">Just Rent.</div>
+          <div class="note">PRESERVE CAPITAL &amp; FLEXIBILITY</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ defaults: { ease: "power2.out", overwrite: "auto" }, paused: true });
+    tl.fromTo("#s8-col", { y: 8 }, { y: 0, duration: 0.18 }, 0.00);
+    tl.fromTo("#s8-ans", { y: 6 }, { y: 0, duration: 0.22 }, 0.60);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-08"] = tl;
+    tl.seek(0);
+  </script>
+</template>

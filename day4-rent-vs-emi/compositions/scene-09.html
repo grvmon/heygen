@@ -1,0 +1,81 @@
+<template>
+  <style>
+  @font-face {
+    font-family: 'Cormorant Garamond';
+    src: url('assets/brand-kit/bkit_c9b3d415b3/Cormorant-Garamond-700-font-1-woff2-abe816658119.woff2') format('woff2');
+    font-weight: 700; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: 'Josefin Sans';
+    src: url('assets/brand-kit/bkit_c9b3d415b3/Josefin-Sans-600-font-0-woff2-94970cbe38a0.woff2') format('woff2');
+    font-weight: 600; font-style: normal; font-display: swap;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  #root { width: 1080px; height: 1920px; position: relative; overflow: hidden; background: transparent; pointer-events: none; }
+  .col { position: absolute; left: 122px; width: 656px; top: 326px; z-index: 25; }
+  .eyebrow {
+    display: flex; align-items: center; gap: 14px;
+    font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 28px;
+    letter-spacing: 3px; color: #AE5032; margin-bottom: 14px;
+  }
+  .eyebrow-rule { width: 28px; height: 2.5px; background: #AE5032; flex-shrink: 0; }
+  .hero-h {
+    font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
+    font-size: 62px; line-height: 1.04; color: #2B2D31; margin-bottom: 22px;
+  }
+  .strike { text-decoration: line-through; color: #7C7770; text-decoration-color: #AE5032; text-decoration-thickness: 3px; }
+  .hairline { width: 100%; height: 1px; background: rgba(43,45,49,0.16); margin-bottom: 24px; }
+  .villa-stage {
+    position: relative; width: 100%; height: 392px; display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px;
+  }
+  .vox-dots {
+    position: absolute; width: 460px; height: 320px;
+    background-image: radial-gradient(rgba(174,80,50,0.20) 2px, transparent 2px);
+    background-size: 16px 16px; border-radius: 50%; z-index: 0;
+  }
+  .terra-block {
+    position: absolute; width: 480px; height: 210px; top: 82px;
+    background: #AE5032; transform: rotate(-1.0deg); z-index: 1;
+    box-shadow: 0 12px 26px rgba(43,45,49,0.16);
+  }
+  .villa-img {
+    position: relative; z-index: 2; max-width: 575px; max-height: 380px; object-fit: contain;
+    filter: drop-shadow(0 12px 24px rgba(43,45,49,0.22));
+  }
+  .verdict-foot {
+    width: 100%; border-top: 1px solid rgba(43,45,49,0.16); padding-top: 16px;
+    display: flex; justify-content: space-between; white-space: nowrap;
+    font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 28px;
+    letter-spacing: 1.5px; color: #2B2D31;
+  }
+  .verdict-foot .accent { color: #AE5032; }
+  </style>
+
+  <div id="root" data-composition-id="scene-09" data-start="0" data-duration="5.49" data-width="1080" data-height="1920">
+    <div id="s9-col" class="clip col" data-start="0" data-duration="5.49" data-track-index="1">
+      <div class="eyebrow"><span class="eyebrow-rule"></span><span>BUY ON CONVICTION</span></div>
+      <div class="hero-h"><span class="strike">Social Pressure.</span><br/>Math On Your Side.</div>
+      <div class="hairline"></div>
+      <div class="villa-stage">
+        <div class="vox-dots"></div>
+        <div class="terra-block"></div>
+        <img id="s9-img" class="villa-img" src="assets/cutouts/day4_math_foundation.png" alt="Contemporary residence balanced atop a brass architect ruler and set-square" />
+      </div>
+      <div class="verdict-foot">
+        <span>IGNORE HYPE</span>
+        <span class="accent">TRUST THE MATH</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ defaults: { ease: "power2.out", overwrite: "auto" }, paused: true });
+    tl.fromTo("#s9-col", { y: 8 }, { y: 0, duration: 0.22 }, 0.00);
+    tl.fromTo("#s9-img", { scale: 0.96 }, { scale: 1.015, duration: 2.80, ease: "sine.inOut" }, 0.08);
+    tl.to("#s9-img", { scale: 1.00, duration: 2.20, ease: "sine.inOut" }, 3.20);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-09"] = tl;
+    tl.seek(0);
+  </script>
+</template>

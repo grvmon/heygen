@@ -1,0 +1,124 @@
+<template>
+  <style>
+  @font-face {
+    font-family: 'Cormorant Garamond';
+    src: url('assets/brand-kit/bkit_c9b3d415b3/Cormorant-Garamond-700-font-1-woff2-abe816658119.woff2') format('woff2');
+    font-weight: 700; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: 'Josefin Sans';
+    src: url('assets/brand-kit/bkit_c9b3d415b3/Josefin-Sans-600-font-0-woff2-94970cbe38a0.woff2') format('woff2');
+    font-weight: 600; font-style: normal; font-display: swap;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  #root { width: 1080px; height: 1920px; position: relative; overflow: hidden; background: transparent; pointer-events: none; }
+  .col { position: absolute; left: 122px; width: 656px; top: 326px; z-index: 25; }
+  .eyebrow {
+    display: flex; align-items: center; gap: 14px;
+    font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 28px;
+    letter-spacing: 3px; color: #AE5032; margin-bottom: 14px;
+  }
+  .eyebrow-rule { width: 28px; height: 2.5px; background: #AE5032; flex-shrink: 0; }
+  .hdr-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; margin-bottom: 20px; }
+  .hero-h {
+    font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
+    font-size: 58px; line-height: 1.04; color: #2B2D31;
+  }
+  .key-badge {
+    width: 118px; height: 118px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+  }
+  .key-badge img {
+    max-width: 116px; max-height: 116px; object-fit: contain;
+    filter: drop-shadow(0 8px 16px rgba(43,45,49,0.18));
+  }
+  .chart-card {
+    position: relative; width: 100%; padding: 24px 24px 20px;
+    filter: drop-shadow(0 10px 24px rgba(43,45,49,0.12));
+  }
+  .chart-bg {
+    position: absolute; inset: 0; background-color: #FAF6EE;
+    background-image:
+      linear-gradient(to right, rgba(43,45,49,0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(43,45,49,0.045) 1px, transparent 1px);
+    background-size: 22px 22px;
+    border: 1px solid rgba(43,45,49,0.12);
+    filter: url(#d4-deckle-06); z-index: 0;
+  }
+  .vox-tape {
+    position: absolute; top: -10px; left: 50%; transform: translateX(-50%) rotate(-0.8deg);
+    width: 76px; height: 20px; background: rgba(214,192,160,0.92);
+    border-left: 1.5px dashed rgba(43,45,49,0.28); border-right: 1.5px dashed rgba(43,45,49,0.28);
+    z-index: 3;
+  }
+  .chart-inner { position: relative; z-index: 2; }
+  .chart-svg { width: 606px; height: 326px; display: block; overflow: visible; }
+  .chart-notes {
+    margin-top: 14px; border-top: 1px solid rgba(43,45,49,0.16); padding-top: 14px;
+    display: flex; justify-content: space-between;
+    font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 28px; letter-spacing: 0.8px;
+  }
+  </style>
+
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;">
+    <defs>
+      <filter id="d4-deckle-06" x="-4%" y="-4%" width="108%" height="108%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="31" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <div id="root" data-composition-id="scene-06" data-start="0" data-duration="6.75" data-width="1080" data-height="1920">
+    <div id="s6-col" class="clip col" data-start="0" data-duration="6.75" data-track-index="1">
+      <div class="eyebrow"><span class="eyebrow-rule"></span><span>PAYING YOURSELF</span></div>
+      <div class="hdr-row">
+        <div class="hero-h">Asset Grows.<br/>Monthly EMI Holds.</div>
+        <div class="key-badge"><img id="s6-key" src="assets/cutouts/day4_asset_key.png" alt="Brass key over townhouse asset block" /></div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-bg"></div>
+        <div class="vox-tape"></div>
+        <div class="chart-inner">
+          <svg class="chart-svg" viewBox="0 0 606 326">
+            <line x1="20" y1="62"  x2="584" y2="62"  stroke="rgba(43,45,49,0.10)" stroke-width="1"/>
+            <line x1="20" y1="130" x2="584" y2="130" stroke="rgba(43,45,49,0.10)" stroke-width="1"/>
+            <line x1="20" y1="198" x2="584" y2="198" stroke="rgba(43,45,49,0.10)" stroke-width="1"/>
+            <line x1="20" y1="266" x2="584" y2="266" stroke="rgba(43,45,49,0.28)" stroke-width="1.5"/>
+
+            <polygon id="s6-equity-area" points="24,266 24,248 576,96 576,266" fill="rgba(174,80,50,0.11)" opacity="0.25"/>
+            <path id="s6-rent-line" d="M 24 236 Q 270 180, 576 54" fill="none" stroke="#2B2D31" stroke-width="4" stroke-dasharray="10 8" stroke-linecap="round"/>
+            <path id="s6-emi-line" d="M 24 162 L 576 162" fill="none" stroke="#AE5032" stroke-width="5" stroke-linecap="round"/>
+            <path id="s6-asset-line" d="M 24 248 L 576 96" fill="none" stroke="#AE5032" stroke-width="3" stroke-dasharray="600" stroke-dashoffset="0" opacity="0.72"/>
+
+            <text x="26"  y="148" fill="#AE5032" font-family="Josefin Sans, sans-serif" font-weight="600" font-size="28" letter-spacing="1">FLAT EMI</text>
+            <text x="276" y="42"  fill="#2B2D31" font-family="Josefin Sans, sans-serif" font-weight="600" font-size="28" letter-spacing="1">RISING RENT (+8%/YR)</text>
+            <text x="352" y="246" fill="#AE5032" font-family="Josefin Sans, sans-serif" font-weight="600" font-size="28" letter-spacing="1">OWNED EQUITY</text>
+
+            <text x="24"  y="306" fill="#5A5752" font-family="Josefin Sans, sans-serif" font-weight="600" font-size="28">YR 1</text>
+            <text x="266" y="306" fill="#5A5752" font-family="Josefin Sans, sans-serif" font-weight="600" font-size="28">YR 5</text>
+            <text x="498" y="306" fill="#5A5752" font-family="Josefin Sans, sans-serif" font-weight="600" font-size="28">YR 10</text>
+          </svg>
+
+          <div class="chart-notes">
+            <span style="color:#AE5032;">FIXED EMI</span>
+            <span style="color:#2B2D31;">NO ANNUAL HIKES</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ defaults: { ease: "power2.out", overwrite: "auto" }, paused: true });
+    tl.fromTo("#s6-col", { y: 8 }, { y: 0, duration: 0.22 }, 0.00);
+    tl.fromTo("#s6-emi-line", { strokeDasharray: "600", strokeDashoffset: 600 }, { strokeDashoffset: 0, duration: 0.75 }, 0.25);
+    tl.fromTo("#s6-asset-line", { strokeDashoffset: 600 }, { strokeDashoffset: 0, duration: 1.00 }, 2.66);
+    tl.to("#s6-equity-area", { opacity: 1, duration: 0.65 }, 2.95);
+    tl.fromTo("#s6-rent-line", { opacity: 0.25 }, { opacity: 1, duration: 0.55 }, 4.49);
+    tl.to("#s6-key", { scale: 1.04, duration: 1.50, ease: "sine.inOut" }, 5.00);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-06"] = tl;
+    tl.seek(0);
+  </script>
+</template>

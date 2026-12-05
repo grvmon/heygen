@@ -1,0 +1,89 @@
+<template>
+  <style>
+  @font-face {
+    font-family: 'Cormorant Garamond';
+    src: url('assets/brand-kit/bkit_c9b3d415b3/Cormorant-Garamond-700-font-1-woff2-abe816658119.woff2') format('woff2');
+    font-weight: 700; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: 'Josefin Sans';
+    src: url('assets/brand-kit/bkit_c9b3d415b3/Josefin-Sans-600-font-0-woff2-94970cbe38a0.woff2') format('woff2');
+    font-weight: 600; font-style: normal; font-display: swap;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  #root { width: 1080px; height: 1920px; position: relative; overflow: hidden; background: transparent; pointer-events: none; }
+  .col { position: absolute; left: 122px; width: 656px; top: 368px; z-index: 25; }
+  .eyebrow {
+    display: flex; align-items: center; gap: 14px;
+    font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 28px;
+    letter-spacing: 3px; color: #2B2D31; margin-bottom: 22px;
+  }
+  .eyebrow-rule { width: 28px; height: 2.5px; background: #AE5032; flex-shrink: 0; }
+  .stat-wrap { position: relative; display: inline-block; margin-bottom: 18px; }
+  .stat-halftone {
+    position: absolute; left: -12px; top: -10px; width: 320px; height: 136px;
+    background-image: radial-gradient(rgba(174,80,50,0.16) 2px, transparent 2px);
+    background-size: 14px 14px; z-index: 0;
+  }
+  .giant-num {
+    position: relative; z-index: 2;
+    font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
+    font-variant-numeric: lining-nums tabular-nums;
+    font-size: 132px; line-height: 0.92; letter-spacing: -0.02em; color: #AE5032;
+  }
+  .sub-line {
+    font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
+    font-size: 54px; line-height: 1.08; color: #2B2D31; margin-bottom: 40px;
+  }
+  .measure-card {
+    position: relative; width: 100%; background-color: #FAF6EE;
+    background-image:
+      linear-gradient(to right, rgba(43,45,49,0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(43,45,49,0.04) 1px, transparent 1px);
+    background-size: 20px 20px;
+    border-top: 1.5px solid rgba(43,45,49,0.22);
+    border-bottom: 1.5px solid rgba(43,45,49,0.22); padding: 24px 16px;
+  }
+  .bar-track {
+    width: 100%; height: 26px; background: rgba(43,45,49,0.08); display: flex; overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .bar-rent { width: 45%; height: 100%; background: #2B2D31; }
+  .bar-gap  { width: 55%; height: 100%; background: #AE5032; transform-origin: left center; }
+  .bar-legend {
+    display: flex; justify-content: space-between;
+    font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 28px; letter-spacing: 1px; color: #2B2D31;
+  }
+  .bar-legend .gap-txt { color: #AE5032; }
+  </style>
+
+  <div id="root" data-composition-id="scene-03" data-start="0" data-duration="3.59" data-width="1080" data-height="1920">
+    <div id="s3-col" class="clip col" data-start="0" data-duration="3.59" data-track-index="1">
+      <div class="eyebrow"><span class="eyebrow-rule"></span><span>MONTHLY CASHFLOW GAP</span></div>
+      <div class="stat-wrap">
+        <div class="stat-halftone"></div>
+        <div id="s3-num" class="giant-num">+₹55,000</div>
+      </div>
+      <div class="sub-line">Extra Outflow Every Month.</div>
+      <div class="measure-card">
+        <div class="bar-track">
+          <div class="bar-rent"></div>
+          <div id="s3-gap" class="bar-gap"></div>
+        </div>
+        <div class="bar-legend">
+          <span>₹45K RENT</span>
+          <span class="gap-txt">+₹55K GAP → ₹1L</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ defaults: { ease: "power2.out", overwrite: "auto" }, paused: true });
+    tl.fromTo("#s3-col", { y: 8 }, { y: 0, duration: 0.20 }, 0.00);
+    tl.fromTo("#s3-gap", { scaleX: 0.2 }, { scaleX: 1, duration: 0.55 }, 0.08);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-03"] = tl;
+    tl.seek(0);
+  </script>
+</template>
