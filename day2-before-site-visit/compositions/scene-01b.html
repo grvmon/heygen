@@ -13,67 +13,119 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   #root { width: 1080px; height: 1920px; position: relative; overflow: hidden; background: transparent; font-family: 'Josefin Sans', sans-serif; pointer-events: none; }
   .warn-header {
-    position: absolute; top: 285px; left: 104px; right: 140px; z-index: 28;
-    display: flex; flex-direction: column; align-items: flex-end; text-align: right;
-  }
-  .warn-kicker {
-    background: #2B2D31; color: #FAFAFA; font-size: 28px; font-weight: 600; letter-spacing: 3px;
-    padding: 8px 20px 6px; border-right: 6px solid #AE5032; margin-bottom: 14px;
+    position: absolute; top: 325px; left: 132px; right: 200px; z-index: 28;
+    display: flex; flex-direction: column; align-items: center; text-align: center;
   }
   .warn-frame {
-    background: #FAF6EE; border: 3px solid #2B2D31;
-    box-shadow: -8px 10px 0 #AE5032; padding: 18px 34px 20px;
-    transform: rotate(0.8deg);
+    position: relative;
+    padding: 24px 48px 26px;
+    transform: rotate(-0.8deg);
+    filter: drop-shadow(0 10px 18px rgba(43,45,49,0.20));
   }
+  .warn-frame-accent {
+    position: absolute; inset: 0; transform: translate(-8px, 9px) rotate(1.1deg);
+    background: #AE5032; filter: url(#s1b-torn-paper); z-index: 0;
+  }
+  .warn-frame-bg {
+    position: absolute; inset: 0;
+    background-color: #FAFAFA;
+    background-image:
+      linear-gradient(to right, rgba(43,45,49,0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(43,45,49,0.05) 1px, transparent 1px);
+    background-size: 22px 22px;
+    filter: url(#s1b-torn-paper);
+    z-index: 1;
+  }
+  .warn-tape {
+    position: absolute; top: -13px; right: 44px; width: 98px; height: 24px;
+    background: rgba(214, 192, 160, 0.90);
+    border-left: 2px dashed rgba(43,45,49,0.32);
+    border-right: 2px dashed rgba(43,45,49,0.32);
+    transform: rotate(5deg); z-index: 3;
+  }
+  .warn-text { position: relative; z-index: 2; }
   .warn-line1 {
     font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
-    font-size: 58px; line-height: 1.04; color: #2B2D31;
+    font-size: 54px; line-height: 1.04; color: #2B2D31;
   }
   .warn-line2 {
     font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
-    font-size: 72px; line-height: 1.02; color: #9E3F23;
+    font-size: 66px; line-height: 1.02; color: #AE5032;
+  }
+  .cutout-backdrop {
+    position: absolute; left: 132px; top: 655px; width: 690px; height: 365px;
+    transform: rotate(-1.5deg);
+    filter: drop-shadow(0 12px 22px rgba(43, 45, 49, 0.20));
+    z-index: 20;
+  }
+  .cutout-backdrop-fill {
+    position: absolute; inset: 0;
+    background: #AE5032;
+    filter: url(#s1b-torn-edge);
   }
   .vox-cutout-stage {
-    position: absolute; left: 100px; top: 560px; width: 690px; height: 500px;
+    position: absolute; left: 96px; top: 595px; width: 820px; height: 490px;
     display: flex; justify-content: center; align-items: center; z-index: 24;
   }
   .vox-cutout-img {
     max-width: 100%; max-height: 100%; object-fit: contain;
-    transform: rotate(-2deg);
-    filter: drop-shadow(10px 14px 22px rgba(43,45,49,0.28));
+    transform: rotate(-1.6deg);
+    filter: drop-shadow(0 12px 22px rgba(43,45,49,0.28));
   }
   .stop-stamp {
-    position: absolute; right: 145px; top: 820px; z-index: 32;
-    background: #9E3F23; color: #FFFFFF;
-    border: 4px solid #2B2D31; outline: 3px dashed #FAFAFA; outline-offset: -9px;
-    box-shadow: 8px 10px 0 rgba(43,45,49,0.30);
-    padding: 20px 36px 16px;
+    position: absolute; left: 410px; top: 925px; z-index: 32;
+    background: #AE5032; color: #FFFFFF;
+    border: 2px solid #2B2D31; outline: 2px dashed #FAF6EE; outline-offset: -8px;
+    box-shadow: 0 8px 16px rgba(43,45,49,0.28);
+    padding: 16px 32px 12px;
     font-family: 'Josefin Sans', sans-serif; font-weight: 600;
-    font-size: 40px; letter-spacing: 4px; text-align: center;
-    transform: rotate(-8deg); opacity: 0;
+    font-size: 34px; letter-spacing: 3.5px; text-align: center;
+    transform: rotate(-7deg); opacity: 0;
   }
   </style>
 
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;">
+    <defs>
+      <filter id="s1b-torn-paper" x="-5%" y="-10%" width="110%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.055" numOctaves="4" seed="11" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <filter id="s1b-torn-edge" x="-6%" y="-10%" width="112%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.044" numOctaves="4" seed="14" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
   <div id="root" data-composition-id="scene-01b" data-start="0" data-duration="2.30" data-width="1080" data-height="1920">
     <div id="s1b-hdr" class="clip warn-header" data-start="0" data-duration="2.30" data-track-index="1">
-      <div class="warn-kicker">PAUSE BEFORE BOOKING</div>
       <div class="warn-frame">
-        <div class="warn-line1">Don't Go On A</div>
-        <div class="warn-line2">Site Visit Yet.</div>
+        <div class="warn-frame-accent"></div>
+        <div class="warn-frame-bg"></div>
+        <div class="warn-tape"></div>
+        <div class="warn-text">
+          <div class="warn-line1">Wait Before</div>
+          <div class="warn-line2">You Visit.</div>
+        </div>
       </div>
     </div>
-    <div id="s1b-stage" class="clip vox-cutout-stage" data-start="0" data-duration="2.30" data-track-index="2">
+    <div id="s1b-bg" class="clip cutout-backdrop" data-start="0" data-duration="2.30" data-track-index="2">
+      <div class="cutout-backdrop-fill"></div>
+    </div>
+    <div id="s1b-stage" class="clip vox-cutout-stage" data-start="0" data-duration="2.30" data-track-index="3">
       <img id="s1b-img" class="vox-cutout-img" src="assets/cutouts/day2_s1b_sitevisit.png" alt="Architectural model and sales brochure" />
     </div>
-    <div id="s1b-stamp" class="clip stop-stamp" data-start="0" data-duration="2.30" data-track-index="3">HOLD · NOT YET</div>
+    <div id="s1b-stamp" class="clip stop-stamp" data-layout-ignore data-start="0" data-duration="2.30" data-track-index="4">HOLD · NOT YET</div>
   </div>
 
   <script>
     const tl = gsap.timeline({ defaults: { ease: "steps(3)", overwrite: "auto" }, paused: true });
     tl.fromTo("#s1b-hdr", { y: -26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.22 }, 0.00);
+    tl.fromTo("#s1b-bg", { scale: 0.94, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.20 }, 0.02);
     tl.fromTo("#s1b-img", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.20 }, 0.04);
-    tl.fromTo("#s1b-stamp", { scale: 1.55, opacity: 0, rotation: -14 }, { scale: 1.0, opacity: 1, rotation: -8, duration: 0.22, ease: "power3.out" }, 0.72);
-    tl.to("#s1b-img", { rotation: -1.2, y: -4, duration: 0.45, ease: "steps(2)", repeat: 1, yoyo: true }, 0.40);
+    tl.set("#s1b-stamp", { opacity: 1 }, 0.28);
+    tl.fromTo("#s1b-stamp", { scale: 1.45, rotation: -14 }, { scale: 1.0, rotation: -7, duration: 0.20, ease: "steps(4)" }, 0.28);
+    tl.to("#s1b-img", { rotation: -0.9, y: -4, duration: 0.45, ease: "steps(2)", repeat: 1, yoyo: true }, 0.40);
     tl.to("#root > .clip", { x: 70, opacity: 0, duration: 0.22, ease: "steps(3)" }, 2.06);
 
     window.__timelines = window.__timelines || {};

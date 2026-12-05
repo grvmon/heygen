@@ -12,77 +12,76 @@
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   #root { width: 1080px; height: 1920px; position: relative; overflow: hidden; background: transparent; font-family: 'Josefin Sans', sans-serif; pointer-events: none; }
-  .advisory-hdr {
-    position: absolute; top: 280px; left: 104px; right: 145px; z-index: 28;
-  }
-  .adv-kicker {
-    display: inline-block; background: #9E3F23; color: #FFFFFF;
-    font-size: 28px; font-weight: 600; letter-spacing: 3px;
-    padding: 7px 18px 5px; margin-bottom: 10px;
-  }
-  .adv-title {
-    font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
-    font-size: 66px; line-height: 1.02; color: #2B2D31;
-  }
-  .adv-title span { border-bottom: 8px solid #E88D67; }
   .dark-scorecard {
-    position: absolute; left: 104px; top: 495px; width: 455px;
-    background: #2B2D31; color: #FFFFFF; border: 3px solid #AE5032;
-    box-shadow: 10px 12px 0 rgba(43,45,49,0.26);
-    padding: 28px 28px 24px; z-index: 26;
+    position: absolute; left: 132px; top: 415px; width: 430px;
+    background: #2B2D31; color: #FFFFFF; border: 1.5px solid #AE5032;
+    box-shadow: 0 12px 24px rgba(43,45,49,0.24);
+    padding: 24px 24px 22px; z-index: 26;
   }
   .stat-row {
     display: flex; align-items: baseline; gap: 16px;
-    border-bottom: 2px solid rgba(255,255,255,0.20); padding: 8px 0 14px; margin-bottom: 16px;
+    border-bottom: 1.5px solid rgba(255,255,255,0.20); padding: 6px 0 14px; margin-bottom: 14px;
   }
-  .stat-num { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 110px; line-height: 0.95; color: #E88D67; }
+  .stat-num { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 106px; line-height: 0.95; color: #F5B89E; }
   .stat-sub { font-size: 28px; font-weight: 600; letter-spacing: 2px; color: #FAFAFA; line-height: 1.15; }
   .chk-row {
-    display: flex; align-items: center; gap: 14px;
-    font-size: 28px; font-weight: 600; letter-spacing: 1.6px; color: #FAFAFA;
-    padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,0.12); opacity: 0;
+    display: flex; align-items: center; gap: 12px;
+    font-size: 28px; font-weight: 600; letter-spacing: 1px; color: #FAFAFA;
+    padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.12); opacity: 0;
   }
   .chk-row:last-child { border-bottom: none; }
   .chk-roman {
     font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 32px;
-    color: #E88D67; min-width: 36px;
+    color: #F5B89E; min-width: 34px;
   }
   .halftone-circle {
-    position: absolute; right: 140px; top: 530px; width: 350px; height: 350px; border-radius: 50%;
-    background-image: radial-gradient(rgba(158,63,35,0.40) 4px, transparent 4px);
+    position: absolute; right: 165px; top: 450px; width: 315px; height: 315px; border-radius: 50%;
+    background-image: radial-gradient(rgba(174,80,50,0.36) 4px, transparent 4px);
     background-size: 16px 16px; z-index: 22;
   }
   .advisor-stage {
-    position: absolute; right: 130px; top: 490px; width: 380px; height: 615px;
+    position: absolute; right: 160px; top: 412px; width: 345px; height: 575px;
     display: flex; justify-content: center; align-items: flex-end; z-index: 25;
   }
-  .advisor-img { max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(10px 14px 22px rgba(43,45,49,0.28)); }
+  .advisor-img { max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 12px 22px rgba(43,45,49,0.26)); }
+  .adv-shelf-rule {
+    position: absolute; left: 132px; right: 165px; top: 975px; height: 14px;
+    background: #AE5032; filter: url(#s9-torn-edge);
+    box-shadow: 0 6px 12px rgba(43,45,49,0.18); z-index: 28;
+  }
   </style>
 
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;">
+    <defs>
+      <filter id="s9-torn-edge" x="-4%" y="-20%" width="108%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="3" seed="5" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
   <div id="root" data-composition-id="scene-09" data-start="0" data-duration="4.55" data-width="1080" data-height="1920">
-    <div id="s9-hdr" class="clip advisory-hdr" data-start="0" data-duration="4.55" data-track-index="1">
-      <div class="adv-kicker">ACRE&amp;KEY BUYER ADVISORY</div>
-      <div class="adv-title">Our <span>69-Point</span> Checklist.</div>
-    </div>
     <div id="s9-circle" class="clip halftone-circle" data-start="0" data-duration="4.55" data-track-index="2"></div>
     <div id="s9-card" class="clip dark-scorecard" data-start="0" data-duration="4.55" data-track-index="3">
       <div class="stat-row">
         <span id="s9-69" class="stat-num">69</span>
-        <span class="stat-sub">BUYER<br/>CHECKS</span>
+        <span class="stat-sub">AUDIT<br/>POINTS</span>
       </div>
-      <div id="s9-c1" class="chk-row"><span class="chk-roman">I.</span><span>LOCATION &amp; NEED</span></div>
-      <div id="s9-c2" class="chk-row"><span class="chk-roman">II.</span><span>BUILD &amp; RERA</span></div>
-      <div id="s9-c3" class="chk-row"><span class="chk-roman">III.</span><span>REAL VALUE &amp; FEES</span></div>
-      <div id="s9-c4" class="chk-row"><span class="chk-roman">IV.</span><span>RISK SCORE</span></div>
+      <div id="s9-c1" class="chk-row"><span class="chk-roman">I.</span><span>TITLES &amp; LITIGATION</span></div>
+      <div id="s9-c2" class="chk-row"><span class="chk-roman">II.</span><span>CARPET AREA AUDIT</span></div>
+      <div id="s9-c3" class="chk-row"><span class="chk-roman">III.</span><span>STRUCTURAL SPEC</span></div>
+      <div id="s9-c4" class="chk-row"><span class="chk-roman">IV.</span><span>EXIT LIQUIDITY</span></div>
     </div>
     <div id="s9-adv" class="clip advisor-stage" data-start="0" data-duration="4.55" data-track-index="4">
       <img id="s9-img" class="advisor-img" src="assets/cutouts/human_uhni_advisor.png" alt="Acre&Key Buyer Advisor" />
     </div>
+    <div id="s9-shelf" class="clip adv-shelf-rule" data-start="0" data-duration="4.55" data-track-index="5"></div>
   </div>
 
   <script>
     const tl = gsap.timeline({ defaults: { ease: "steps(3)", overwrite: "auto" }, paused: true });
     tl.fromTo("#s9-circle", { scale: 0.7, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.30 }, 0.04);
+    tl.fromTo("#s9-shelf", { scaleX: 0, opacity: 0, transformOrigin: "left center" }, { scaleX: 1, opacity: 1, duration: 0.26 }, 0.06);
     tl.fromTo("#s9-adv", { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.30 }, 0.08);
     tl.fromTo("#s9-card", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.28 }, 0.16);
     tl.to("#s9-c1", { opacity: 1, duration: 0.16 }, 0.55);

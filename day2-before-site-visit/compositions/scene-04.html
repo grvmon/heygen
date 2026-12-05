@@ -13,80 +13,154 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   #root { width: 1080px; height: 1920px; position: relative; overflow: hidden; background: transparent; font-family: 'Josefin Sans', sans-serif; pointer-events: none; }
   .chapter-hdr {
-    position: absolute; top: 280px; left: 104px; right: 145px; z-index: 28;
-    border-bottom: 3px solid #2B2D31; padding-bottom: 14px;
-    display: flex; align-items: flex-end; gap: 20px;
+    position: absolute; top: 298px; left: 132px; right: 200px; z-index: 28;
+    display: flex; align-items: center; gap: 16px;
   }
-  .chap-num {
+  .chap-stamp {
+    width: 78px; height: 78px;
+    background: #AE5032; color: #FFFFFF; border: 1.5px solid #2B2D31;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
-    font-variant-numeric: lining-nums;
-    font-size: 112px; line-height: 0.78; color: #9E3F23;
+    font-variant-numeric: lining-nums; font-size: 46px; line-height: 1;
+    transform: rotate(-2.2deg);
+    box-shadow: 0 8px 16px rgba(43,45,49,0.22);
   }
-  .chap-titles { display: flex; flex-direction: column; gap: 4px; }
-  .chap-kicker { font-size: 28px; font-weight: 600; letter-spacing: 3px; color: #9E3F23; }
-  .chap-main { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 64px; line-height: 1.0; color: #2B2D31; }
-  .blueprint-board {
-    position: absolute; left: 104px; top: 475px; width: 520px; height: 590px;
+  .chap-titles { display: flex; flex-direction: column; align-items: flex-start; }
+  .chap-kicker {
+    position: relative; z-index: 3;
+    background: #2B2D31; color: #FAFAFA;
+    font-size: 28px; font-weight: 600; letter-spacing: 3px;
+    padding: 6px 18px 4px; border-left: 4px solid #AE5032;
+    margin-bottom: -4px; transform: rotate(0.4deg);
+  }
+  .chap-main-strip {
+    position: relative; display: inline-block;
+    padding: 12px 28px 13px; transform: rotate(-0.5deg);
+    filter: drop-shadow(0 8px 16px rgba(43,45,49,0.18));
+  }
+  .chap-main-bg {
+    position: absolute; inset: 0;
     background-color: #FAFAFA;
     background-image:
-      linear-gradient(to right, rgba(43,45,49,0.08) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(43,45,49,0.08) 1px, transparent 1px);
-    background-size: 26px 26px;
-    border: 3px solid #2B2D31;
-    box-shadow: 10px 12px 0 rgba(43,45,49,0.20);
-    padding: 20px; transform: rotate(-1.4deg);
-    display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 24;
+      linear-gradient(to right, rgba(43,45,49,0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(43,45,49,0.06) 1px, transparent 1px);
+    background-size: 20px 20px;
+    filter: url(#s4-torn-paper); z-index: 0;
   }
-  .blueprint-board img { max-width: 100%; max-height: 490px; object-fit: contain; filter: drop-shadow(8px 10px 16px rgba(43,45,49,0.24)); }
-  .board-tag {
-    position: absolute; top: -16px; left: 22px;
-    background: #2B2D31; color: #FFFFFF; font-size: 28px; font-weight: 600; letter-spacing: 2.5px;
-    padding: 6px 18px 4px; border: 2px solid #AE5032;
+  .chap-main-tape {
+    position: absolute; top: -10px; right: 24px; width: 78px; height: 20px;
+    background: rgba(214,192,160,0.90);
+    border-left: 2px dashed rgba(43,45,49,0.30);
+    border-right: 2px dashed rgba(43,45,49,0.30);
+    transform: rotate(4deg); z-index: 3;
   }
+  .chap-main {
+    position: relative; z-index: 2;
+    font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
+    font-size: 62px; line-height: 1.0; color: #2B2D31; white-space: nowrap;
+  }
+  .board-backing {
+    position: absolute; left: 138px; top: 478px; width: 672px; height: 372px;
+    transform: rotate(-1.8deg);
+    filter: drop-shadow(0 12px 22px rgba(43,45,49,0.20));
+    z-index: 20;
+  }
+  .board-backing-fill {
+    position: absolute; inset: 0;
+    background: #AE5032;
+    filter: url(#s4-torn-edge);
+  }
+  .blueprint-board {
+    position: absolute; left: 132px; top: 465px; width: 662px; height: 380px;
+    padding: 18px; transform: rotate(1.1deg);
+    display: flex; justify-content: center; align-items: center; z-index: 24;
+    filter: drop-shadow(0 12px 20px rgba(43,45,49,0.22));
+  }
+  .board-paper-bg {
+    position: absolute; inset: 0;
+    background-color: #FAFAFA;
+    background-image:
+      linear-gradient(to right, rgba(43,45,49,0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(43,45,49,0.07) 1px, transparent 1px);
+    background-size: 24px 24px;
+    filter: url(#s4-torn-paper); z-index: 0;
+  }
+  .board-tape {
+    position: absolute; top: -13px; left: 266px; width: 122px; height: 26px;
+    background: rgba(214,192,160,0.90);
+    border-left: 2px dashed rgba(43,45,49,0.32);
+    border-right: 2px dashed rgba(43,45,49,0.32);
+    transform: rotate(-3deg); z-index: 3;
+  }
+  .blueprint-board img { position: relative; z-index: 2; max-width: 100%; max-height: 336px; object-fit: contain; filter: drop-shadow(0 8px 16px rgba(43,45,49,0.22)); }
   .spec-stack {
-    position: absolute; right: 140px; top: 515px; width: 285px;
-    display: flex; flex-direction: column; gap: 28px; z-index: 29;
+    position: absolute; left: 132px; top: 885px; width: 662px;
+    display: flex; flex-direction: row; align-items: stretch; gap: 16px; z-index: 29;
   }
   .spec-card {
-    padding: 18px 20px 15px; opacity: 0;
-    box-shadow: 6px 8px 0 rgba(43,45,49,0.22);
+    flex: 1; padding: 14px 14px 12px; opacity: 0;
+    box-shadow: 0 8px 16px rgba(43,45,49,0.18);
+    display: flex; flex-direction: column; justify-content: flex-start;
   }
-  .spec-1 { background: #FAF6EE; border: 2.5px solid #2B2D31; color: #2B2D31; transform: rotate(1.6deg); }
-  .spec-2 { background: #2B2D31; border: 2.5px solid #AE5032; color: #FFFFFF; transform: rotate(-1.4deg); }
-  .spec-3 { background: #9E3F23; border: 2.5px solid #2B2D31; color: #FFFFFF; transform: rotate(1.2deg); }
-  .spec-idx { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 32px; line-height: 1; margin-bottom: 4px; }
-  .spec-1 .spec-idx { color: #9E3F23; }
-  .spec-2 .spec-idx { color: #E88D67; }
-  .spec-3 .spec-idx { color: #FAF6EE; }
-  .spec-lbl { font-size: 28px; font-weight: 600; letter-spacing: 1.5px; line-height: 1.15; }
+  .spec-1 { background: #FAF6EE; border: 1.5px solid #2B2D31; color: #2B2D31; transform: rotate(-1.2deg); }
+  .spec-2 { background: #2B2D31; border: 1.5px solid #AE5032; color: #FFFFFF; transform: rotate(0.9deg); }
+  .spec-3 { background: #AE5032; border: 1.5px solid #2B2D31; color: #FFFFFF; transform: rotate(-0.8deg); }
+  .spec-idx { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 32px; line-height: 1; margin-bottom: 6px; }
+  .spec-1 .spec-idx { color: #AE5032; }
+  .spec-2 .spec-idx { color: #F5B89E; }
+  .spec-3 .spec-idx { color: #FFFFFF; }
+  .spec-lbl { font-size: 28px; font-weight: 600; letter-spacing: 0.6px; line-height: 1.15; }
   </style>
+
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;">
+    <defs>
+      <filter id="s4-torn-paper" x="-5%" y="-10%" width="110%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.052" numOctaves="4" seed="15" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <filter id="s4-torn-edge" x="-6%" y="-10%" width="112%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.044" numOctaves="4" seed="31" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
 
   <div id="root" data-composition-id="scene-04" data-start="0" data-duration="5.45" data-width="1080" data-height="1920">
     <div id="s4-hdr" class="clip chapter-hdr" data-start="0" data-duration="5.45" data-track-index="1">
-      <div class="chap-num">01</div>
+      <div class="chap-stamp">01</div>
       <div class="chap-titles">
         <div class="chap-kicker">FIND · STEP 1 OF 4</div>
-        <div class="chap-main">Lock Your Brief.</div>
+        <div class="chap-main-strip">
+          <div class="chap-main-bg"></div>
+          <div class="chap-main-tape"></div>
+          <div class="chap-main">Lock Your Brief.</div>
+        </div>
       </div>
     </div>
-    <div id="s4-board" class="clip blueprint-board" data-start="0" data-duration="5.45" data-track-index="2">
-      <div class="board-tag">BUYER BRIEF</div>
+    <div id="s4-bg" class="clip board-backing" data-start="0" data-duration="5.45" data-track-index="2">
+      <div class="board-backing-fill"></div>
+    </div>
+    <div id="s4-board" class="clip blueprint-board" data-start="0" data-duration="5.45" data-track-index="3">
+      <div class="board-paper-bg"></div>
+      <div class="board-tape"></div>
       <img id="s4-img" src="assets/cutouts/scene2_blueprint_map.png" alt="Floorplan and Bengaluru map pin" />
     </div>
-    <div id="s4-specs" class="clip spec-stack" data-start="0" data-duration="5.45" data-track-index="3">
-      <div id="s4-p1" class="spec-card spec-1"><div class="spec-idx">A.</div><div class="spec-lbl">WHAT YOU NEED</div></div>
-      <div id="s4-p2" class="spec-card spec-2"><div class="spec-idx">B.</div><div class="spec-lbl">WHERE TO LIVE</div></div>
-      <div id="s4-p3" class="spec-card spec-3"><div class="spec-idx">C.</div><div class="spec-lbl">TIMELINE</div></div>
+    <div id="s4-specs" class="clip spec-stack" data-start="0" data-duration="5.45" data-track-index="4">
+      <div id="s4-p1" class="spec-card spec-1"><div class="spec-idx">A.</div><div class="spec-lbl">SPACE &amp; CONFIG</div></div>
+      <div id="s4-p2" class="spec-card spec-2"><div class="spec-idx">B.</div><div class="spec-lbl">MICRO-MARKET</div></div>
+      <div id="s4-p3" class="spec-card spec-3"><div class="spec-idx">C.</div><div class="spec-lbl">HANDOVER WINDOW</div></div>
     </div>
   </div>
 
   <script>
     const tl = gsap.timeline({ defaults: { ease: "steps(3)", overwrite: "auto" }, paused: true });
+    tl.fromTo("#s4-hdr", { y: -18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.22 }, 0.00);
+    tl.fromTo("#s4-bg", { scale: 0.94, opacity: 0 }, { scale: 1.0, opacity: 1, duration: 0.24 }, 0.02);
     tl.fromTo("#s4-board", { x: -34, opacity: 0 }, { x: 0, opacity: 1, duration: 0.28 }, 0.06);
-    tl.fromTo("#s4-p1", { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.22 }, 1.65);
-    tl.fromTo("#s4-p2", { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.22 }, 3.05);
-    tl.fromTo("#s4-p3", { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.22 }, 4.20);
-    tl.to("#s4-img", { scale: 1.04, duration: 4.0, ease: "none" }, 0.40);
+    tl.fromTo("#s4-p1", { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.22 }, 1.65);
+    tl.fromTo("#s4-p2", { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.22 }, 3.05);
+    tl.fromTo("#s4-p3", { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.22 }, 4.20);
+    tl.to("#s4-img", { scale: 1.04, duration: 4.0, ease: "steps(18)" }, 0.40);
     tl.to("#root > .clip", { x: -64, opacity: 0, duration: 0.24, ease: "steps(3)" }, 5.19);
 
     window.__timelines = window.__timelines || {};

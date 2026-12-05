@@ -12,69 +12,120 @@
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   #root { width: 1080px; height: 1920px; position: relative; overflow: hidden; background: transparent; font-family: 'Josefin Sans', sans-serif; pointer-events: none; }
-  .masthead {
-    position: absolute; top: 280px; left: 100px; right: 140px; z-index: 28;
-    display: flex; flex-direction: column; align-items: flex-start;
+  .vox-hero-stack { position: absolute; top: 300px; left: 132px; right: 200px; z-index: 30; }
+  .series-badge-row { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+  .day-badge { background: #2B2D31; color: #FAFAFA; font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 28px; letter-spacing: 3px; padding: 8px 18px 6px; border: 1.5px solid #AE5032; }
+  .hero-box { display: inline-block; position: relative; padding: 12px 28px 14px; filter: drop-shadow(0 8px 16px rgba(43, 45, 49, 0.18)); font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 66px; line-height: 1.04; letter-spacing: -0.4px; margin-bottom: 10px; }
+  .hero-box-bg { position: absolute; inset: 0; filter: url(#torn-paper-edge); z-index: 0; }
+  .hero-box span { position: relative; z-index: 2; }
+  .hero-box.grid-paper { color: #2B2D31; }
+  .hero-box.grid-paper .hero-box-bg { background-color: #FAFAFA; background-image: linear-gradient(to right, rgba(43,45,49,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(43,45,49,0.06) 1px, transparent 1px); background-size: 24px 24px; }
+  .hero-box.copper-box { color: #FFFFFF; margin-left: 26px; }
+  .hero-box.copper-box .hero-box-bg { background: #AE5032; }
+
+  /* Vox Collage Stage: Subtle halftone orb + Unified Torn Terracotta Backing + Graded Apartment Exterior (LEFT) + Editorial Couple Looking Left (RIGHT) */
+  .halftone-orb {
+    position: absolute; left: 92px; top: 615px; width: 220px; height: 220px; border-radius: 50%;
+    background-image: radial-gradient(rgba(174, 80, 50, 0.34) 3px, transparent 3px);
+    background-size: 14px 14px;
+    z-index: 19;
   }
-  .series-ribbon {
-    display: inline-flex; align-items: center; gap: 12px;
-    background: #AE5032; color: #FFFFFF;
-    font-size: 28px; font-weight: 600; letter-spacing: 3px;
-    padding: 8px 20px 6px; margin-bottom: 18px;
-    box-shadow: 4px 5px 0 #2B2D31; transform: rotate(-1.2deg);
-  }
-  .headline-plain {
-    font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
-    font-size: 80px; line-height: 1.0; color: #2B2D31; letter-spacing: -0.6px;
-    position: relative; display: inline-block; margin-bottom: 22px;
-  }
-  .brush-underline {
-    position: absolute; left: 0; bottom: -12px; width: 100%; height: 9px;
-    background: linear-gradient(90deg, #E88D67 0%, #9E3F23 100%);
-    transform-origin: left center; z-index: -1;
-  }
-  .headline-banner {
-    display: inline-block; background: #2B2D31; color: #FFFFFF;
-    font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
-    font-size: 70px; line-height: 1.05; padding: 10px 28px 14px;
-    border-left: 8px solid #AE5032; box-shadow: 8px 10px 0 rgba(43,45,49,0.20);
-  }
-  .terracotta-halo {
-    position: absolute; left: 155px; top: 605px; width: 710px; height: 420px;
-    background: linear-gradient(135deg, rgba(232,141,103,0.42) 0%, rgba(158,63,35,0.28) 100%);
-    border: 2px solid rgba(43,45,49,0.25);
-    transform: rotate(-1.6deg);
+  .terracotta-paint-block {
+    position: absolute; left: 150px; top: 672px; width: 705px; height: 396px;
+    transform: rotate(-1.2deg);
+    filter: drop-shadow(0 12px 22px rgba(43, 45, 49, 0.20));
     z-index: 20;
   }
-  .vox-cutout-stage {
-    position: absolute; left: 100px; right: 140px; top: 575px; height: 520px;
-    display: flex; justify-content: center; align-items: center; z-index: 24;
+  .terracotta-paint-fill {
+    position: absolute; inset: 0;
+    background: #AE5032;
+    filter: url(#torn-collage-block);
   }
-  .vox-cutout-img { max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(10px 14px 22px rgba(43,45,49,0.28)); }
+  .property-photo-clip {
+    position: absolute; left: 124px; top: 648px; width: 472px; height: 380px;
+    transform: rotate(-2.2deg);
+    filter: drop-shadow(0 12px 22px rgba(43, 45, 49, 0.26));
+    z-index: 23;
+  }
+  .property-paper-mat {
+    position: absolute; inset: 0;
+    background: #FAFAFA;
+    filter: url(#torn-paper-edge);
+  }
+  .property-photo-inner {
+    position: absolute; inset: 14px;
+    overflow: hidden;
+    background: #2B2D31;
+  }
+  .property-photo-inner img {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center 42%;
+  }
+  .masking-tape {
+    position: absolute; top: -15px; left: 52px; width: 118px; height: 28px;
+    background: rgba(214, 192, 160, 0.90);
+    border-left: 2px dashed rgba(43, 45, 49, 0.34);
+    border-right: 2px dashed rgba(43, 45, 49, 0.34);
+    box-shadow: 0 2px 6px rgba(43, 45, 49, 0.18);
+    transform: rotate(-4deg);
+    z-index: 27;
+  }
+  .couple-cutout-stage {
+    position: absolute; left: 432px; top: 650px; width: 465px; height: 455px;
+    display: flex; justify-content: flex-end; align-items: flex-end;
+    z-index: 26;
+  }
+  .couple-cutout-img {
+    max-width: 100%; max-height: 100%; object-fit: contain;
+    filter: drop-shadow(0 12px 20px rgba(43, 45, 49, 0.28));
+  }
   </style>
 
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;">
+    <defs>
+      <filter id="torn-paper-edge" x="-5%" y="-10%" width="110%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.055" numOctaves="4" seed="7" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <filter id="torn-collage-block" x="-6%" y="-10%" width="112%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.042" numOctaves="4" seed="19" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
   <div id="root" data-composition-id="scene-01a" data-start="0" data-duration="2.00" data-width="1080" data-height="1920">
-    <div id="s1a-hdr" class="clip masthead" data-start="0" data-duration="2.00" data-track-index="1">
-      <div class="series-ribbon">DAY 02 / 30</div>
-      <div class="headline-plain">
-        Buying A Home
-        <div id="s1a-uline" class="brush-underline"></div>
-      </div>
-      <div id="s1a-b2" class="headline-banner">In Bengaluru?</div>
+    <div id="s1a-hdr" class="clip vox-hero-stack" data-start="0" data-duration="2.00" data-track-index="1">
+      <div class="series-badge-row"><div class="day-badge">DAY 02 / 30</div></div>
+      <div><div id="s1a-b1" class="hero-box grid-paper"><div class="hero-box-bg"></div><span>Buying A Home</span></div></div>
+      <div><div id="s1a-b2" class="hero-box copper-box"><div class="hero-box-bg"></div><span>In Bengaluru?</span></div></div>
     </div>
-    <div id="s1a-halo" class="clip terracotta-halo" data-start="0" data-duration="2.00" data-track-index="2"></div>
-    <div id="s1a-stage" class="clip vox-cutout-stage" data-start="0" data-duration="2.00" data-track-index="3">
-      <img id="s1a-img" class="vox-cutout-img" src="assets/cutouts/day2_s1a_home.png" alt="Couple looking at Bengaluru apartment" />
+
+    <div id="s1a-orb" class="clip halftone-orb" data-start="0" data-duration="2.00" data-track-index="2"></div>
+    <div id="s1a-block" class="clip terracotta-paint-block" data-start="0" data-duration="2.00" data-track-index="3">
+      <div class="terracotta-paint-fill"></div>
+    </div>
+    <div id="s1a-prop" class="clip property-photo-clip" data-start="0" data-duration="2.00" data-track-index="4">
+      <div class="property-paper-mat"></div>
+      <div class="property-photo-inner">
+        <img src="assets/cutouts/day2_s1a_house.jpg" alt="Contemporary Bengaluru residential complex" />
+      </div>
+      <div class="masking-tape"></div>
+    </div>
+    <div id="s1a-couple" class="clip couple-cutout-stage" data-start="0" data-duration="2.00" data-track-index="5">
+      <img id="s1a-img" class="couple-cutout-img" src="assets/cutouts/day2_s1a_couple.png" alt="Bengaluru homebuyers looking toward apartment" />
     </div>
   </div>
 
   <script>
     const tl = gsap.timeline({ defaults: { ease: "steps(3)", overwrite: "auto" }, paused: true });
-    tl.fromTo("#s1a-uline", { scaleX: 0 }, { scaleX: 1, duration: 0.35 }, 0.25);
-    tl.to("#s1a-b2", { scale: 1.04, duration: 0.16 }, 0.78);
-    tl.to("#s1a-b2", { scale: 1.00, duration: 0.18 }, 0.96);
-    tl.fromTo("#s1a-img", { scale: 0.95 }, { scale: 1.03, duration: 1.45, ease: "none" }, 0.10);
-    tl.to("#root > .clip", { y: -48, opacity: 0, duration: 0.22, ease: "steps(3)" }, 1.76);
+    gsap.set("#s1a-b1", { rotation: -1.1 });
+    gsap.set("#s1a-b2", { rotation: 0.9 });
+    tl.to("#s1a-b2", { scale: 1.05, duration: 0.16 }, 0.90);
+    tl.to("#s1a-b2", { scale: 1.00, duration: 0.18 }, 1.16);
+    tl.to("#s1a-img", { rotation: -0.5, y: -3, duration: 0.45, ease: "steps(2)", repeat: 1, yoyo: true }, 0.35);
+    tl.to("#s1a-prop", { rotation: -1.6, duration: 0.60, ease: "steps(2)", repeat: 1, yoyo: true }, 0.30);
+    tl.to("#root > .clip", { y: -48, opacity: 0, duration: 0.24, ease: "steps(3)" }, 1.74);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["scene-01a"] = tl;

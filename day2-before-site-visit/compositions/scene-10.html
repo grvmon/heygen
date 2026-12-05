@@ -15,38 +15,61 @@
   .series-pill {
     display: inline-flex; align-items: center; gap: 12px;
     background: #2B2D31; color: #FAFAFA; font-size: 28px; font-weight: 600;
-    letter-spacing: 3px; padding: 10px 24px 8px; border: 2px solid #AE5032;
-    margin-bottom: 20px; box-shadow: 4px 5px 0 rgba(43,45,49,0.20);
+    letter-spacing: 3px; padding: 9px 24px 7px; border: 1.5px solid #AE5032;
+    margin-bottom: 22px; box-shadow: 0 8px 16px rgba(43,45,49,0.18);
   }
+  .torn-title-box {
+    display: inline-block; position: relative; padding: 12px 34px;
+    filter: drop-shadow(0 8px 16px rgba(43,45,49,0.18));
+    font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
+  }
+  .torn-title-bg {
+    position: absolute; inset: 0; filter: url(#s10-torn-paper); z-index: 0;
+  }
+  .torn-title-box span { position: relative; z-index: 2; }
   </style>
 
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;">
+    <defs>
+      <filter id="s10-torn-paper" x="-5%" y="-10%" width="110%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.052" numOctaves="3" seed="14" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="6" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
   <div id="root" data-composition-id="scene-10" data-start="0" data-duration="8.20" data-width="1080" data-height="1920">
-    <div id="s10-center" class="clip" data-start="0" data-duration="8.20" data-track-index="1" style="position:absolute;left:80px;right:80px;top:310px;z-index:28;display:flex;flex-direction:column;align-items:center;text-align:center;">
-      <div style="background:#2B2D31;color:#FFFFFF;font-size:54px;font-weight:600;letter-spacing:5px;padding:22px 46px 18px;border:2px solid #AE5032;box-shadow:6px 8px 0 rgba(43,45,49,0.24);margin-bottom:14px;">acre&amp;key</div>
-      <div style="font-family:'Josefin Sans',sans-serif;font-size:28px;font-weight:600;letter-spacing:4px;color:#2B2D31;margin-bottom:24px;">HOME BUYER CONCIERGE</div>
+    <div id="s10-center" class="clip" data-start="0" data-duration="8.20" data-track-index="1" style="position:absolute;left:132px;right:200px;top:335px;z-index:28;display:flex;flex-direction:column;align-items:center;text-align:center;">
+      <div style="background:#2B2D31;color:#FFFFFF;font-size:52px;font-weight:600;letter-spacing:5px;padding:20px 44px 16px;border:1.5px solid #AE5032;box-shadow:0 10px 22px rgba(43,45,49,0.22);margin-bottom:24px;">acre&amp;key</div>
       <div id="s10-daypill" class="series-pill">
-        <span style="color:#E88D67;">DAY 02 / 30</span>
+        <span style="color:#F5B89E;">DAY 02</span>
         <span style="opacity:0.4;">|</span>
         <span>BENGALURU SERIES</span>
       </div>
-      <div style="display:flex;flex-direction:column;align-items:center;margin-bottom:24px;">
-        <div style="background-color:#FAF6EE;background-image:linear-gradient(to right, rgba(43,45,49,0.06) 1px, transparent 1px),linear-gradient(to bottom, rgba(43,45,49,0.06) 1px, transparent 1px);background-size:20px 20px;color:#2B2D31;font-family:'Cormorant Garamond',Georgia,serif;font-size:52px;font-weight:700;padding:12px 32px;box-shadow:4px 6px 0 rgba(43,45,49,0.14);transform:rotate(-1deg);margin-bottom:6px;">30 Days Of</div>
-        <div style="background:#AE5032;color:#FFFFFF;font-family:'Cormorant Garamond',Georgia,serif;font-size:56px;font-weight:700;padding:14px 36px;box-shadow:5px 7px 0 rgba(43,45,49,0.22);transform:rotate(0.8deg);">Smarter Home Buying</div>
+      <div style="display:flex;flex-direction:column;align-items:center;margin-bottom:22px;">
+        <div class="torn-title-box" style="color:#2B2D31;font-size:54px;transform:rotate(-1deg);margin-bottom:8px;">
+          <div class="torn-title-bg" style="background-color:#FAF6EE;background-image:linear-gradient(to right, rgba(43,45,49,0.06) 1px, transparent 1px),linear-gradient(to bottom, rgba(43,45,49,0.06) 1px, transparent 1px);background-size:20px 20px;"></div>
+          <span>30 Days Of</span>
+        </div>
+        <div id="s10-smarter" class="torn-title-box" style="color:#FFFFFF;font-size:60px;transform:rotate(0.8deg);">
+          <div class="torn-title-bg" style="background:#AE5032;"></div>
+          <span>Smarter Home Buying</span>
+        </div>
       </div>
-      <svg width="48" height="60" viewBox="0 0 48 64" fill="none" style="margin-bottom:16px;">
+      <svg width="48" height="54" viewBox="0 0 48 64" fill="none" style="margin-bottom:14px;">
         <path d="M22 4 C28 18, 28 36, 22 54" stroke="#5A3E2B" stroke-width="3.5" stroke-dasharray="6 6" stroke-linecap="round"/>
         <path d="M13 46 L22 57 L32 47" stroke="#5A3E2B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
-      <div style="position:relative;display:inline-flex;align-items:center;gap:22px;background:#FAF6EE;border:2px solid #2B2D31;box-shadow:6px 8px 0 rgba(43,45,49,0.22);border-radius:18px;padding:14px 22px;">
+      <div style="position:relative;display:inline-flex;align-items:center;gap:22px;background:#FAF6EE;border:1.5px solid #2B2D31;box-shadow:0 10px 22px rgba(43,45,49,0.20);border-radius:16px;padding:14px 22px;">
         <div style="display:flex;align-items:center;gap:12px;">
-          <div style="width:46px;height:46px;border-radius:50%;background:#2B2D31;border:2px solid #AE5032;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:18px;letter-spacing:0.5px;" data-layout-ignore>a&amp;k</div>
+          <div style="width:46px;height:46px;border-radius:50%;background:#2B2D31;border:1.5px solid #AE5032;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:18px;letter-spacing:0.5px;" data-layout-ignore>a&amp;k</div>
           <div style="text-align:left;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
             <div style="font-size:28px;font-weight:700;color:#262626;line-height:1.15;">@acrenkey</div>
-            <div style="font-size:18px;font-weight:500;color:#55555A;line-height:1.2;" data-layout-ignore>Bengaluru Buyer Advisory</div>
+            <div style="font-size:18px;font-weight:500;color:#55555A;line-height:1.2;" data-layout-ignore>Home Buyer Concierge</div>
           </div>
         </div>
         <div style="position:relative;display:inline-flex;align-items:center;justify-content:center;">
-          <div id="s10-cta" style="background:#0095F6;color:#FFFFFF;border-radius:12px;padding:14px 36px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:28px;font-weight:700;letter-spacing:0.3px;box-shadow:0 6px 16px rgba(0,149,246,0.26);min-width:176px;text-align:center;">
+          <div id="s10-cta" style="background:#0095F6;color:#FFFFFF;border-radius:10px;padding:14px 36px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:28px;font-weight:600;letter-spacing:0.2px;box-shadow:0 4px 14px rgba(0,149,246,0.34);min-width:176px;text-align:center;">
             <span id="s10-cta-follow">Follow</span>
             <span id="s10-cta-following" style="display:none;">Following</span>
           </div>
@@ -70,6 +93,8 @@
     tl.to("#s10-cta", { scale: 1, backgroundColor: "#EFEFEF", color: "#262626", boxShadow: "0 4px 12px rgba(0,0,0,0.10)", duration: 0.14, ease: "power1.out" }, 4.67);
     tl.set("#s10-cta-follow", { display: "none" }, 4.69);
     tl.set("#s10-cta-following", { display: "inline" }, 4.69);
+    tl.to("#s10-smarter", { scale: 1.04, duration: 0.18 }, 5.85);
+    tl.to("#s10-smarter", { scale: 1.00, duration: 0.18 }, 6.18);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["scene-10"] = tl;

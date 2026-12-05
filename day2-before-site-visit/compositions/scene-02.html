@@ -12,55 +12,87 @@
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   #root { width: 1080px; height: 1920px; position: relative; overflow: hidden; background: transparent; font-family: 'Josefin Sans', sans-serif; pointer-events: none; }
-  .editorial-hdr {
-    position: absolute; top: 280px; left: 104px; right: 145px; z-index: 28;
-    border-top: 4px solid #2B2D31; border-bottom: 2px solid #2B2D31;
-    padding: 14px 0 16px;
+  .polaroid-backing {
+    position: absolute; left: 168px; top: 414px; width: 608px; height: 424px;
+    transform: rotate(-1.8deg);
+    filter: drop-shadow(0 12px 22px rgba(43,45,49,0.20));
+    z-index: 20;
   }
-  .ed-line1 {
-    font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
-    font-size: 62px; line-height: 1.06; color: #2B2D31;
+  .polaroid-backing-fill {
+    position: absolute; inset: 0;
+    background: #AE5032;
+    filter: url(#s2-torn-edge);
   }
-  .ed-highlight {
-    display: inline-block; background: #2B2D31; color: #FFFFFF;
-    padding: 2px 18px 6px; margin-right: 10px;
-  }
-  .ed-accent { color: #9E3F23; }
   .polaroid-mat {
-    position: absolute; right: 140px; top: 525px; width: 520px; height: 470px;
-    background: #FAFAFA; border: 3px solid #2B2D31;
-    box-shadow: 12px 14px 0 rgba(43,45,49,0.22);
-    padding: 18px 18px 24px; transform: rotate(2.1deg); z-index: 24;
+    position: absolute; left: 148px; top: 392px; width: 616px; height: 438px;
+    padding: 16px; transform: rotate(1.4deg); z-index: 24;
     display: flex; flex-direction: column; justify-content: center; align-items: center;
+    filter: drop-shadow(0 12px 22px rgba(43,45,49,0.24));
   }
-  .polaroid-mat img { max-width: 100%; max-height: 390px; object-fit: contain; }
-  .polaroid-cap {
-    margin-top: 8px; font-size: 28px; font-weight: 600; letter-spacing: 2px; color: #2B2D31;
+  .polaroid-paper-bg {
+    position: absolute; inset: 0;
+    background-color: #FAFAFA;
+    background-image:
+      linear-gradient(to right, rgba(43,45,49,0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(43,45,49,0.06) 1px, transparent 1px);
+    background-size: 22px 22px;
+    filter: url(#s2-torn-paper); z-index: 0;
   }
+  .polaroid-tape {
+    position: absolute; top: -14px; right: 44px; width: 122px; height: 26px;
+    background: rgba(214, 192, 160, 0.90);
+    border-left: 2px dashed rgba(43,45,49,0.32);
+    border-right: 2px dashed rgba(43,45,49,0.32);
+    box-shadow: 0 2px 6px rgba(43,45,49,0.16);
+    transform: rotate(3.5deg); z-index: 3;
+  }
+  .polaroid-tab {
+    position: absolute; top: 372px; left: 166px; z-index: 28;
+    background: #2B2D31; color: #FAFAFA;
+    font-size: 28px; font-weight: 600; letter-spacing: 2.5px;
+    padding: 7px 18px 5px; border-left: 4px solid #AE5032;
+    box-shadow: 0 6px 12px rgba(43,45,49,0.20);
+    transform: rotate(-1.0deg); white-space: nowrap;
+  }
+  .polaroid-mat img { position: relative; z-index: 2; width: 100%; max-height: 400px; object-fit: contain; filter: drop-shadow(0 6px 14px rgba(43,45,49,0.18)); }
   .callout-note {
-    position: absolute; left: 102px; z-index: 30;
-    padding: 16px 22px 14px; max-width: 340px;
-    box-shadow: 6px 8px 0 rgba(43,45,49,0.22); opacity: 0;
+    position: absolute; z-index: 30;
+    padding: 15px 24px 13px;
+    box-shadow: 0 8px 16px rgba(43,45,49,0.18); opacity: 0;
   }
   .note-a {
-    top: 575px; background: #FAF6EE; border: 2.5px solid #2B2D31;
-    color: #2B2D31; transform: rotate(-2.5deg);
+    left: 118px; top: 925px; background: #FAF6EE; border: 1.5px solid #2B2D31;
+    color: #2B2D31; transform: rotate(-1.8deg);
   }
   .note-b {
-    top: 805px; background: #9E3F23; border: 2.5px solid #2B2D31;
-    color: #FFFFFF; transform: rotate(1.8deg);
+    left: 472px; top: 938px; background: #AE5032; border: 1.5px solid #2B2D31;
+    color: #FFFFFF; transform: rotate(1.4deg);
   }
-  .note-code { font-size: 28px; font-weight: 600; letter-spacing: 1.8px; line-height: 1.2; }
+  .note-code { font-size: 28px; font-weight: 600; letter-spacing: 1.8px; line-height: 1.2; white-space: nowrap; }
   </style>
 
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;">
+    <defs>
+      <filter id="s2-torn-paper" x="-5%" y="-10%" width="110%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.052" numOctaves="4" seed="17" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <filter id="s2-torn-edge" x="-6%" y="-10%" width="112%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.044" numOctaves="4" seed="21" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
   <div id="root" data-composition-id="scene-02" data-start="0" data-duration="2.95" data-width="1080" data-height="1920">
-    <div id="s2-hdr" class="clip editorial-hdr" data-start="0" data-duration="2.95" data-track-index="1">
-      <div class="ed-line1">Most Buyers Find</div>
-      <div class="ed-line1"><span class="ed-highlight">Problems</span><span class="ed-accent">Much Later.</span></div>
+    <div id="s2-bg" class="clip polaroid-backing" data-start="0" data-duration="2.95" data-track-index="1">
+      <div class="polaroid-backing-fill"></div>
     </div>
+    <div id="s2-tab" class="clip polaroid-tab" data-start="0" data-duration="2.95" data-track-index="6">POST-POSSESSION REALITY</div>
     <div id="s2-mat" class="clip polaroid-mat" data-start="0" data-duration="2.95" data-track-index="2">
+      <div class="polaroid-paper-bg"></div>
+      <div class="polaroid-tape"></div>
       <img id="s2-img" src="assets/cutouts/day2_s2_problems.png" alt="Homebuyer inspecting wall cracks" />
-      <div class="polaroid-cap">POST-POSSESSION REALITY</div>
     </div>
     <div id="s2-t1" class="clip callout-note note-a" data-start="0" data-duration="2.95" data-track-index="3">
       <div class="note-code">HIDDEN DEFECTS</div>
@@ -69,19 +101,21 @@
       <div class="note-code">COSTLY SURPRISES</div>
     </div>
     <svg id="s2-arrows" class="clip" width="1080" height="1920" viewBox="0 0 1080 1920" data-start="0" data-duration="2.95" data-track-index="5" style="position:absolute;inset:0;z-index:29;">
-      <path id="s2-l1" d="M 355 645 Q 405 660 445 640" stroke="#2B2D31" stroke-width="4" stroke-dasharray="8 6" fill="none" stroke-linecap="round" opacity="0" />
-      <path id="s2-l2" d="M 355 865 Q 410 865 442 825" stroke="#9E3F23" stroke-width="4" stroke-dasharray="8 6" fill="none" stroke-linecap="round" opacity="0" />
+      <path id="s2-l1" d="M 250 922 Q 268 874 306 838" stroke="#2B2D31" stroke-width="3.5" stroke-dasharray="7 6" fill="none" stroke-linecap="round" opacity="0" />
+      <path id="s2-l2" d="M 595 936 Q 582 882 544 838" stroke="#AE5032" stroke-width="3.5" stroke-dasharray="7 6" fill="none" stroke-linecap="round" opacity="0" />
     </svg>
   </div>
 
   <script>
     const tl = gsap.timeline({ defaults: { ease: "steps(3)", overwrite: "auto" }, paused: true });
-    tl.fromTo("#s2-mat", { scale: 0.94, opacity: 0, rotation: 4 }, { scale: 1.0, opacity: 1, rotation: 2.1, duration: 0.30 }, 0.05);
-    tl.fromTo("#s2-t1", { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.22 }, 0.92);
-    tl.to("#s2-l1", { opacity: 1, duration: 0.16 }, 0.98);
-    tl.fromTo("#s2-t2", { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.22 }, 1.62);
-    tl.to("#s2-l2", { opacity: 1, duration: 0.16 }, 1.68);
-    tl.to("#s2-mat", { rotation: 1.4, duration: 0.50, ease: "steps(2)", repeat: 1, yoyo: true }, 0.50);
+    tl.fromTo("#s2-tab", { y: -12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.18 }, 0.00);
+    tl.fromTo("#s2-bg", { scale: 0.94, opacity: 0 }, { scale: 1.0, opacity: 1, duration: 0.24 }, 0.02);
+    tl.fromTo("#s2-mat", { scale: 0.94, opacity: 0, rotation: 3.2 }, { scale: 1.0, opacity: 1, rotation: 1.4, duration: 0.28 }, 0.05);
+    tl.fromTo("#s2-t1", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.22 }, 0.55);
+    tl.to("#s2-l1", { opacity: 1, duration: 0.16 }, 0.62);
+    tl.fromTo("#s2-t2", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.22 }, 1.15);
+    tl.to("#s2-l2", { opacity: 1, duration: 0.16 }, 1.22);
+    tl.to("#s2-img", { rotation: -0.6, duration: 0.50, ease: "steps(2)", repeat: 1, yoyo: true }, 0.50);
     tl.to("#root > .clip", { scale: 0.93, y: 36, opacity: 0, duration: 0.24, ease: "steps(3)" }, 2.69);
 
     window.__timelines = window.__timelines || {};
