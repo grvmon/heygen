@@ -1,0 +1,91 @@
+<template>
+  <style>
+  @font-face {
+    font-family: 'Cormorant Garamond';
+    src: url('assets/brand-kit/bkit_c9b3d415b3/Cormorant-Garamond-700-font-1-woff2-abe816658119.woff2') format('woff2');
+    font-weight: 700; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: 'Josefin Sans';
+    src: url('assets/brand-kit/bkit_c9b3d415b3/Josefin-Sans-600-font-0-woff2-94970cbe38a0.woff2') format('woff2');
+    font-weight: 600; font-style: normal; font-display: swap;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  #root { width: 1080px; height: 1920px; position: relative; overflow: hidden; background: transparent; font-family: 'Josefin Sans', sans-serif; pointer-events: none; }
+  .editorial-hdr {
+    position: absolute; top: 280px; left: 104px; right: 145px; z-index: 28;
+    border-top: 4px solid #2B2D31; border-bottom: 2px solid #2B2D31;
+    padding: 14px 0 16px;
+  }
+  .ed-line1 {
+    font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
+    font-size: 62px; line-height: 1.06; color: #2B2D31;
+  }
+  .ed-highlight {
+    display: inline-block; background: #2B2D31; color: #FFFFFF;
+    padding: 2px 18px 6px; margin-right: 10px;
+  }
+  .ed-accent { color: #9E3F23; }
+  .polaroid-mat {
+    position: absolute; right: 140px; top: 525px; width: 520px; height: 470px;
+    background: #FAFAFA; border: 3px solid #2B2D31;
+    box-shadow: 12px 14px 0 rgba(43,45,49,0.22);
+    padding: 18px 18px 24px; transform: rotate(2.1deg); z-index: 24;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+  }
+  .polaroid-mat img { max-width: 100%; max-height: 390px; object-fit: contain; }
+  .polaroid-cap {
+    margin-top: 8px; font-size: 28px; font-weight: 600; letter-spacing: 2px; color: #2B2D31;
+  }
+  .callout-note {
+    position: absolute; left: 102px; z-index: 30;
+    padding: 16px 22px 14px; max-width: 340px;
+    box-shadow: 6px 8px 0 rgba(43,45,49,0.22); opacity: 0;
+  }
+  .note-a {
+    top: 575px; background: #FAF6EE; border: 2.5px solid #2B2D31;
+    color: #2B2D31; transform: rotate(-2.5deg);
+  }
+  .note-b {
+    top: 805px; background: #9E3F23; border: 2.5px solid #2B2D31;
+    color: #FFFFFF; transform: rotate(1.8deg);
+  }
+  .note-code { font-size: 28px; font-weight: 600; letter-spacing: 1.8px; line-height: 1.2; }
+  </style>
+
+  <div id="root" data-composition-id="scene-02" data-start="0" data-duration="2.95" data-width="1080" data-height="1920">
+    <div id="s2-hdr" class="clip editorial-hdr" data-start="0" data-duration="2.95" data-track-index="1">
+      <div class="ed-line1">Most Buyers Find</div>
+      <div class="ed-line1"><span class="ed-highlight">Problems</span><span class="ed-accent">Much Later.</span></div>
+    </div>
+    <div id="s2-mat" class="clip polaroid-mat" data-start="0" data-duration="2.95" data-track-index="2">
+      <img id="s2-img" src="assets/cutouts/day2_s2_problems.png" alt="Homebuyer inspecting wall cracks" />
+      <div class="polaroid-cap">POST-POSSESSION REALITY</div>
+    </div>
+    <div id="s2-t1" class="clip callout-note note-a" data-start="0" data-duration="2.95" data-track-index="3">
+      <div class="note-code">HIDDEN DEFECTS</div>
+    </div>
+    <div id="s2-t2" class="clip callout-note note-b" data-start="0" data-duration="2.95" data-track-index="4">
+      <div class="note-code">COSTLY SURPRISES</div>
+    </div>
+    <svg id="s2-arrows" class="clip" width="1080" height="1920" viewBox="0 0 1080 1920" data-start="0" data-duration="2.95" data-track-index="5" style="position:absolute;inset:0;z-index:29;">
+      <path id="s2-l1" d="M 355 645 Q 405 660 445 640" stroke="#2B2D31" stroke-width="4" stroke-dasharray="8 6" fill="none" stroke-linecap="round" opacity="0" />
+      <path id="s2-l2" d="M 355 865 Q 410 865 442 825" stroke="#9E3F23" stroke-width="4" stroke-dasharray="8 6" fill="none" stroke-linecap="round" opacity="0" />
+    </svg>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ defaults: { ease: "steps(3)", overwrite: "auto" }, paused: true });
+    tl.fromTo("#s2-mat", { scale: 0.94, opacity: 0, rotation: 4 }, { scale: 1.0, opacity: 1, rotation: 2.1, duration: 0.30 }, 0.05);
+    tl.fromTo("#s2-t1", { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.22 }, 0.92);
+    tl.to("#s2-l1", { opacity: 1, duration: 0.16 }, 0.98);
+    tl.fromTo("#s2-t2", { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.22 }, 1.62);
+    tl.to("#s2-l2", { opacity: 1, duration: 0.16 }, 1.68);
+    tl.to("#s2-mat", { rotation: 1.4, duration: 0.50, ease: "steps(2)", repeat: 1, yoyo: true }, 0.50);
+    tl.to("#root > .clip", { scale: 0.93, y: 36, opacity: 0, duration: 0.24, ease: "steps(3)" }, 2.69);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-02"] = tl;
+    tl.seek(0);
+  </script>
+</template>

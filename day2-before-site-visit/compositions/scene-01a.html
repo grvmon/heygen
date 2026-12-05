@@ -1,0 +1,83 @@
+<template>
+  <style>
+  @font-face {
+    font-family: 'Cormorant Garamond';
+    src: url('assets/brand-kit/bkit_c9b3d415b3/Cormorant-Garamond-700-font-1-woff2-abe816658119.woff2') format('woff2');
+    font-weight: 700; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: 'Josefin Sans';
+    src: url('assets/brand-kit/bkit_c9b3d415b3/Josefin-Sans-600-font-0-woff2-94970cbe38a0.woff2') format('woff2');
+    font-weight: 600; font-style: normal; font-display: swap;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  #root { width: 1080px; height: 1920px; position: relative; overflow: hidden; background: transparent; font-family: 'Josefin Sans', sans-serif; pointer-events: none; }
+  .masthead {
+    position: absolute; top: 280px; left: 100px; right: 140px; z-index: 28;
+    display: flex; flex-direction: column; align-items: flex-start;
+  }
+  .series-ribbon {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: #AE5032; color: #FFFFFF;
+    font-size: 28px; font-weight: 600; letter-spacing: 3px;
+    padding: 8px 20px 6px; margin-bottom: 18px;
+    box-shadow: 4px 5px 0 #2B2D31; transform: rotate(-1.2deg);
+  }
+  .headline-plain {
+    font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
+    font-size: 80px; line-height: 1.0; color: #2B2D31; letter-spacing: -0.6px;
+    position: relative; display: inline-block; margin-bottom: 22px;
+  }
+  .brush-underline {
+    position: absolute; left: 0; bottom: -12px; width: 100%; height: 9px;
+    background: linear-gradient(90deg, #E88D67 0%, #9E3F23 100%);
+    transform-origin: left center; z-index: -1;
+  }
+  .headline-banner {
+    display: inline-block; background: #2B2D31; color: #FFFFFF;
+    font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
+    font-size: 70px; line-height: 1.05; padding: 10px 28px 14px;
+    border-left: 8px solid #AE5032; box-shadow: 8px 10px 0 rgba(43,45,49,0.20);
+  }
+  .terracotta-halo {
+    position: absolute; left: 155px; top: 605px; width: 710px; height: 420px;
+    background: linear-gradient(135deg, rgba(232,141,103,0.42) 0%, rgba(158,63,35,0.28) 100%);
+    border: 2px solid rgba(43,45,49,0.25);
+    transform: rotate(-1.6deg);
+    z-index: 20;
+  }
+  .vox-cutout-stage {
+    position: absolute; left: 100px; right: 140px; top: 575px; height: 520px;
+    display: flex; justify-content: center; align-items: center; z-index: 24;
+  }
+  .vox-cutout-img { max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(10px 14px 22px rgba(43,45,49,0.28)); }
+  </style>
+
+  <div id="root" data-composition-id="scene-01a" data-start="0" data-duration="2.00" data-width="1080" data-height="1920">
+    <div id="s1a-hdr" class="clip masthead" data-start="0" data-duration="2.00" data-track-index="1">
+      <div class="series-ribbon">DAY 02 / 30</div>
+      <div class="headline-plain">
+        Buying A Home
+        <div id="s1a-uline" class="brush-underline"></div>
+      </div>
+      <div id="s1a-b2" class="headline-banner">In Bengaluru?</div>
+    </div>
+    <div id="s1a-halo" class="clip terracotta-halo" data-start="0" data-duration="2.00" data-track-index="2"></div>
+    <div id="s1a-stage" class="clip vox-cutout-stage" data-start="0" data-duration="2.00" data-track-index="3">
+      <img id="s1a-img" class="vox-cutout-img" src="assets/cutouts/day2_s1a_home.png" alt="Couple looking at Bengaluru apartment" />
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ defaults: { ease: "steps(3)", overwrite: "auto" }, paused: true });
+    tl.fromTo("#s1a-uline", { scaleX: 0 }, { scaleX: 1, duration: 0.35 }, 0.25);
+    tl.to("#s1a-b2", { scale: 1.04, duration: 0.16 }, 0.78);
+    tl.to("#s1a-b2", { scale: 1.00, duration: 0.18 }, 0.96);
+    tl.fromTo("#s1a-img", { scale: 0.95 }, { scale: 1.03, duration: 1.45, ease: "none" }, 0.10);
+    tl.to("#root > .clip", { y: -48, opacity: 0, duration: 0.22, ease: "steps(3)" }, 1.76);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-01a"] = tl;
+    tl.seek(0);
+  </script>
+</template>

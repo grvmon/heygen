@@ -1,0 +1,85 @@
+<template>
+  <style>
+  @font-face {
+    font-family: 'Cormorant Garamond';
+    src: url('assets/brand-kit/bkit_c9b3d415b3/Cormorant-Garamond-700-font-1-woff2-abe816658119.woff2') format('woff2');
+    font-weight: 700; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: 'Josefin Sans';
+    src: url('assets/brand-kit/bkit_c9b3d415b3/Josefin-Sans-600-font-0-woff2-94970cbe38a0.woff2') format('woff2');
+    font-weight: 600; font-style: normal; font-display: swap;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  #root { width: 1080px; height: 1920px; position: relative; overflow: hidden; background: transparent; font-family: 'Josefin Sans', sans-serif; pointer-events: none; }
+  .kinetic-kicker {
+    position: absolute; top: 280px; left: 104px; right: 145px; z-index: 28;
+    font-size: 28px; font-weight: 600; letter-spacing: 3.5px; color: #2B2D31;
+    border-bottom: 3px solid #AE5032; padding-bottom: 10px;
+  }
+  .bands-stage {
+    position: absolute; left: 104px; right: 145px; top: 365px; height: 730px;
+    display: flex; flex-direction: column; justify-content: space-between; z-index: 26;
+  }
+  .k-band {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 26px 36px; opacity: 0;
+    box-shadow: 9px 11px 0 rgba(43,45,49,0.22);
+  }
+  .band-1 {
+    background-color: #FAFAFA;
+    background-image: linear-gradient(to right, rgba(43,45,49,0.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(43,45,49,0.07) 1px, transparent 1px);
+    background-size: 22px 22px;
+    border: 3px solid #2B2D31; color: #2B2D31; transform: rotate(-1.3deg);
+  }
+  .band-2 {
+    background: #2B2D31; border: 3px solid #AE5032; color: #FFFFFF;
+    transform: rotate(0.9deg); margin-left: 26px;
+  }
+  .band-3 {
+    background: linear-gradient(135deg, #E88D67 0%, #9E3F23 100%);
+    border: 3px solid #2B2D31; color: #FFFFFF; transform: rotate(-0.8deg);
+  }
+  .band-4 {
+    background: #FAF6EE; border: 4px solid #2B2D31;
+    outline: 2px solid #9E3F23; outline-offset: -9px;
+    color: #2B2D31; transform: rotate(1.1deg); margin-left: 18px;
+  }
+  .b-word {
+    font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
+    font-size: 82px; line-height: 0.92; letter-spacing: -0.5px;
+  }
+  .b-num {
+    font-size: 32px; font-weight: 600; letter-spacing: 3px;
+    padding: 8px 18px 6px;
+  }
+  .band-1 .b-num { background: #2B2D31; color: #FFFFFF; }
+  .band-2 .b-num { background: #AE5032; color: #FFFFFF; }
+  .band-3 .b-num { background: #2B2D31; color: #FFFFFF; }
+  .band-4 .b-num { background: #9E3F23; color: #FFFFFF; }
+  </style>
+
+  <div id="root" data-composition-id="scene-08" data-start="0" data-duration="3.45" data-width="1080" data-height="1920">
+    <div id="s8-kicker" class="clip kinetic-kicker" data-start="0" data-duration="3.45" data-track-index="1">THE 4-STEP BUYER RULE</div>
+    <div id="s8-bands" class="clip bands-stage" data-start="0" data-duration="3.45" data-track-index="2">
+      <div id="s8-q1" class="k-band band-1"><span class="b-word">Find.</span><span class="b-num">01</span></div>
+      <div id="s8-q2" class="k-band band-2"><span class="b-word">Inspect.</span><span class="b-num">02</span></div>
+      <div id="s8-q3" class="k-band band-3"><span class="b-word">Negotiate.</span><span class="b-num">03</span></div>
+      <div id="s8-q4" class="k-band band-4"><span class="b-word">Decide.</span><span class="b-num">04</span></div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ defaults: { ease: "steps(3)", overwrite: "auto" }, paused: true });
+    // Slam each band in on exact VO word timing (35.11, 35.82, 36.65, 37.54 -> local 0.31, 1.02, 1.85, 2.74)
+    tl.fromTo("#s8-q1", { x: -45, scale: 1.05, opacity: 0 }, { x: 0, scale: 1, opacity: 1, duration: 0.22 }, 0.28);
+    tl.fromTo("#s8-q2", { x: 45, scale: 1.05, opacity: 0 }, { x: 0, scale: 1, opacity: 1, duration: 0.22 }, 1.00);
+    tl.fromTo("#s8-q3", { x: -45, scale: 1.05, opacity: 0 }, { x: 0, scale: 1, opacity: 1, duration: 0.22 }, 1.83);
+    tl.fromTo("#s8-q4", { scale: 1.15, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.22, ease: "power3.out" }, 2.72);
+    tl.to("#root > .clip", { x: -70, opacity: 0, duration: 0.22, ease: "steps(3)" }, 3.21);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-08"] = tl;
+    tl.seek(0);
+  </script>
+</template>

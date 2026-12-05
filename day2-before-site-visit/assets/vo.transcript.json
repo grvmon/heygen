@@ -1,0 +1,696 @@
+{
+  "audio": "assets/vo.mp3",
+  "language": "en",
+  "words": [
+    {
+      "text": "Buying",
+      "start": 0.2,
+      "end": 0.498,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "a",
+      "start": 0.498,
+      "end": 0.622,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "home",
+      "start": 0.622,
+      "end": 0.82,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "in",
+      "start": 0.82,
+      "end": 0.944,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "Bengaluru?",
+      "start": 0.944,
+      "end": 1.44,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "Don't",
+      "start": 2.1,
+      "end": 2.389,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "go",
+      "start": 2.389,
+      "end": 2.569,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "on",
+      "start": 2.569,
+      "end": 2.749,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "a",
+      "start": 2.749,
+      "end": 2.93,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "site",
+      "start": 2.93,
+      "end": 3.218,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "visit",
+      "start": 3.218,
+      "end": 3.651,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "yet.",
+      "start": 3.651,
+      "end": 3.94,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "Most",
+      "start": 4.44,
+      "end": 4.709,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "buyers",
+      "start": 4.709,
+      "end": 5.112,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "find",
+      "start": 5.112,
+      "end": 5.381,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "the",
+      "start": 5.381,
+      "end": 5.65,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "problems",
+      "start": 5.65,
+      "end": 6.188,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "much",
+      "start": 6.188,
+      "end": 6.457,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "later.",
+      "start": 6.457,
+      "end": 6.86,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "Do",
+      "start": 7.42,
+      "end": 7.584,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "these",
+      "start": 7.584,
+      "end": 7.978,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "4",
+      "start": 7.978,
+      "end": 8.273,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "things",
+      "start": 8.273,
+      "end": 8.666,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "first.",
+      "start": 8.666,
+      "end": 9.06,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "1.",
+      "start": 9.49,
+      "end": 9.82,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "FIND.",
+      "start": 10.24,
+      "end": 10.65,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "Lock",
+      "start": 11.11,
+      "end": 11.361,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "in",
+      "start": 11.361,
+      "end": 11.518,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "what",
+      "start": 11.518,
+      "end": 11.768,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "you",
+      "start": 11.768,
+      "end": 12.019,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "need,",
+      "start": 12.019,
+      "end": 12.27,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "where",
+      "start": 12.49,
+      "end": 12.777,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "you",
+      "start": 12.777,
+      "end": 12.968,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "want",
+      "start": 12.968,
+      "end": 13.159,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "to",
+      "start": 13.159,
+      "end": 13.279,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "live,",
+      "start": 13.279,
+      "end": 13.47,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "and",
+      "start": 13.64,
+      "end": 13.848,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "your",
+      "start": 13.848,
+      "end": 14.055,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "timeline.",
+      "start": 14.055,
+      "end": 14.47,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "2.",
+      "start": 14.99,
+      "end": 15.23,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "INSPECT.",
+      "start": 15.66,
+      "end": 16.09,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "Check",
+      "start": 16.72,
+      "end": 17.08,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "build",
+      "start": 17.08,
+      "end": 17.44,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "quality,",
+      "start": 17.44,
+      "end": 17.8,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "the",
+      "start": 17.96,
+      "end": 18.172,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "builder's",
+      "start": 18.172,
+      "end": 18.595,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "track",
+      "start": 18.595,
+      "end": 18.912,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "record,",
+      "start": 18.912,
+      "end": 19.23,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "project",
+      "start": 19.46,
+      "end": 19.85,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "approvals,",
+      "start": 19.85,
+      "end": 20.37,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "and",
+      "start": 20.46,
+      "end": 20.718,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "RERA",
+      "start": 20.718,
+      "end": 21.233,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "records.",
+      "start": 21.233,
+      "end": 21.62,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "3.",
+      "start": 22.01,
+      "end": 22.32,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "NEGOTIATE.",
+      "start": 22.71,
+      "end": 23.47,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "Benchmark",
+      "start": 23.83,
+      "end": 24.343,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "the",
+      "start": 24.343,
+      "end": 24.599,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "real",
+      "start": 24.599,
+      "end": 24.855,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "value,",
+      "start": 24.855,
+      "end": 25.24,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "question",
+      "start": 25.45,
+      "end": 26.001,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "extra",
+      "start": 26.001,
+      "end": 26.414,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "fees,",
+      "start": 26.414,
+      "end": 26.69,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "and",
+      "start": 26.85,
+      "end": 27.115,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "negotiate",
+      "start": 27.115,
+      "end": 27.745,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "the",
+      "start": 27.745,
+      "end": 28.01,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "full",
+      "start": 28.01,
+      "end": 28.275,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "deal.",
+      "start": 28.275,
+      "end": 28.54,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "4.",
+      "start": 29.03,
+      "end": 29.33,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "DECIDE.",
+      "start": 29.66,
+      "end": 30.17,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "Compare",
+      "start": 30.62,
+      "end": 30.999,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "the",
+      "start": 30.999,
+      "end": 31.251,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "price,",
+      "start": 31.251,
+      "end": 31.63,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "area,",
+      "start": 31.81,
+      "end": 32.139,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "quality,",
+      "start": 32.139,
+      "end": 32.632,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "and",
+      "start": 32.632,
+      "end": 32.961,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "risk",
+      "start": 32.961,
+      "end": 33.289,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "before",
+      "start": 33.289,
+      "end": 33.782,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "you",
+      "start": 33.782,
+      "end": 34.111,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "pay.",
+      "start": 34.111,
+      "end": 34.44,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "Find.",
+      "start": 35.11,
+      "end": 35.57,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "Inspect.",
+      "start": 35.82,
+      "end": 36.42,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "Negotiate.",
+      "start": 36.65,
+      "end": 37.37,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "Decide.",
+      "start": 37.54,
+      "end": 38.0,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "That's",
+      "start": 38.42,
+      "end": 38.799,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "how",
+      "start": 38.799,
+      "end": 39.051,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "we",
+      "start": 39.051,
+      "end": 39.209,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "help",
+      "start": 39.209,
+      "end": 39.461,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "buyers",
+      "start": 39.461,
+      "end": 39.84,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "at",
+      "start": 39.9,
+      "end": 40.051,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "Acre&Key",
+      "start": 40.051,
+      "end": 40.686,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "using",
+      "start": 40.686,
+      "end": 41.049,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "a",
+      "start": 41.049,
+      "end": 41.2,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "69-point",
+      "start": 41.2,
+      "end": 42.046,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "checklist.",
+      "start": 42.046,
+      "end": 42.61,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "This",
+      "start": 42.93,
+      "end": 43.295,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "is",
+      "start": 43.295,
+      "end": 43.524,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "Day",
+      "start": 43.524,
+      "end": 43.889,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "2",
+      "start": 43.889,
+      "end": 44.3,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "of",
+      "start": 44.4,
+      "end": 44.527,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "our",
+      "start": 44.527,
+      "end": 44.731,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "30-day",
+      "start": 44.731,
+      "end": 45.164,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "series",
+      "start": 45.164,
+      "end": 45.469,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "on",
+      "start": 45.469,
+      "end": 45.597,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "buying",
+      "start": 45.597,
+      "end": 45.902,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "a",
+      "start": 45.902,
+      "end": 46.03,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "home",
+      "start": 46.03,
+      "end": 46.233,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "in",
+      "start": 46.233,
+      "end": 46.361,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "Bengaluru.",
+      "start": 46.361,
+      "end": 46.87,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "Follow",
+      "start": 47.28,
+      "end": 47.586,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "Acre&Key",
+      "start": 47.586,
+      "end": 48.122,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "\u2014",
+      "start": 48.122,
+      "end": 48.25,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "make",
+      "start": 48.44,
+      "end": 48.699,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "smarter",
+      "start": 48.699,
+      "end": 49.086,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "home-buying",
+      "start": 49.086,
+      "end": 49.701,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "decisions.",
+      "start": 49.701,
+      "end": 50.25,
+      "speaker": "speaker_0"
+    }
+  ]
+}

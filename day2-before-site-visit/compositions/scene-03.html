@@ -1,0 +1,109 @@
+<template>
+  <style>
+  @font-face {
+    font-family: 'Cormorant Garamond';
+    src: url('assets/brand-kit/bkit_c9b3d415b3/Cormorant-Garamond-700-font-1-woff2-abe816658119.woff2') format('woff2');
+    font-weight: 700; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: 'Josefin Sans';
+    src: url('assets/brand-kit/bkit_c9b3d415b3/Josefin-Sans-600-font-0-woff2-94970cbe38a0.woff2') format('woff2');
+    font-weight: 600; font-style: normal; font-display: swap;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  #root { width: 1080px; height: 1920px; position: relative; overflow: hidden; background: transparent; font-family: 'Josefin Sans', sans-serif; pointer-events: none; }
+  .big-index-hdr {
+    position: absolute; top: 280px; left: 104px; right: 145px; z-index: 28;
+    display: flex; align-items: center; gap: 26px;
+  }
+  .giant-four {
+    font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
+    font-size: 168px; line-height: 0.78; color: #9E3F23;
+    text-shadow: 5px 6px 0 rgba(43,45,49,0.16);
+  }
+  .hdr-copy { display: flex; flex-direction: column; gap: 6px; }
+  .hdr-kicker {
+    font-size: 28px; font-weight: 600; letter-spacing: 3px; color: #2B2D31;
+    border-bottom: 3px solid #AE5032; padding-bottom: 4px; display: inline-block;
+  }
+  .hdr-main {
+    font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
+    font-size: 68px; line-height: 0.98; color: #2B2D31;
+  }
+  .timeline-stage {
+    position: absolute; left: 112px; right: 145px; top: 510px; height: 590px; z-index: 25;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .spine-line {
+    position: absolute; left: 40px; top: 36px; bottom: 36px; width: 4px;
+    background: repeating-linear-gradient(to bottom, #2B2D31 0 10px, transparent 10px 18px);
+    z-index: 1;
+  }
+  .step-tab {
+    position: relative; z-index: 2; display: flex; align-items: center; gap: 22px;
+    opacity: 0;
+  }
+  .step-tab.indent { padding-left: 56px; }
+  .step-dot {
+    width: 82px; height: 82px; border-radius: 50%;
+    background: #2B2D31; color: #FFFFFF; border: 4px solid #AE5032;
+    font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 40px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    box-shadow: 4px 6px 0 rgba(43,45,49,0.22);
+  }
+  .step-tab.accent .step-dot { background: #9E3F23; border-color: #2B2D31; }
+  .step-pill-body {
+    flex: 1; background: #FAF6EE; border: 2.5px solid #2B2D31;
+    padding: 18px 26px 14px; display: flex; justify-content: space-between; align-items: center;
+    box-shadow: 7px 8px 0 rgba(43,45,49,0.18);
+  }
+  .step-tab.accent .step-pill-body { background: #2B2D31; color: #FFFFFF; }
+  .step-name { font-size: 32px; font-weight: 600; letter-spacing: 3px; color: #2B2D31; }
+  .step-tab.accent .step-name { color: #FFFFFF; }
+  .step-hint { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 32px; color: #9E3F23; }
+  .step-tab.accent .step-hint { color: #E88D67; }
+  </style>
+
+  <div id="root" data-composition-id="scene-03" data-start="0" data-duration="2.15" data-width="1080" data-height="1920">
+    <div id="s3-hdr" class="clip big-index-hdr" data-start="0" data-duration="2.15" data-track-index="1">
+      <div class="giant-four">4</div>
+      <div class="hdr-copy">
+        <div class="hdr-kicker">PRE-VISIT PROTOCOL</div>
+        <div class="hdr-main">Things To Do First.</div>
+      </div>
+    </div>
+    <div id="s3-tl" class="clip timeline-stage" data-start="0" data-duration="2.15" data-track-index="2">
+      <div class="spine-line"></div>
+      <div id="s3-r1" class="step-tab">
+        <div class="step-dot">1</div>
+        <div class="step-pill-body"><span class="step-name">FIND</span><span class="step-hint">Lock Brief</span></div>
+      </div>
+      <div id="s3-r2" class="step-tab indent">
+        <div class="step-dot">2</div>
+        <div class="step-pill-body"><span class="step-name">INSPECT</span><span class="step-hint">Build &amp; RERA</span></div>
+      </div>
+      <div id="s3-r3" class="step-tab">
+        <div class="step-dot">3</div>
+        <div class="step-pill-body"><span class="step-name">NEGOTIATE</span><span class="step-hint">Full Deal</span></div>
+      </div>
+      <div id="s3-r4" class="step-tab indent accent">
+        <div class="step-dot">4</div>
+        <div class="step-pill-body"><span class="step-name">DECIDE</span><span class="step-hint">Before Paying</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ defaults: { ease: "steps(3)", overwrite: "auto" }, paused: true });
+    tl.fromTo("#s3-hdr", { y: -20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.22 }, 0.02);
+    tl.fromTo("#s3-r1", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.18 }, 0.24);
+    tl.fromTo("#s3-r2", { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.18 }, 0.48);
+    tl.fromTo("#s3-r3", { x: -30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.18 }, 0.72);
+    tl.fromTo("#s3-r4", { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.18 }, 0.96);
+    tl.to("#root > .clip", { scale: 0.95, opacity: 0, duration: 0.22, ease: "steps(3)" }, 1.91);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-03"] = tl;
+    tl.seek(0);
+  </script>
+</template>

@@ -1,0 +1,96 @@
+<template>
+  <style>
+  @font-face {
+    font-family: 'Cormorant Garamond';
+    src: url('assets/brand-kit/bkit_c9b3d415b3/Cormorant-Garamond-700-font-1-woff2-abe816658119.woff2') format('woff2');
+    font-weight: 700; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: 'Josefin Sans';
+    src: url('assets/brand-kit/bkit_c9b3d415b3/Josefin-Sans-600-font-0-woff2-94970cbe38a0.woff2') format('woff2');
+    font-weight: 600; font-style: normal; font-display: swap;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  #root { width: 1080px; height: 1920px; position: relative; overflow: hidden; background: transparent; font-family: 'Josefin Sans', sans-serif; pointer-events: none; }
+  .chapter-hdr {
+    position: absolute; top: 280px; left: 104px; right: 145px; z-index: 28;
+    border-bottom: 3px solid #2B2D31; padding-bottom: 14px;
+    display: flex; align-items: flex-end; gap: 20px;
+  }
+  .chap-num {
+    font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
+    font-variant-numeric: lining-nums;
+    font-size: 112px; line-height: 0.78; color: #9E3F23;
+  }
+  .chap-titles { display: flex; flex-direction: column; gap: 4px; }
+  .chap-kicker { font-size: 28px; font-weight: 600; letter-spacing: 3px; color: #9E3F23; }
+  .chap-main { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 64px; line-height: 1.0; color: #2B2D31; }
+  .blueprint-board {
+    position: absolute; left: 104px; top: 475px; width: 520px; height: 590px;
+    background-color: #FAFAFA;
+    background-image:
+      linear-gradient(to right, rgba(43,45,49,0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(43,45,49,0.08) 1px, transparent 1px);
+    background-size: 26px 26px;
+    border: 3px solid #2B2D31;
+    box-shadow: 10px 12px 0 rgba(43,45,49,0.20);
+    padding: 20px; transform: rotate(-1.4deg);
+    display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 24;
+  }
+  .blueprint-board img { max-width: 100%; max-height: 490px; object-fit: contain; filter: drop-shadow(8px 10px 16px rgba(43,45,49,0.24)); }
+  .board-tag {
+    position: absolute; top: -16px; left: 22px;
+    background: #2B2D31; color: #FFFFFF; font-size: 28px; font-weight: 600; letter-spacing: 2.5px;
+    padding: 6px 18px 4px; border: 2px solid #AE5032;
+  }
+  .spec-stack {
+    position: absolute; right: 140px; top: 515px; width: 285px;
+    display: flex; flex-direction: column; gap: 28px; z-index: 29;
+  }
+  .spec-card {
+    padding: 18px 20px 15px; opacity: 0;
+    box-shadow: 6px 8px 0 rgba(43,45,49,0.22);
+  }
+  .spec-1 { background: #FAF6EE; border: 2.5px solid #2B2D31; color: #2B2D31; transform: rotate(1.6deg); }
+  .spec-2 { background: #2B2D31; border: 2.5px solid #AE5032; color: #FFFFFF; transform: rotate(-1.4deg); }
+  .spec-3 { background: #9E3F23; border: 2.5px solid #2B2D31; color: #FFFFFF; transform: rotate(1.2deg); }
+  .spec-idx { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 32px; line-height: 1; margin-bottom: 4px; }
+  .spec-1 .spec-idx { color: #9E3F23; }
+  .spec-2 .spec-idx { color: #E88D67; }
+  .spec-3 .spec-idx { color: #FAF6EE; }
+  .spec-lbl { font-size: 28px; font-weight: 600; letter-spacing: 1.5px; line-height: 1.15; }
+  </style>
+
+  <div id="root" data-composition-id="scene-04" data-start="0" data-duration="5.45" data-width="1080" data-height="1920">
+    <div id="s4-hdr" class="clip chapter-hdr" data-start="0" data-duration="5.45" data-track-index="1">
+      <div class="chap-num">01</div>
+      <div class="chap-titles">
+        <div class="chap-kicker">FIND · STEP 1 OF 4</div>
+        <div class="chap-main">Lock Your Brief.</div>
+      </div>
+    </div>
+    <div id="s4-board" class="clip blueprint-board" data-start="0" data-duration="5.45" data-track-index="2">
+      <div class="board-tag">BUYER BRIEF</div>
+      <img id="s4-img" src="assets/cutouts/scene2_blueprint_map.png" alt="Floorplan and Bengaluru map pin" />
+    </div>
+    <div id="s4-specs" class="clip spec-stack" data-start="0" data-duration="5.45" data-track-index="3">
+      <div id="s4-p1" class="spec-card spec-1"><div class="spec-idx">A.</div><div class="spec-lbl">WHAT YOU NEED</div></div>
+      <div id="s4-p2" class="spec-card spec-2"><div class="spec-idx">B.</div><div class="spec-lbl">WHERE TO LIVE</div></div>
+      <div id="s4-p3" class="spec-card spec-3"><div class="spec-idx">C.</div><div class="spec-lbl">TIMELINE</div></div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ defaults: { ease: "steps(3)", overwrite: "auto" }, paused: true });
+    tl.fromTo("#s4-board", { x: -34, opacity: 0 }, { x: 0, opacity: 1, duration: 0.28 }, 0.06);
+    tl.fromTo("#s4-p1", { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.22 }, 1.65);
+    tl.fromTo("#s4-p2", { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.22 }, 3.05);
+    tl.fromTo("#s4-p3", { x: 30, opacity: 0 }, { x: 0, opacity: 1, duration: 0.22 }, 4.20);
+    tl.to("#s4-img", { scale: 1.04, duration: 4.0, ease: "none" }, 0.40);
+    tl.to("#root > .clip", { x: -64, opacity: 0, duration: 0.24, ease: "steps(3)" }, 5.19);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-04"] = tl;
+    tl.seek(0);
+  </script>
+</template>
