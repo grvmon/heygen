@@ -1,0 +1,135 @@
+<template>
+  <style>
+  @font-face {
+    font-family: 'Cormorant Garamond';
+    src: url('assets/brand-kit/bkit_c9b3d415b3/Cormorant-Garamond-700-font-1-woff2-abe816658119.woff2') format('woff2');
+    font-weight: 700; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: 'Josefin Sans';
+    src: url('assets/brand-kit/bkit_c9b3d415b3/Josefin-Sans-600-font-0-woff2-94970cbe38a0.woff2') format('woff2');
+    font-weight: 600; font-style: normal; font-display: swap;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  #root { width: 1080px; height: 1920px; position: relative; overflow: hidden; background: transparent; font-family: 'Josefin Sans', sans-serif; pointer-events: none; }
+  .chapter-hdr {
+    position: absolute; top: 322px; left: 132px; right: 180px; z-index: 28;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .chap-stamp {
+    width: 78px; height: 78px; background: #AE5032; color: #FFFFFF; border: 1.5px solid #2B2D31;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
+    font-variant-numeric: lining-nums; font-size: 46px; line-height: 1;
+    transform: rotate(-2.2deg); box-shadow: 0 8px 16px rgba(43,45,49,0.22);
+  }
+  .chap-titles { display: flex; flex-direction: column; align-items: flex-start; }
+  .chap-kicker {
+    position: relative; z-index: 3; background: #2B2D31; color: #FAFAFA;
+    font-size: 28px; font-weight: 600; letter-spacing: 3px;
+    padding: 6px 18px 4px; border-left: 4px solid #AE5032; margin-bottom: -4px; transform: rotate(0.4deg);
+  }
+  .chap-main-strip {
+    position: relative; display: inline-block; padding: 12px 28px 13px; transform: rotate(-0.5deg);
+    filter: drop-shadow(0 8px 16px rgba(43,45,49,0.18));
+  }
+  .chap-main-bg {
+    position: absolute; inset: 0; background-color: #FAFAFA;
+    background-image:
+      linear-gradient(to right, rgba(43,45,49,0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(43,45,49,0.06) 1px, transparent 1px);
+    background-size: 20px 20px; filter: url(#s8-torn-paper); z-index: 0;
+  }
+  .chap-main-tape {
+    position: absolute; top: -10px; right: 24px; width: 78px; height: 20px;
+    background: rgba(214,192,160,0.90);
+    border-left: 2px dashed rgba(43,45,49,0.30); border-right: 2px dashed rgba(43,45,49,0.30);
+    transform: rotate(4deg); z-index: 3;
+  }
+  .chap-main {
+    position: relative; z-index: 2;
+    font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
+    font-size: 62px; line-height: 1.0; color: #2B2D31; white-space: nowrap;
+  }
+  .horizon-tab {
+    position: absolute; left: 152px; top: 498px; z-index: 29;
+    background: #2B2D31; color: #F5B89E; border-left: 4px solid #AE5032;
+    padding: 9px 22px 7px; font-size: 28px; font-weight: 600; letter-spacing: 2.5px;
+    box-shadow: 0 8px 16px rgba(43,45,49,0.22); transform: rotate(-1.4deg);
+  }
+  .exit-backing {
+    position: absolute; left: 156px; top: 526px; width: 654px; height: 408px;
+    transform: rotate(-1.5deg); filter: drop-shadow(0 12px 22px rgba(43,45,49,0.20)); z-index: 21;
+  }
+  .exit-backing-fill { position: absolute; inset: 0; background: #AE5032; filter: url(#s8-torn-edge); }
+  .exit-stage {
+    position: absolute; left: 132px; top: 524px; width: 682px; height: 416px;
+    display: flex; align-items: center; justify-content: center; z-index: 25;
+  }
+  .exit-img { max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 12px 22px rgba(43,45,49,0.28)); }
+  .exit-chips {
+    position: absolute; left: 132px; right: 208px; top: 966px; z-index: 28;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+  }
+  .exit-chip {
+    padding: 18px 22px 16px; font-size: 28px; font-weight: 600; letter-spacing: 1px;
+    box-shadow: 0 8px 16px rgba(43,45,49,0.18); opacity: 0.30;
+  }
+  .ec-a { background: #FAF6EE; border: 1.5px solid #2B2D31; color: #2B2D31; transform: rotate(-0.8deg); }
+  .ec-b { background: #AE5032; border: 1.5px solid #2B2D31; color: #FFFFFF; transform: rotate(0.9deg); }
+  </style>
+
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;">
+    <defs>
+      <filter id="s8-torn-paper" x="-5%" y="-10%" width="110%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.052" numOctaves="4" seed="67" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="6" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <filter id="s8-torn-edge" x="-6%" y="-10%" width="112%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.044" numOctaves="4" seed="71" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <div id="root" data-composition-id="scene-08" data-start="0" data-duration="6.22" data-width="1080" data-height="1920">
+    <div id="s8-hdr" class="clip chapter-hdr" data-start="0" data-duration="6.22" data-track-index="1">
+      <div class="chap-stamp">06</div>
+      <div class="chap-titles">
+        <div class="chap-kicker">BUCKET 6 OF 6 &middot; RESALE VALUE</div>
+        <div class="chap-main-strip"><div class="chap-main-bg"></div><div class="chap-main-tape"></div><div class="chap-main">Exit &amp; Liquidity.</div></div>
+      </div>
+    </div>
+    <div id="s8-bg" class="clip exit-backing" data-start="0" data-duration="6.22" data-track-index="2">
+      <div class="exit-backing-fill"></div>
+    </div>
+    <div id="s8-stage" class="clip exit-stage" data-start="0" data-duration="6.22" data-track-index="3">
+      <img id="s8-img" class="exit-img" src="assets/cutouts/day3_exit_demand.png" alt="5-year property demand chart, modern apartment tower, key fob, and property deed" />
+    </div>
+    <div id="s8-yr5" class="clip horizon-tab" data-start="0" data-duration="6.22" data-track-index="4">IN 5 YEARS</div>
+    <div id="s8-chips" class="clip exit-chips" data-start="0" data-duration="6.22" data-track-index="5">
+      <div id="s8-c1" class="exit-chip ec-a">EASY TO RENT?</div>
+      <div id="s8-c2" class="exit-chip ec-b">EASY TO SELL?</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ defaults: { ease: "steps(3)", overwrite: "auto" }, paused: true });
+    tl.fromTo("#s8-hdr", { y: -14 }, { y: 0, duration: 0.18 }, 0.00);
+    tl.fromTo("#s8-bg", { scale: 0.96 }, { scale: 1, duration: 0.18 }, 0.00);
+    tl.fromTo("#s8-stage", { scale: 0.95, y: 14 }, { scale: 1, y: 0, duration: 0.20 }, 0.00);
+    tl.fromTo("#s8-yr5", { x: -16 }, { x: 0, duration: 0.18 }, 0.00);
+    tl.to("#s8-yr5", { scale: 1.08, duration: 0.16, ease: "steps(3)" }, 2.65);
+    tl.to("#s8-yr5", { scale: 1.00, duration: 0.16 }, 2.90);
+    tl.to("#s8-c1", { opacity: 1, y: -3, duration: 0.12, ease: "steps(2)" }, 3.85);
+    tl.to("#s8-c1", { y: 0, duration: 0.08 }, 3.99);
+    tl.to("#s8-c2", { opacity: 1, y: -3, duration: 0.12, ease: "steps(2)" }, 4.65);
+    tl.to("#s8-c2", { y: 0, duration: 0.08 }, 4.79);
+    tl.to("#s8-img", { scale: 1.03, duration: 4.0, ease: "power1.inOut" }, 0.45);
+    tl.to("#root > .clip", { scale: 0.985, duration: 0.10, ease: "steps(2)" }, 6.10);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-08"] = tl;
+    tl.seek(0);
+  </script>
+</template>

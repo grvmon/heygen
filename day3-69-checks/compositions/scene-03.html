@@ -1,0 +1,125 @@
+<template>
+  <style>
+  @font-face {
+    font-family: 'Cormorant Garamond';
+    src: url('assets/brand-kit/bkit_c9b3d415b3/Cormorant-Garamond-700-font-1-woff2-abe816658119.woff2') format('woff2');
+    font-weight: 700; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: 'Josefin Sans';
+    src: url('assets/brand-kit/bkit_c9b3d415b3/Josefin-Sans-600-font-0-woff2-94970cbe38a0.woff2') format('woff2');
+    font-weight: 600; font-style: normal; font-display: swap;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  #root { width: 1080px; height: 1920px; position: relative; overflow: hidden; background: transparent; font-family: 'Josefin Sans', sans-serif; pointer-events: none; }
+  .chapter-hdr {
+    position: absolute; top: 322px; left: 132px; right: 180px; z-index: 28;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .chap-stamp {
+    width: 78px; height: 78px; background: #AE5032; color: #FFFFFF; border: 1.5px solid #2B2D31;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
+    font-variant-numeric: lining-nums; font-size: 46px; line-height: 1;
+    transform: rotate(-2.2deg); box-shadow: 0 8px 16px rgba(43,45,49,0.22);
+  }
+  .chap-titles { display: flex; flex-direction: column; align-items: flex-start; }
+  .chap-kicker {
+    position: relative; z-index: 3; background: #2B2D31; color: #FAFAFA;
+    font-size: 28px; font-weight: 600; letter-spacing: 3px;
+    padding: 6px 18px 4px; border-left: 4px solid #AE5032; margin-bottom: -4px; transform: rotate(0.4deg);
+  }
+  .chap-main-strip {
+    position: relative; display: inline-block; padding: 12px 28px 13px; transform: rotate(-0.5deg);
+    filter: drop-shadow(0 8px 16px rgba(43,45,49,0.18));
+  }
+  .chap-main-bg {
+    position: absolute; inset: 0; background-color: #FAFAFA;
+    background-image:
+      linear-gradient(to right, rgba(43,45,49,0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(43,45,49,0.06) 1px, transparent 1px);
+    background-size: 20px 20px; filter: url(#s3-torn-paper); z-index: 0;
+  }
+  .chap-main-tape {
+    position: absolute; top: -10px; right: 24px; width: 78px; height: 20px;
+    background: rgba(214,192,160,0.90);
+    border-left: 2px dashed rgba(43,45,49,0.30); border-right: 2px dashed rgba(43,45,49,0.30);
+    transform: rotate(4deg); z-index: 3;
+  }
+  .chap-main {
+    position: relative; z-index: 2;
+    font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
+    font-size: 62px; line-height: 1.0; color: #2B2D31; white-space: nowrap;
+  }
+  .halftone-stage {
+    position: absolute; left: 132px; right: 220px; top: 495px; height: 420px;
+    background-image: radial-gradient(rgba(174,80,50,0.28) 3.5px, transparent 3.5px);
+    background-size: 16px 16px;
+    border-top: 1.5px dashed rgba(43,45,49,0.55); border-bottom: 1.5px dashed rgba(43,45,49,0.55);
+    display: flex; justify-content: center; align-items: center; z-index: 24;
+  }
+  .legacy-img {
+    max-width: 92%; max-height: 390px; object-fit: contain;
+    filter: drop-shadow(0 12px 22px rgba(43,45,49,0.26));
+  }
+  .dual-chips {
+    position: absolute; left: 124px; right: 268px; top: 955px; z-index: 28;
+    display: flex; flex-direction: row; align-items: stretch; gap: 20px;
+  }
+  .chip-card {
+    flex: 1; padding: 18px 16px 16px; display: flex; align-items: center; justify-content: center; gap: 10px;
+    box-shadow: 0 8px 16px rgba(43,45,49,0.18); opacity: 0.30; white-space: nowrap;
+  }
+  .chip-a { background: #FAF6EE; border: 1.5px solid #2B2D31; color: #2B2D31; transform: rotate(-1.0deg); }
+  .chip-b { background: #2B2D31; border: 1.5px solid #AE5032; color: #FFFFFF; transform: rotate(0.9deg); }
+  .chip-idx {
+    font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
+    font-variant-numeric: lining-nums; font-size: 32px; line-height: 1;
+  }
+  .chip-a .chip-idx { color: #AE5032; }
+  .chip-b .chip-idx { color: #F5B89E; }
+  .chip-lbl { font-size: 28px; font-weight: 600; letter-spacing: 0.8px; line-height: 1.15; }
+  </style>
+
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;">
+    <defs>
+      <filter id="s3-torn-paper" x="-5%" y="-10%" width="110%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.052" numOctaves="4" seed="21" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="6" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <div id="root" data-composition-id="scene-03" data-start="0" data-duration="5.57" data-width="1080" data-height="1920">
+    <div id="s3-hdr" class="clip chapter-hdr" data-start="0" data-duration="5.57" data-track-index="1">
+      <div class="chap-stamp">01</div>
+      <div class="chap-titles">
+        <div class="chap-kicker">BUCKET 1 OF 6</div>
+        <div class="chap-main-strip"><div class="chap-main-bg"></div><div class="chap-main-tape"></div><div class="chap-main">Builder Credibility.</div></div>
+      </div>
+    </div>
+    <div id="s3-stage" class="clip halftone-stage" data-start="0" data-duration="5.57" data-track-index="2">
+      <img id="s3-img" class="legacy-img" src="assets/cutouts/day3_builder_legacy.png" alt="Timer and aged residential building" />
+    </div>
+    <div id="s3-chips" class="clip dual-chips" data-start="0" data-duration="5.57" data-track-index="3">
+      <div id="s3-p1" class="chip-card chip-a"><span class="chip-idx">A.</span><span class="chip-lbl">ON-TIME RECORD</span></div>
+      <div id="s3-p2" class="chip-card chip-b"><span class="chip-idx">B.</span><span class="chip-lbl">AGED WELL?</span></div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ defaults: { ease: "steps(3)", overwrite: "auto" }, paused: true });
+    tl.fromTo("#s3-hdr", { y: -14 }, { y: 0, duration: 0.18 }, 0.00);
+    tl.fromTo("#s3-stage", { scale: 0.95 }, { scale: 1, duration: 0.20 }, 0.00);
+    tl.to("#s3-p1", { opacity: 1, y: -3, duration: 0.12, ease: "steps(2)" }, 2.35);
+    tl.to("#s3-p1", { y: 0, duration: 0.08 }, 2.49);
+    tl.to("#s3-p2", { opacity: 1, y: -3, duration: 0.12, ease: "steps(2)" }, 3.85);
+    tl.to("#s3-p2", { y: 0, duration: 0.08 }, 3.99);
+    tl.to("#s3-img", { scale: 1.04, duration: 4.2, ease: "power1.inOut" }, 0.35);
+    tl.to("#root > .clip", { y: -10, duration: 0.10, ease: "steps(2)" }, 5.45);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-03"] = tl;
+    tl.seek(0);
+  </script>
+</template>

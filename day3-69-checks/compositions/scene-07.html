@@ -1,0 +1,143 @@
+<template>
+  <style>
+  @font-face {
+    font-family: 'Cormorant Garamond';
+    src: url('assets/brand-kit/bkit_c9b3d415b3/Cormorant-Garamond-700-font-1-woff2-abe816658119.woff2') format('woff2');
+    font-weight: 700; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: 'Josefin Sans';
+    src: url('assets/brand-kit/bkit_c9b3d415b3/Josefin-Sans-600-font-0-woff2-94970cbe38a0.woff2') format('woff2');
+    font-weight: 600; font-style: normal; font-display: swap;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  #root { width: 1080px; height: 1920px; position: relative; overflow: hidden; background: transparent; font-family: 'Josefin Sans', sans-serif; pointer-events: none; }
+  .chapter-hdr {
+    position: absolute; top: 322px; left: 132px; right: 180px; z-index: 28;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .chap-stamp {
+    width: 78px; height: 78px; background: #AE5032; color: #FFFFFF; border: 1.5px solid #2B2D31;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
+    font-variant-numeric: lining-nums; font-size: 46px; line-height: 1;
+    transform: rotate(-2.2deg); box-shadow: 0 8px 16px rgba(43,45,49,0.22);
+  }
+  .chap-titles { display: flex; flex-direction: column; align-items: flex-start; }
+  .chap-kicker {
+    position: relative; z-index: 3; background: #2B2D31; color: #FAFAFA;
+    font-size: 28px; font-weight: 600; letter-spacing: 3px;
+    padding: 6px 18px 4px; border-left: 4px solid #AE5032; margin-bottom: -4px; transform: rotate(0.4deg);
+  }
+  .chap-main-strip {
+    position: relative; display: inline-block; padding: 12px 28px 13px; transform: rotate(-0.5deg);
+    filter: drop-shadow(0 8px 16px rgba(43,45,49,0.18));
+  }
+  .chap-main-bg {
+    position: absolute; inset: 0; background-color: #FAFAFA;
+    background-image:
+      linear-gradient(to right, rgba(43,45,49,0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(43,45,49,0.06) 1px, transparent 1px);
+    background-size: 20px 20px; filter: url(#s7-torn-paper); z-index: 0;
+  }
+  .chap-main-tape {
+    position: absolute; top: -10px; right: 24px; width: 78px; height: 20px;
+    background: rgba(214,192,160,0.90);
+    border-left: 2px dashed rgba(43,45,49,0.30); border-right: 2px dashed rgba(43,45,49,0.30);
+    transform: rotate(4deg); z-index: 3;
+  }
+  .chap-main {
+    position: relative; z-index: 2;
+    font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
+    font-size: 62px; line-height: 1.0; color: #2B2D31; white-space: nowrap;
+  }
+  .grid-backing {
+    position: absolute; left: 162px; top: 518px; width: 616px; height: 392px;
+    transform: rotate(-1.7deg); filter: drop-shadow(0 12px 22px rgba(43,45,49,0.20)); z-index: 20;
+  }
+  .grid-backing-fill { position: absolute; inset: 0; background: #AE5032; filter: url(#s7-torn-edge); }
+  .grid-mat {
+    position: absolute; left: 142px; top: 498px; width: 628px; height: 404px;
+    padding: 18px; transform: rotate(1.1deg); z-index: 24;
+    display: flex; align-items: center; justify-content: center;
+    filter: drop-shadow(0 12px 22px rgba(43,45,49,0.24));
+  }
+  .grid-paper-bg {
+    position: absolute; inset: 0; background-color: #FAFAFA;
+    background-image:
+      linear-gradient(to right, rgba(43,45,49,0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(43,45,49,0.06) 1px, transparent 1px);
+    background-size: 22px 22px; filter: url(#s7-torn-paper); z-index: 0;
+  }
+  .grid-tape {
+    position: absolute; top: -13px; right: 44px; width: 118px; height: 24px;
+    background: rgba(214,192,160,0.90);
+    border-left: 2px dashed rgba(43,45,49,0.32); border-right: 2px dashed rgba(43,45,49,0.32);
+    transform: rotate(3.5deg); z-index: 3;
+  }
+  .grid-mat img { position: relative; z-index: 2; max-width: 100%; max-height: 368px; object-fit: contain; filter: drop-shadow(0 8px 16px rgba(43,45,49,0.22)); }
+  .bq-chips {
+    position: absolute; left: 132px; right: 190px; top: 956px; z-index: 28;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+  }
+  .bq-chip {
+    padding: 18px 22px 16px; font-size: 28px; font-weight: 600; letter-spacing: 1px;
+    box-shadow: 0 8px 16px rgba(43,45,49,0.18); opacity: 0.30;
+  }
+  .bq-a { background: #FAF6EE; border: 1.5px solid #2B2D31; color: #2B2D31; transform: rotate(-1.0deg); }
+  .bq-b { background: #2B2D31; border: 1.5px solid #AE5032; color: #FFFFFF; transform: rotate(1.0deg); }
+  </style>
+
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;">
+    <defs>
+      <filter id="s7-torn-paper" x="-5%" y="-10%" width="110%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.052" numOctaves="4" seed="57" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="6" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <filter id="s7-torn-edge" x="-6%" y="-10%" width="112%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.044" numOctaves="4" seed="61" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <div id="root" data-composition-id="scene-07" data-start="0" data-duration="4.89" data-width="1080" data-height="1920">
+    <div id="s7-hdr" class="clip chapter-hdr" data-start="0" data-duration="4.89" data-track-index="1">
+      <div class="chap-stamp">05</div>
+      <div class="chap-titles">
+        <div class="chap-kicker">BUCKET 5 OF 6</div>
+        <div class="chap-main-strip"><div class="chap-main-bg"></div><div class="chap-main-tape"></div><div class="chap-main">Build Quality.</div></div>
+      </div>
+    </div>
+    <div id="s7-bg" class="clip grid-backing" data-start="0" data-duration="4.89" data-track-index="2">
+      <div class="grid-backing-fill"></div>
+    </div>
+    <div id="s7-mat" class="clip grid-mat" data-start="0" data-duration="4.89" data-track-index="3">
+      <div class="grid-paper-bg"></div>
+      <div class="grid-tape"></div>
+      <img id="s7-img" src="assets/cutouts/day2_s2_problems.png" alt="Inspector magnifying structural cracks and plumbing" />
+    </div>
+    <div id="s7-chips" class="clip bq-chips" data-start="0" data-duration="4.89" data-track-index="4">
+      <div id="s7-p1" class="bq-chip bq-a">STRONG BUILD</div>
+      <div id="s7-p2" class="bq-chip bq-b">REAL TIMELINE</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ defaults: { ease: "steps(3)", overwrite: "auto" }, paused: true });
+    tl.fromTo("#s7-hdr", { y: -14 }, { y: 0, duration: 0.18 }, 0.00);
+    tl.fromTo("#s7-bg", { scale: 0.96 }, { scale: 1, duration: 0.18 }, 0.00);
+    tl.fromTo("#s7-mat", { x: -20 }, { x: 0, duration: 0.20 }, 0.00);
+    // Land both chips rapidly inside 4.89s window (aligned with "construction solid" 2.02s & "timeline real" 3.59s local)
+    tl.to("#s7-p1", { opacity: 1, y: -3, duration: 0.12, ease: "steps(2)" }, 1.65);
+    tl.to("#s7-p1", { y: 0, duration: 0.08 }, 1.79);
+    tl.to("#s7-p2", { opacity: 1, y: -3, duration: 0.12, ease: "steps(2)" }, 2.65);
+    tl.to("#s7-p2", { y: 0, duration: 0.08 }, 2.79);
+    tl.to("#s7-img", { rotation: -0.6, duration: 0.55, ease: "steps(2)", repeat: 1, yoyo: true }, 0.45);
+    tl.to("#root > .clip", { x: -14, duration: 0.10, ease: "steps(2)" }, 4.77);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-07"] = tl;
+    tl.seek(0);
+  </script>
+</template>

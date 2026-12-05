@@ -1,0 +1,138 @@
+<template>
+  <style>
+  @font-face {
+    font-family: 'Cormorant Garamond';
+    src: url('assets/brand-kit/bkit_c9b3d415b3/Cormorant-Garamond-700-font-1-woff2-abe816658119.woff2') format('woff2');
+    font-weight: 700; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: 'Josefin Sans';
+    src: url('assets/brand-kit/bkit_c9b3d415b3/Josefin-Sans-600-font-0-woff2-94970cbe38a0.woff2') format('woff2');
+    font-weight: 600; font-style: normal; font-display: swap;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  #root { width: 1080px; height: 1920px; position: relative; overflow: hidden; background: transparent; font-family: 'Josefin Sans', sans-serif; pointer-events: none; }
+  .hook-hdr {
+    position: absolute; top: 318px; left: 132px; right: 180px; z-index: 28;
+    display: flex; flex-direction: column; align-items: flex-start;
+  }
+  .series-tag {
+    background: #2B2D31; color: #FAFAFA; font-size: 28px; font-weight: 600; letter-spacing: 3px;
+    padding: 8px 20px 6px; border-left: 4px solid #AE5032; margin-bottom: 10px;
+    box-shadow: 0 6px 14px rgba(43,45,49,0.18);
+  }
+  .hook-strip-1 {
+    position: relative; display: inline-block; padding: 12px 30px 14px;
+    transform: rotate(-1.0deg); margin-bottom: 10px;
+    filter: drop-shadow(0 8px 16px rgba(43,45,49,0.18));
+  }
+  .hook-strip-1-bg {
+    position: absolute; inset: 0; background-color: #FAFAFA;
+    background-image:
+      linear-gradient(to right, rgba(43,45,49,0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(43,45,49,0.06) 1px, transparent 1px);
+    background-size: 20px 20px;
+    filter: url(#s1a-torn-paper); z-index: 0;
+  }
+  .hook-strip-2 {
+    position: relative; display: inline-block; padding: 12px 30px 14px;
+    transform: rotate(0.8deg);
+    filter: drop-shadow(0 10px 18px rgba(43,45,49,0.22));
+  }
+  .hook-strip-2-bg {
+    position: absolute; inset: 0; background: #AE5032;
+    filter: url(#s1a-torn-paper); z-index: 0;
+  }
+  .hook-text-1 {
+    position: relative; z-index: 2;
+    font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
+    font-size: 62px; line-height: 1.0; color: #2B2D31; white-space: nowrap;
+  }
+  .hook-text-2 {
+    position: relative; z-index: 2;
+    font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
+    font-size: 62px; line-height: 1.0; color: #FFFFFF; white-space: nowrap;
+  }
+  .gate-card {
+    position: absolute; left: 132px; top: 615px; width: 280px;
+    background: #2B2D31; color: #FFFFFF; border: 2px solid #AE5032;
+    padding: 24px 20px 22px; transform: rotate(-1.6deg); text-align: center;
+    box-shadow: 0 14px 26px rgba(43,45,49,0.24); z-index: 26;
+  }
+  .gate-num {
+    font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
+    font-variant-numeric: lining-nums; font-size: 132px; line-height: 0.9; color: #F5B89E;
+  }
+  .gate-sub {
+    margin-top: 10px; font-size: 28px; font-weight: 600; letter-spacing: 2.5px; color: #FAFAFA;
+    border-top: 1.5px solid rgba(255,255,255,0.22); padding-top: 12px; line-height: 1.15;
+  }
+  .seal-stage {
+    position: absolute; left: 428px; top: 598px; width: 470px; height: 420px;
+    display: flex; align-items: center; justify-content: center; z-index: 24;
+  }
+  .seal-stage-bg {
+    position: absolute; left: 16px; top: 14px; right: 16px; bottom: 14px;
+    background-image: radial-gradient(rgba(174,80,50,0.34) 3.5px, transparent 3.5px);
+    background-size: 16px 16px; border-radius: 50%; z-index: 0;
+  }
+  .seal-terra-backing {
+    position: absolute; left: 38px; top: 58px; right: 30px; bottom: 58px;
+    background: #AE5032; filter: url(#s1a-torn-paper); transform: rotate(2.2deg);
+    box-shadow: 0 12px 22px rgba(43,45,49,0.20); z-index: 1;
+  }
+  .seal-img {
+    position: relative; z-index: 2; max-width: 100%; max-height: 100%; object-fit: contain;
+    filter: drop-shadow(0 12px 22px rgba(43,45,49,0.26));
+  }
+  .hook-tape {
+    position: absolute; left: 216px; top: 603px; width: 112px; height: 24px;
+    background: rgba(214,192,160,0.92);
+    border-left: 2px dashed rgba(43,45,49,0.32); border-right: 2px dashed rgba(43,45,49,0.32);
+    transform: rotate(3deg); z-index: 29;
+  }
+  </style>
+
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;">
+    <defs>
+      <filter id="s1a-torn-paper" x="-5%" y="-10%" width="110%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.052" numOctaves="4" seed="7" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="6" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <div id="root" data-composition-id="scene-01a" data-start="0" data-duration="3.70" data-width="1080" data-height="1920">
+    <div id="s1a-hdr" class="clip hook-hdr" data-start="0" data-duration="3.70" data-track-index="1">
+      <div class="series-tag">DAY 03 &middot; HOME BUYING</div>
+      <div class="hook-strip-1"><div class="hook-strip-1-bg"></div><div class="hook-text-1">Before Any Home</div></div>
+      <div id="s1a-b2" class="hook-strip-2"><div class="hook-strip-2-bg"></div><div class="hook-text-2">Makes Our List.</div></div>
+    </div>
+    <div id="s1a-seal" class="clip seal-stage" data-start="0" data-duration="3.70" data-track-index="2">
+      <div class="seal-stage-bg"></div>
+      <div class="seal-terra-backing"></div>
+      <img id="s1a-img" class="seal-img" src="assets/cutouts/scene4_precision_seal.png" alt="Compass measurement and verified seal" />
+    </div>
+    <div id="s1a-gate" class="clip gate-card" data-start="0" data-duration="3.70" data-track-index="3">
+      <div id="s1a-num" class="gate-num">69</div>
+      <div class="gate-sub">QUALITY<br/>CHECKS</div>
+    </div>
+    <div id="s1a-tape" class="clip hook-tape" data-start="0" data-duration="3.70" data-track-index="4"></div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ defaults: { ease: "steps(3)", overwrite: "auto" }, paused: true });
+    tl.fromTo("#s1a-hdr", { y: -16 }, { y: 0, duration: 0.18 }, 0.00);
+    tl.fromTo("#s1a-gate", { y: -12, rotation: -3 }, { y: 0, rotation: -1.6, duration: 0.20 }, 0.00);
+    tl.fromTo("#s1a-tape", { y: -12 }, { y: 0, duration: 0.18 }, 0.00);
+    tl.fromTo("#s1a-seal", { x: -16, scale: 0.95 }, { x: 0, scale: 1, duration: 0.22 }, 0.00);
+    tl.to("#s1a-num", { scale: 1.09, transformOrigin: "center bottom", duration: 0.16, ease: "steps(3)" }, 1.42);
+    tl.to("#s1a-num", { scale: 1.00, duration: 0.16 }, 1.66);
+    tl.to("#s1a-img", { rotation: -1.4, duration: 0.55, ease: "steps(2)", repeat: 1, yoyo: true }, 0.45);
+    tl.to("#root > .clip", { y: -10, duration: 0.10, ease: "steps(2)" }, 3.58);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-01a"] = tl;
+    tl.seek(0);
+  </script>
+</template>

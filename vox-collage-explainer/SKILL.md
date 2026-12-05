@@ -90,7 +90,8 @@ For each image:
 
 1. Run `VOX make <project> --draft` first (timing + layout + brush cache + half-res preview) and **inspect `<project>/out/contact.jpg`**: check for overlaps, cut-off hands/tags, stray cutout background, and beat sync.
 2. Fix points/cues/pan/push in `storyboard.json` and run full `VOX make <project>`.
-3. **Run `VOX qc <project>`** to audit `scene.json` geometry/bounds/overlaps and measure WCAG 7AAA (`>= 7.0:1`) contrast across rendered `1080p` frames (`ERROR:` exits non-zero). Inspect specific frames with `VOX sheet <project> <frames…>`.
+    - Inspect **all 5 seam frames** around every scene cut (`review-seam-NN.jpg`) and full-resolution cutout PNGs before finalizing.
+3. **Run `VOX qc <project>`** (or `hyperframes check --at-transitions --no-cache` for HyperFrames builds) to audit geometry/bounds/overlaps, transition overshoot, safe zones, and WCAG contrast across rendered/sampled frames (`ERROR:` exits non-zero). Inspect specific frames with `VOX sheet <project> <frames…>` or `hyperframes snapshot --review`. During rapid fix iterations, validate via `check --at-transitions` + `snapshot --review` and run the final `.mp4` render once all checks pass (`0` errors, `0` layout/motion/craft/audio warnings).
 
 ### 8. Deliver
 
@@ -128,19 +129,27 @@ Follow these non-negotiable rules learned from production runs:
 8. **Keep global edits clean:** Prefer `storyboard.json` or prompt fixes for one-off tweaks. Only edit `engine/` for reusable bugs, and run `VOX setup` afterward to sync `~/.vox-collage-explainer/engine/`.
 9. **Platform Safe Areas (Hard `VOX qc` Error Gate):**
    - **16:9 (`1920×1080` YouTube / Desktop):** `safe = { left: 60, right: 60, top: 80, bottom: 120 }` → all text (`typed`, `tag`, `hand`, `clipping`, `num`) must stay inside `x ∈ [60, 1860]`, `y ∈ [80, 960]` to clear player bars and `vox-ank` captions.
-   - **9:16 (`1080×1920` Meta Ads / Instagram Reels / YouTube Shorts):** Set `"format": "9:16"` in `storyboard.json`; **Meta Ads Guardrail (`14%` top, `35%` bottom, `6%` sides)** → `safe = { left: 65, right: 140, top: 269, bottom: 672 }` (`x ∈ [65, 940]`, `y ∈ [269, 1248]`) to clear Meta Ads top/bottom UI, CTA overlays, and right-side Reels icons. When captions are enabled, `y ∈ [1182, 1248]` is reserved exclusively for `Captions`, and all beat text, clippings, and cutouts stay above `y ≤ 1165` so subtitles never overlap frame elements.
-   - `VOX qc` rejects any text crossing `safe` (both at `t=0` and after `Camera` `push`/`pan` at `t=1`) as an **`ERROR:`** (non-zero exit).
+   - **9:16 (`1080×1920` Meta Ads / Instagram Reels / TikTok / YouTube Shorts):** Set `"format": "9:16"` in `storyboard.json`; **Cross-Platform Safe Guardrail** → keep all text, chips, badges, and captions inside **`left >= 120px`, `right >= 285px`** (or `x ∈ [120, 795]`, accounting for animation `scale`/`x` overshoot at transition boundaries!) and `y ∈ [269, 1248]` (leaving persistent logo outside only when explicitly marked `data-layout-allow-safe-zone`). When captions are enabled, `y ∈ [1175, 1248]` is reserved exclusively for `Captions` (split wide 3-word caption phrases into 2-word chunks so no word spills into TikTok's right rail), and beat visuals stay above `y <= 1165` (`~135–175px` above captions, matched symmetrically below captions before bottom artwork/skyline).
+   - **Check animation transitions (`--at-transitions`):** Validate safe-zone clearance at both rest AND entrance/exit tween bounds (`scale`/`x` overshoot + exit slides must stay inside horizontal safe bounds).
 10. **Desktop & Mobile Minimum Font Sizes (Hard `VOX qc` Error Gate):**
    - **Titles / Headlines (`serif`):** `>= 48px` (`54–96px` typical; use Cormorant Garamond Bold 700, including `#FAFAFA` pill-backed `stat` numbers and `closer` cards instead of `Ransom` cutouts).
    - **Handwritten Notes (`hand`):** `>= 44px` (`48–64px` typical).
    - **Tags (`tag`):** `>= 24px`.
-   - **Labels / X-Axis / Source (`typed` `elite`):** `>= 24px` in `16:9` and `>= 26px` in `9:16` so text stays legible at phone size (`390px` wide). *(Newspaper `clipping` body copy is exempted as decorative archival texture.)*
-   - **`vox-ank` Captions:** `~38px` in `16:9`, `~44px` in `9:16`.
+   - **Labels / X-Axis / Source (`typed` `elite`):** `>= 24px` in `16:9` and `>= 26px` in `9:16` (`>= 28px` preferred) so text stays legible at phone size (`390px` wide). *(Newspaper `clipping` body copy is exempted as decorative archival texture.)*
+   - **`vox-ank` Captions:** `~38px` in `16:9`, `~41.5–44px` in `9:16`.
 11. **Chart Label Z-Order:** In `beat_chart`, always emit `tag` and `label` pills after all `brush` layers so morphed strokes never cross over pill text.
 12. **Arrow Routing & Obstacle Clearance (Hard `VOX qc` Error Gate):**
    - Never set `arrow_to` on an uncircled person/face point inside a cutout — arrows may only target **circled** elements (stopping at the outer rim), chart series points, or non-cutout targets.
    - Ensure chart `label` (`at`) and `clipping` boxes do not sit in the path of a `note` arrow.
    - `VOX qc` rejects any `_arrow` stroke that crosses non-source text/labels, crosses a `clipping`, targets an uncircled cutout interior, or slices across a cutout's head/face zone as an **`ERROR:`**.
+13. **13-Year-Old Plain English Copy:** Every visible headline, bucket chip, tag, and stamp must be understood immediately in one glance by a 13-year-old (`2–3` plain everyday words per chip, `0` corporate/technical jargon like `VENEER` / `VETTING` / `RESALE + RENT LIQUIDITY`, `0` redundant badge words already stated in the headline).
+14. **Harmonized Vertical Spacing Rhythm (Measure DOM Rects):** Never guess vertical alignment from CSS `top` alone (rotated cards, dashed outlines, multi-line hooks, and cutout transparent padding shift visual edges). Measure rendered bounding boxes and enforce balanced `9:16` rhythm across **Logo → Heading (`~40px`) → Hero Visual (`~45–55px`) → Chips (`~34–48px`) → Captions (`~135–175px`) → Skyline/Footer (`~135–150px`)** with zero top-bunching or large dead canyons.
+15. **Opaque Cut Seams & Physical Paper Transitions (No Blank / Ghost Frames):**
+   - Never fade a scene out to `opacity: 0` before a cut or start primary elements at `opacity: 0` on frame `0` — this creates dead blank parchment frames and washed-out ghost blobs on `review-seam-NN.jpg`.
+   - Open every scene at `opacity: 1` with punchy `steps(3)` transform snaps (`x`/`y`/`scale`), move backing slabs + tape + hero image together as one opaque unit (never flash bare pink/peach backing boxes), render pending checklist rows at muted `~0.30` opacity until highlighted (`1.0`), keep peel/reveal cutaways seated behind top layers before the top layer slides away, and never show a CTA shell with its action button (`Follow`) hidden.
+16. **Zero AI-Slop Cutout Parity & Audio Track Separation:**
+   - Reject flat/sterile CAD-like vectors next to textured ink engravings — normalize newsprint fiber grain, warm sepia-terracotta palette, hands/faces, and geometric integrity on every full-res cutout.
+   - Time every stamp slam, peel, tick, and click SFX (`sfx_slap`, `sfx_type`, `sfx_slide`, `sfx_marker`, `sfx_scribble`) cleanly to VO transcript word timestamps with non-overlapping clip durations (`duplicate_audio_track` = `0`).
 
 ## Good judgment calls
 

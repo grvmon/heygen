@@ -1,0 +1,139 @@
+<template>
+  <style>
+  @font-face {
+    font-family: 'Cormorant Garamond';
+    src: url('assets/brand-kit/bkit_c9b3d415b3/Cormorant-Garamond-700-font-1-woff2-abe816658119.woff2') format('woff2');
+    font-weight: 700; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: 'Josefin Sans';
+    src: url('assets/brand-kit/bkit_c9b3d415b3/Josefin-Sans-600-font-0-woff2-94970cbe38a0.woff2') format('woff2');
+    font-weight: 600; font-style: normal; font-display: swap;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  #root { width: 1080px; height: 1920px; position: relative; overflow: hidden; background: transparent; font-family: 'Josefin Sans', sans-serif; pointer-events: none; }
+  .chapter-hdr {
+    position: absolute; top: 322px; left: 132px; right: 180px; z-index: 28;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .chap-stamp {
+    width: 78px; height: 78px; background: #AE5032; color: #FFFFFF; border: 1.5px solid #2B2D31;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
+    font-variant-numeric: lining-nums; font-size: 46px; line-height: 1;
+    transform: rotate(-2.2deg); box-shadow: 0 8px 16px rgba(43,45,49,0.22);
+  }
+  .chap-titles { display: flex; flex-direction: column; align-items: flex-start; }
+  .chap-kicker {
+    position: relative; z-index: 3; background: #2B2D31; color: #FAFAFA;
+    font-size: 28px; font-weight: 600; letter-spacing: 3px;
+    padding: 6px 18px 4px; border-left: 4px solid #AE5032; margin-bottom: -4px; transform: rotate(0.4deg);
+  }
+  .chap-main-strip {
+    position: relative; display: inline-block; padding: 12px 28px 13px; transform: rotate(-0.5deg);
+    filter: drop-shadow(0 8px 16px rgba(43,45,49,0.18));
+  }
+  .chap-main-bg {
+    position: absolute; inset: 0; background-color: #FAFAFA;
+    background-image:
+      linear-gradient(to right, rgba(43,45,49,0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(43,45,49,0.06) 1px, transparent 1px);
+    background-size: 20px 20px; filter: url(#s4-torn-paper); z-index: 0;
+  }
+  .chap-main-tape {
+    position: absolute; top: -10px; right: 24px; width: 78px; height: 20px;
+    background: rgba(214,192,160,0.90);
+    border-left: 2px dashed rgba(43,45,49,0.30); border-right: 2px dashed rgba(43,45,49,0.30);
+    transform: rotate(4deg); z-index: 3;
+  }
+  .chap-main {
+    position: relative; z-index: 2;
+    font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
+    font-size: 62px; line-height: 1.0; color: #2B2D31; white-space: nowrap;
+  }
+  .dark-dossier {
+    position: absolute; left: 132px; top: 506px; width: 378px;
+    background: #2B2D31; color: #FFFFFF; border: 1.5px solid #AE5032;
+    box-shadow: 0 12px 24px rgba(43,45,49,0.24);
+    padding: 24px 20px 20px; z-index: 26;
+  }
+  .stat-row {
+    display: flex; align-items: baseline; gap: 14px;
+    border-bottom: 1.5px solid rgba(255,255,255,0.20); padding-bottom: 14px; margin-bottom: 14px;
+  }
+  .stat-num { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-variant-numeric: lining-nums; font-size: 82px; line-height: 0.92; color: #F5B89E; }
+  .stat-sub { font-size: 28px; font-weight: 600; letter-spacing: 2px; color: #FAFAFA; line-height: 1.15; }
+  .chk-row {
+    display: flex; align-items: center; gap: 12px; font-size: 28px; font-weight: 600; letter-spacing: 1px; color: #FAFAFA;
+    padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,0.12); opacity: 0.30;
+  }
+  .chk-row:last-child { border-bottom: none; }
+  .chk-tick {
+    width: 28px; height: 28px; background: #AE5032; color: #FFFFFF;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0;
+  }
+  .doc-stage {
+    position: absolute; left: 522px; top: 506px; width: 428px; height: 390px;
+    display: flex; align-items: center; justify-content: center; z-index: 25;
+  }
+  .doc-img { max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 12px 22px rgba(43,45,49,0.26)); }
+  .clean-seal {
+    position: absolute; right: 185px; top: 834px; z-index: 32;
+    background: #AE5032; color: #FFFFFF; border: 2px solid #2B2D31;
+    padding: 12px 26px 10px; font-size: 28px; font-weight: 600; letter-spacing: 2.5px;
+    box-shadow: 0 8px 16px rgba(43,45,49,0.24); transform: rotate(-5deg); opacity: 0;
+  }
+  </style>
+
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;">
+    <defs>
+      <filter id="s4-torn-paper" x="-5%" y="-10%" width="110%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.052" numOctaves="4" seed="29" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="6" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <div id="root" data-composition-id="scene-04" data-start="0" data-duration="5.72" data-width="1080" data-height="1920">
+    <div id="s4-hdr" class="clip chapter-hdr" data-start="0" data-duration="5.72" data-track-index="1">
+      <div class="chap-stamp">02</div>
+      <div class="chap-titles">
+        <div class="chap-kicker">BUCKET 2 OF 6</div>
+        <div class="chap-main-strip"><div class="chap-main-bg"></div><div class="chap-main-tape"></div><div class="chap-main">Project Approvals.</div></div>
+      </div>
+    </div>
+    <div id="s4-dossier" class="clip dark-dossier" data-start="0" data-duration="5.72" data-track-index="2">
+      <div class="stat-row">
+        <span class="stat-num">100%</span>
+        <span class="stat-sub">LEGAL<br/>&amp; CLEAR</span>
+      </div>
+      <div id="s4-r1" class="chk-row"><span class="chk-tick">&#10003;</span><span>RERA CHECK</span></div>
+      <div id="s4-r2" class="chk-row"><span class="chk-tick">&#10003;</span><span>TRUE OWNER</span></div>
+      <div id="s4-r3" class="chk-row"><span class="chk-tick">&#10003;</span><span>ALL PAPERWORK</span></div>
+    </div>
+    <div id="s4-doc" class="clip doc-stage" data-start="0" data-duration="5.72" data-track-index="3">
+      <img class="doc-img" src="assets/cutouts/day3_legal_approvals.png" alt="Property title deed, blueprint scroll, and embossed wax approval seal" />
+    </div>
+    <div id="s4-seal" class="clip clean-seal" data-layout-ignore data-start="0" data-duration="5.72" data-track-index="4">100% CLEAN</div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ defaults: { ease: "steps(3)", overwrite: "auto" }, paused: true });
+    tl.fromTo("#s4-hdr", { y: -14 }, { y: 0, duration: 0.18 }, 0.00);
+    tl.fromTo("#s4-dossier", { x: -20 }, { x: 0, duration: 0.20 }, 0.00);
+    tl.fromTo("#s4-doc", { x: 20, scale: 0.96 }, { x: 0, scale: 1, duration: 0.20 }, 0.00);
+    tl.to("#s4-r1", { opacity: 1, x: 4, duration: 0.12, ease: "steps(2)" }, 2.20);
+    tl.to("#s4-r1", { x: 0, duration: 0.08 }, 2.34);
+    tl.to("#s4-r2", { opacity: 1, x: 4, duration: 0.12, ease: "steps(2)" }, 2.85);
+    tl.to("#s4-r2", { x: 0, duration: 0.08 }, 2.99);
+    tl.to("#s4-r3", { opacity: 1, x: 4, duration: 0.12, ease: "steps(2)" }, 3.45);
+    tl.to("#s4-r3", { x: 0, duration: 0.08 }, 3.59);
+    tl.set("#s4-seal", { opacity: 1 }, 4.10);
+    tl.fromTo("#s4-seal", { scale: 1.38, rotation: -9 }, { scale: 1, rotation: -5, duration: 0.18, ease: "steps(4)" }, 4.10);
+    tl.to("#root > .clip", { y: -10, duration: 0.10, ease: "steps(2)" }, 5.60);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-04"] = tl;
+    tl.seek(0);
+  </script>
+</template>

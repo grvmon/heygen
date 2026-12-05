@@ -1,0 +1,125 @@
+<template>
+  <style>
+  @font-face {
+    font-family: 'Cormorant Garamond';
+    src: url('assets/brand-kit/bkit_c9b3d415b3/Cormorant-Garamond-700-font-1-woff2-abe816658119.woff2') format('woff2');
+    font-weight: 700; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: 'Josefin Sans';
+    src: url('assets/brand-kit/bkit_c9b3d415b3/Josefin-Sans-600-font-0-woff2-94970cbe38a0.woff2') format('woff2');
+    font-weight: 600; font-style: normal; font-display: swap;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  #root { width: 1080px; height: 1920px; position: relative; overflow: hidden; background: transparent; font-family: 'Josefin Sans', sans-serif; pointer-events: none; }
+  .hdr-wrap {
+    position: absolute; top: 322px; left: 132px; right: 180px; z-index: 28;
+    display: flex; flex-direction: column; align-items: flex-start;
+  }
+  .peel-kicker {
+    background: #2B2D31; color: #FAFAFA; font-size: 28px; font-weight: 600; letter-spacing: 3px;
+    padding: 7px 20px 5px; border-left: 4px solid #AE5032; margin-bottom: -4px; z-index: 3;
+  }
+  .peel-strip {
+    position: relative; display: inline-block; padding: 12px 28px 13px;
+    transform: rotate(-0.6deg); filter: drop-shadow(0 8px 16px rgba(43,45,49,0.18));
+  }
+  .peel-strip-bg {
+    position: absolute; inset: 0; background-color: #FAFAFA;
+    background-image:
+      linear-gradient(to right, rgba(43,45,49,0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(43,45,49,0.06) 1px, transparent 1px);
+    background-size: 20px 20px; filter: url(#s1b-torn-paper); z-index: 0;
+  }
+  .peel-title {
+    position: relative; z-index: 2;
+    font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
+    font-size: 62px; line-height: 1.0; color: #2B2D31; white-space: nowrap;
+  }
+  .stage-backing {
+    position: absolute; left: 160px; top: 524px; width: 660px; height: 470px;
+    transform: rotate(-1.5deg); filter: drop-shadow(0 12px 22px rgba(43,45,49,0.20)); z-index: 20;
+  }
+  .stage-backing-fill { position: absolute; inset: 0; background: #AE5032; filter: url(#s1b-torn-edge); }
+  .layer-card {
+    position: absolute; left: 138px; top: 506px; width: 676px; height: 486px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .card-veneer { z-index: 25; transform: rotate(1.1deg); }
+  .card-core { left: 166px; width: 646px; z-index: 23; transform: rotate(-0.6deg); opacity: 0; }
+  .layer-img {
+    position: relative; z-index: 1; max-width: 100%; max-height: 100%; object-fit: contain;
+    filter: drop-shadow(0 12px 22px rgba(43,45,49,0.28));
+  }
+  .stage-tape {
+    position: absolute; left: 424px; top: 494px; width: 118px; height: 26px;
+    background: rgba(214,192,160,0.92);
+    border-left: 2px dashed rgba(43,45,49,0.32); border-right: 2px dashed rgba(43,45,49,0.32);
+    transform: rotate(-2.5deg); z-index: 30;
+  }
+  .sample-badge {
+    position: absolute; right: 54px; bottom: -16px; z-index: 10;
+    background: #FAF6EE; color: #2B2D31; border: 2px solid #2B2D31;
+    padding: 11px 24px 9px; font-size: 28px; font-weight: 600; letter-spacing: 2.5px;
+    box-shadow: 0 10px 18px rgba(43,45,49,0.22); transform: rotate(-2.2deg);
+  }
+  .reveal-badge {
+    position: absolute; right: 325px; top: 959px; z-index: 32;
+    background: #2B2D31; color: #F5B89E; border: 2px solid #AE5032;
+    padding: 12px 26px 10px; font-size: 28px; font-weight: 600; letter-spacing: 2.5px;
+    box-shadow: 0 10px 18px rgba(43,45,49,0.24); transform: rotate(-3deg); opacity: 0;
+  }
+  </style>
+
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;">
+    <defs>
+      <filter id="s1b-torn-paper" x="-5%" y="-10%" width="110%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.052" numOctaves="4" seed="11" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="6" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <filter id="s1b-torn-edge" x="-6%" y="-10%" width="112%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.044" numOctaves="4" seed="19" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="9" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <div id="root" data-composition-id="scene-01b" data-start="0" data-duration="4.95" data-width="1080" data-height="1920">
+    <div id="s1b-hdr" class="clip hdr-wrap" data-start="0" data-duration="4.95" data-track-index="1">
+      <div class="peel-kicker">LOOKS VS REALITY</div>
+      <div class="peel-strip"><div class="peel-strip-bg"></div><div class="peel-title">Check Underneath.</div></div>
+    </div>
+    <div id="s1b-bg" class="clip stage-backing" data-start="0" data-duration="4.95" data-track-index="2">
+      <div class="stage-backing-fill"></div>
+    </div>
+    <div id="s1b-veneer" class="clip layer-card card-veneer" data-layout-allow-overflow data-start="0" data-duration="4.95" data-track-index="3">
+      <img class="layer-img" src="assets/cutouts/scene3_couple_interior.png" alt="Polished sample flat living room" />
+      <div class="sample-badge" data-layout-allow-occlusion>SAMPLE FLAT</div>
+    </div>
+    <div id="s1b-core" class="clip layer-card card-core" data-start="0" data-duration="4.95" data-track-index="4">
+      <img id="s1b-core-img" class="layer-img" src="assets/cutouts/day3_underneath_cutaway.png" alt="Wall peeling back to show rebar and pipes" />
+    </div>
+    <div id="s1b-tape" class="clip stage-tape" data-start="0" data-duration="4.95" data-track-index="5"></div>
+    <div id="s1b-badge" class="clip reveal-badge" data-start="0" data-duration="4.95" data-track-index="6">REAL STRUCTURE</div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ defaults: { ease: "steps(3)", overwrite: "auto" }, paused: true });
+    tl.fromTo("#s1b-hdr", { y: -14 }, { y: 0, duration: 0.18 }, 0.00);
+    tl.fromTo("#s1b-bg", { scale: 0.96 }, { scale: 1, duration: 0.18 }, 0.00);
+    tl.fromTo("#s1b-veneer", { x: -24, scale: 0.96 }, { x: 0, scale: 1, duration: 0.20 }, 0.00);
+    tl.fromTo("#s1b-tape", { y: -12 }, { y: 0, duration: 0.18 }, 0.00);
+    // Keep cutaway ready behind veneer, then physically peel glossy sample flat away
+    tl.set("#s1b-core", { opacity: 1, scale: 0.97 }, 2.35);
+    tl.to("#s1b-veneer", { x: -220, y: 80, rotation: -14, duration: 0.24, ease: "steps(4)" }, 2.42);
+    tl.set("#s1b-veneer", { opacity: 0 }, 2.66);
+    tl.to("#s1b-core", { scale: 1, duration: 0.18, ease: "steps(3)" }, 2.52);
+    tl.set("#s1b-badge", { opacity: 1 }, 2.85);
+    tl.fromTo("#s1b-badge", { scale: 1.18, rotation: -8 }, { scale: 1, rotation: -3, duration: 0.20, ease: "steps(4)" }, 2.85);
+    tl.to("#root > .clip", { x: -12, duration: 0.10, ease: "steps(2)" }, 4.83);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-01b"] = tl;
+    tl.seek(0);
+  </script>
+</template>

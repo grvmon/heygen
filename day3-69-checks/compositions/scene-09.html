@@ -1,0 +1,89 @@
+<template>
+  <style>
+  @font-face {
+    font-family: 'Cormorant Garamond';
+    src: url('assets/brand-kit/bkit_c9b3d415b3/Cormorant-Garamond-700-font-1-woff2-abe816658119.woff2') format('woff2');
+    font-weight: 700; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: 'Josefin Sans';
+    src: url('assets/brand-kit/bkit_c9b3d415b3/Josefin-Sans-600-font-0-woff2-94970cbe38a0.woff2') format('woff2');
+    font-weight: 600; font-style: normal; font-display: swap;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  #root { width: 1080px; height: 1920px; position: relative; overflow: hidden; background: transparent; font-family: 'Josefin Sans', sans-serif; pointer-events: none; }
+  .veto-card {
+    position: absolute; left: 152px; right: 188px; top: 495px; height: 420px; z-index: 24;
+    display: flex; flex-direction: column; justify-content: flex-start; align-items: center;
+    padding: 58px 36px 40px; transform: rotate(-1.2deg);
+    filter: drop-shadow(0 14px 26px rgba(43,45,49,0.22));
+  }
+  .veto-bg {
+    position: absolute; inset: 0; background-color: #FAFAFA;
+    background-image:
+      linear-gradient(to right, rgba(43,45,49,0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(43,45,49,0.06) 1px, transparent 1px);
+    background-size: 22px 22px; filter: url(#s9-torn-paper); z-index: 0;
+  }
+  .veto-kicker {
+    position: relative; z-index: 2; font-size: 28px; font-weight: 600; letter-spacing: 3px;
+    color: #2B2D31; margin-bottom: 18px;
+  }
+  .veto-headline {
+    position: relative; z-index: 2; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
+    font-size: 76px; line-height: 1.05; color: #2B2D31; text-align: center;
+  }
+  .veto-tape {
+    position: absolute; top: -13px; left: 50%; margin-left: -60px; width: 120px; height: 26px;
+    background: rgba(214,192,160,0.92);
+    border-left: 2px dashed rgba(43,45,49,0.32); border-right: 2px dashed rgba(43,45,49,0.32);
+    transform: rotate(2.4deg); z-index: 5;
+  }
+  .veto-slash {
+    position: absolute; left: 205px; right: 240px; top: 645px; height: 8px;
+    background: #AE5032; z-index: 27; transform: rotate(-3deg) scaleX(0); transform-origin: left center;
+    box-shadow: 0 4px 10px rgba(43,45,49,0.22);
+  }
+  .veto-stamp {
+    position: absolute; left: 228px; right: 258px; top: 775px; z-index: 32;
+    background: #AE5032; color: #FFFFFF; border: 4px solid #2B2D31;
+    padding: 22px 32px 18px; text-align: center;
+    font-size: 54px; font-weight: 600; letter-spacing: 5px;
+    box-shadow: 0 16px 32px rgba(43,45,49,0.34); transform: rotate(-4deg); opacity: 0;
+  }
+  </style>
+
+  <svg width="0" height="0" style="position:absolute;pointer-events:none;">
+    <defs>
+      <filter id="s9-torn-paper" x="-5%" y="-10%" width="110%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.052" numOctaves="4" seed="73" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="7" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <div id="root" data-composition-id="scene-09" data-start="0" data-duration="2.20" data-width="1080" data-height="1920">
+    <div id="s9-card" class="clip veto-card" data-start="0" data-duration="2.20" data-track-index="1">
+      <div class="veto-bg"></div>
+      <div class="veto-tape"></div>
+      <div class="veto-kicker" data-layout-allow-occlusion>IF EVEN 1 FAILS</div>
+      <div class="veto-headline" data-layout-allow-occlusion>This Project</div>
+    </div>
+    <div id="s9-slash" class="clip veto-slash" data-start="0" data-duration="2.20" data-track-index="2"></div>
+    <div id="s9-stamp" class="clip veto-stamp" data-layout-ignore data-start="0" data-duration="2.20" data-track-index="3">OFF OUR LIST</div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ defaults: { ease: "steps(3)", overwrite: "auto" }, paused: true });
+    tl.fromTo("#s9-card", { scale: 0.95 }, { scale: 1, duration: 0.16 }, 0.00);
+    tl.to("#s9-slash", { scaleX: 1, duration: 0.22, ease: "steps(4)" }, 0.18);
+    // Slam OFF OUR LIST on exact spoken beat ("it's off our list." 45.90s -> local 1.05s)
+    tl.set("#s9-stamp", { opacity: 1 }, 1.05);
+    tl.fromTo("#s9-stamp", { scale: 1.45, rotation: -12 }, { scale: 1, rotation: -5, duration: 0.18, ease: "steps(4)" }, 1.05);
+    tl.to("#root > .clip", { y: -10, duration: 0.10, ease: "steps(2)" }, 2.08);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-09"] = tl;
+    tl.seek(0);
+  </script>
+</template>
