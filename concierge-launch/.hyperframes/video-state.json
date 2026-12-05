@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "03c6cfb1-0ead-4797-9ac2-992bc4fc1dc0",
-  "currentRevision": "0441b06c-42e3-412e-91da-9fbbad4c6063",
+  "currentRevision": "e7d6477f-14f3-4258-aeba-43f173eb8b15",
   "pendingChanges": false,
   "files": {
     "assets/brand-kit/bkit_c9b3d415b3/Cormorant-Garamond-400-font-1-woff2-abe816658119.woff2": {
@@ -173,8 +173,8 @@
       "content": "/Users/gauravmongia/.cache/hyperframes/history/03c6cfb1-0ead-4797-9ac2-992bc4fc1dc0/blobs/3f/3fe04d18e83db9b50b7a8a4c1a908853d15e355f4f36151e55491835d2df79a1"
     },
     "compositions/scene-06.html": {
-      "hash": "a4807eb5859408ffca4c4818884832e6b65f22584dd25b06b970825d6b5867f7",
-      "content": "/Users/gauravmongia/.cache/hyperframes/history/03c6cfb1-0ead-4797-9ac2-992bc4fc1dc0/blobs/a4/a4807eb5859408ffca4c4818884832e6b65f22584dd25b06b970825d6b5867f7"
+      "hash": "39f303435aa58899461269bb9fac3a3b9bf50804d5760e105fb248813f4de34c",
+      "content": "/Users/gauravmongia/.cache/hyperframes/history/03c6cfb1-0ead-4797-9ac2-992bc4fc1dc0/blobs/39/39f303435aa58899461269bb9fac3a3b9bf50804d5760e105fb248813f4de34c"
     },
     "compositions/scene-07.html": {
       "hash": "f76425d370b4c88f13c57b01f9843cb9a96ad12668ea862cb6294a100ad4c450",
@@ -1237,6 +1237,21 @@
           "after": "/Users/gauravmongia/.cache/hyperframes/history/03c6cfb1-0ead-4797-9ac2-992bc4fc1dc0/blobs/72/72d1396cb018ee9d1e112c8cbf39bca84d7d6f68639bfc8ba8faabe8913ac7f1"
         }
       }
+    },
+    "e7d6477f-14f3-4258-aeba-43f173eb8b15": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796451828145,
+      "endedAt": 1796451830149,
+      "files": {
+        "compositions/scene-06.html": {
+          "before": "/Users/gauravmongia/.cache/hyperframes/history/03c6cfb1-0ead-4797-9ac2-992bc4fc1dc0/blobs/a4/a4807eb5859408ffca4c4818884832e6b65f22584dd25b06b970825d6b5867f7",
+          "after": "/Users/gauravmongia/.cache/hyperframes/history/03c6cfb1-0ead-4797-9ac2-992bc4fc1dc0/blobs/39/39f303435aa58899461269bb9fac3a3b9bf50804d5760e105fb248813f4de34c"
+        }
+      }
     }
   },
   "checks": {
@@ -1290,15 +1305,15 @@
   },
   "renders": {
     "latest": {
-      "id": "5604e041-0538-44fd-95be-09445d78311d",
-      "completedAt": 1796422907979,
-      "output": "/Users/gauravmongia/Desktop/Instagram Series/concierge-launch/renders/concierge-launch_2026-12-05_03-50-43.mp4",
+      "id": "1defb422-d580-4f75-9e15-7c6948160f7e",
+      "completedAt": 1796451895217,
+      "output": "/Users/gauravmongia/Desktop/Instagram Series/concierge-launch/renders/concierge-launch_2026-12-05_11-53-49.mp4",
       "status": "completed",
-      "revision": "0441b06c-42e3-412e-91da-9fbbad4c6063"
+      "revision": "e7d6477f-14f3-4258-aeba-43f173eb8b15"
     },
     "retainedRevisions": [
-      "0441b06c-42e3-412e-91da-9fbbad4c6063",
-      "c18941f7-cec8-4287-a57b-de62106cdb85"
+      "e7d6477f-14f3-4258-aeba-43f173eb8b15",
+      "0441b06c-42e3-412e-91da-9fbbad4c6063"
     ]
   },
   "pendingArtifactCleanup": []
