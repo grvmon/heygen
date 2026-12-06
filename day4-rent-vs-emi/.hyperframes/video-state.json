@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "51661189-6bf6-4271-a323-a10b27b03a04",
-  "currentRevision": "de2194c7-89ac-429f-a705-476448e20d2e",
+  "currentRevision": "620bd860-c5eb-4135-9e4d-4fea2fafe7e2",
   "pendingChanges": false,
   "files": {
     "assets/brand-kit/bkit_c9b3d415b3/Cormorant-Garamond-400-font-1-woff2-abe816658119.woff2": {
@@ -209,8 +209,8 @@
       "content": "/Users/preetimishra/.cache/hyperframes/history/51661189-6bf6-4271-a323-a10b27b03a04/blobs/35/35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7"
     },
     "index.html": {
-      "hash": "7fa8e0a447d6eee53364d55f8f4c9d59b9f74387f0400a87bcc86795de4b5c75",
-      "content": "/Users/preetimishra/.cache/hyperframes/history/51661189-6bf6-4271-a323-a10b27b03a04/blobs/7f/7fa8e0a447d6eee53364d55f8f4c9d59b9f74387f0400a87bcc86795de4b5c75"
+      "hash": "877e7b1e188ba94199af5c9c2dbbb7bf0656773709e017a750f3dd38f7789961",
+      "content": "/Users/preetimishra/.cache/hyperframes/history/51661189-6bf6-4271-a323-a10b27b03a04/blobs/87/877e7b1e188ba94199af5c9c2dbbb7bf0656773709e017a750f3dd38f7789961"
     },
     "package.json": {
       "hash": "8880638ac075b6614fd45dd6498f5c74902e15507da994d26692fcc19d5a4818",
@@ -464,12 +464,42 @@
           "after": "/Users/preetimishra/.cache/hyperframes/history/51661189-6bf6-4271-a323-a10b27b03a04/blobs/7f/7fa8e0a447d6eee53364d55f8f4c9d59b9f74387f0400a87bcc86795de4b5c75"
         }
       }
+    },
+    "647fa02e-59ea-4ec7-8dbf-773bdf379042": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796501715156,
+      "endedAt": 1796501715162,
+      "files": {
+        "index.html": {
+          "before": "/Users/preetimishra/.cache/hyperframes/history/51661189-6bf6-4271-a323-a10b27b03a04/blobs/7f/7fa8e0a447d6eee53364d55f8f4c9d59b9f74387f0400a87bcc86795de4b5c75",
+          "after": "/Users/preetimishra/.cache/hyperframes/history/51661189-6bf6-4271-a323-a10b27b03a04/blobs/26/263915f2207d9f92fbba629e2adb0b83d8d2c864ad242cc4c6e4c4b1ea98b23c"
+        }
+      }
+    },
+    "620bd860-c5eb-4135-9e4d-4fea2fafe7e2": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796501921296,
+      "endedAt": 1796501921298,
+      "files": {
+        "index.html": {
+          "before": "/Users/preetimishra/.cache/hyperframes/history/51661189-6bf6-4271-a323-a10b27b03a04/blobs/26/263915f2207d9f92fbba629e2adb0b83d8d2c864ad242cc4c6e4c4b1ea98b23c",
+          "after": "/Users/preetimishra/.cache/hyperframes/history/51661189-6bf6-4271-a323-a10b27b03a04/blobs/87/877e7b1e188ba94199af5c9c2dbbb7bf0656773709e017a750f3dd38f7789961"
+        }
+      }
     }
   },
   "checks": {
     "latest": {
-      "revision": "de2194c7-89ac-429f-a705-476448e20d2e",
-      "id": "4c69f639-6982-4bc0-92fe-6fac6219ad1a"
+      "revision": "620bd860-c5eb-4135-9e4d-4fea2fafe7e2",
+      "id": "dca348a1-051e-4d30-9e2c-b7580c59a412"
     },
     "revisions": {
       "40f3516e-1efe-4451-95f3-e2c576477569": [
@@ -657,6 +687,81 @@
           "contentHash": "d5844970de7d7bd6a115c3c02532771a250a0410255e48d4c13d93d837069af3",
           "revision": "de2194c7-89ac-429f-a705-476448e20d2e",
           "inputFingerprint": "a80f416fa5b6ac949a0fa72639e8460423f51a3962c501ef34214afe8fbfc580",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "647fa02e-59ea-4ec7-8dbf-773bdf379042": [
+        {
+          "id": "68ad53a2-d2f7-41d1-88d7-57b11a67189b",
+          "scope": "project",
+          "metadata": {
+            "ok": false,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": true,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": false,
+              "contrast": true,
+              "craft": true,
+              "strict": true,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796501859642,
+          "contentHash": "4c6f3722cf337acfdbe797e0d5df22f34ca90c1861004a89c4fe3139edefb9eb",
+          "revision": "647fa02e-59ea-4ec7-8dbf-773bdf379042",
+          "inputFingerprint": "e9c738474d93509cfa71b54b282cb875f5338d5b3c6f94da92a71a565e23e257",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "7505f80f-0cd7-4126-8426-da41c03be378"
+        }
+      ],
+      "620bd860-c5eb-4135-9e4d-4fea2fafe7e2": [
+        {
+          "id": "dca348a1-051e-4d30-9e2c-b7580c59a412",
+          "scope": "project",
+          "report": "/Users/preetimishra/Desktop/VOX Videos/day4-rent-vs-emi/.hyperframes/artifacts/checks/dca348a1-051e-4d30-9e2c-b7580c59a412.json",
+          "metadata": {
+            "ok": false,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": true,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": false,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796509179291,
+          "contentHash": "717ff2a1c7ad8f193e94c18653cc5581a05ad052f42fe41f215705059b76a849",
+          "revision": "620bd860-c5eb-4135-9e4d-4fea2fafe7e2",
+          "inputFingerprint": "13561046c4bb519bab3057128b69362ee422a24fd40a24c01591183051e2f4ff",
           "inputScope": "local-project-files",
           "attribution": "recorded-revision"
         }
@@ -1719,13 +1824,14 @@
   },
   "renders": {
     "latest": {
-      "id": "802c0014-e921-4e59-b077-f1c0a218d4b9",
-      "completedAt": 1796501081671,
+      "id": "7505f80f-0cd7-4126-8426-da41c03be378",
+      "completedAt": 1796540620998,
       "output": "/Users/preetimishra/Desktop/VOX Videos/day4_rent_vs_emi.mp4",
       "status": "completed",
-      "revision": "de2194c7-89ac-429f-a705-476448e20d2e"
+      "revision": "620bd860-c5eb-4135-9e4d-4fea2fafe7e2"
     },
     "retainedRevisions": [
+      "620bd860-c5eb-4135-9e4d-4fea2fafe7e2",
       "de2194c7-89ac-429f-a705-476448e20d2e"
     ]
   },
