@@ -65,21 +65,37 @@
       </defs>
     </svg>
     <img class="scene-bg" src="../assets/bgs/bg_06_noir_window.png">
-    <div class="stage" style="top:330px;height:780px;">
+    <div class="stage" style="top:340px;height:760px;">
       <div class="v2-kicker" style="background:#8F361C;border-color:#FFFFFF;">FAST-FORWARD</div>
-      <div style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:94px;line-height:1.0;color:#FFFFFF;margin-bottom:44px;">10 Years<br>Later</div>
-      <div style="position:relative;width:656px;height:80px;">
+      <div style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:94px;line-height:0.98;color:#FFFFFF;margin-bottom:36px;">10 Years<br>Later</div>
+      <div style="position:relative;width:656px;height:96px;margin-bottom:36px;">
         <div style="position:absolute;top:16px;left:0;width:656px;height:4px;background:rgba(255,255,255,0.28);"></div>
         <div id="s6-bar" style="position:absolute;top:15px;left:0;width:40px;height:6px;background:#FFFFFF;"></div>
-        <div style="position:absolute;top:36px;left:0;font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:28px;color:#FFFFFF;">Year 1</div>
-        <div style="position:absolute;top:36px;left:285px;font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:28px;color:#FFFFFF;">Year 5</div>
-        <div style="position:absolute;top:36px;right:0;font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:28px;color:#FFFFFF;">Year 10</div>
+        <div style="position:absolute;top:8px;left:0;width:20px;height:20px;border-radius:50%;background:#FFFFFF;border:3px solid #8F361C;"></div>
+        <div id="s6-n5" style="position:absolute;top:8px;left:318px;width:20px;height:20px;border-radius:50%;background:#252321;border:3px solid #FFFFFF;"></div>
+        <div id="s6-n10" style="position:absolute;top:8px;right:0;width:22px;height:22px;border-radius:50%;background:#252321;border:3px solid #FFFFFF;"></div>
+        <div style="position:absolute;top:44px;left:0;font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:28px;color:#FFFFFF;">Year 1</div>
+        <div style="position:absolute;top:44px;left:285px;font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:28px;color:#FFFFFF;">Year 5</div>
+        <div style="position:absolute;top:44px;right:0;font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:28px;color:#FFFFFF;">Year 10</div>
+      </div>
+      <div style="display:flex;gap:18px;width:656px;">
+        <div id="s6-c1" style="flex:1;background:rgba(255,255,255,0.08);border:1.5px solid rgba(255,255,255,0.35);padding:20px 22px;">
+          <div style="font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:28px;color:#FFFFFF;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;">Renting</div>
+          <div style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:38px;color:#FFFFFF;line-height:1.15;">120 Cheques</div>
+        </div>
+        <div id="s6-c2" style="flex:1;background:#8F361C;border:1.5px solid #FFFFFF;padding:20px 22px;">
+          <div style="font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:28px;color:#FFFFFF;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;">Buying</div>
+          <div style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:38px;color:#FFFFFF;line-height:1.15;">120 EMIs</div>
+        </div>
       </div>
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ defaults: { ease: "steps(4)", overwrite: "auto" }, paused: true });
     tl.to("#s6-bar", { width: 656, duration: 1.50, ease: "power2.out" }, 0.15);
+    tl.to("#s6-n5", { backgroundColor: "#8F361C", scale: 1.15, duration: 0.16 }, 0.85);
+    tl.to("#s6-n10", { backgroundColor: "#8F361C", scale: 1.2, duration: 0.18 }, 1.55);
+    tl.fromTo(["#s6-c1", "#s6-c2"], { y: 10 }, { y: 0, duration: 0.24, stagger: 0.12 }, 0.45);
     window.__timelines = window.__timelines || {};
     window.__timelines["scene-06"] = tl;
     tl.seek(0);
