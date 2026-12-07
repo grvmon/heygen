@@ -52,7 +52,7 @@
     font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 28px;
     color: #2B2D31; letter-spacing: 0.6px;
   }
-  .cutout-shadow { filter: drop-shadow(0 14px 24px rgba(43,45,49,0.24)); }
+  .cutout-shadow { filter: drop-shadow(0 22px 32px rgba(43,45,49,0.34)) drop-shadow(0 6px 10px rgba(143,54,28,0.16)); transform-style: preserve-3d; will-change: transform; }
 </style></head>
 <body>
   <div id="root" data-composition-id="scene-05" data-start="0" data-duration="3.20" data-width="1080" data-height="1920">
@@ -71,8 +71,8 @@
         <div class="v2-box-bg"></div>
         <span>+&#8377;43,000 <span style="font-size:32px;font-family:'Josefin Sans',sans-serif;">/mo</span></span>
       </div>
-      <div id="s5-art" style="width:656px;height:490px;display:flex;justify-content:center;align-items:center;margin-top:10px;">
-        <img src="../assets/cutouts/day4_new_monthly_gap_scale.png" class="cutout-shadow" style="max-width:600px;max-height:470px;object-fit:contain;">
+      <div id="s5-art" style="width:656px;height:490px;display:flex;justify-content:center;align-items:center;margin-top:10px;perspective:900px;transform-style:preserve-3d;">
+        <img id="s5-cutout" src="../assets/cutouts/day4_new_monthly_gap_scale.png" class="cutout-shadow" style="max-width:600px;max-height:470px;object-fit:contain;">
       </div>
       <div style="display:flex;justify-content:space-between;padding:0 30px;margin-top:14px;">
         <span style="background:#FAFAFA;border:1.5px solid #2B2D31;padding:8px 18px;" class="sub-line">Rent: &#8377;55k</span>
@@ -83,6 +83,7 @@
   <script>
     const tl = gsap.timeline({ defaults: { ease: "steps(4)", overwrite: "auto" }, paused: true });
     tl.fromTo("#s5-art", { y: 12 }, { y: 0, duration: 0.22 }, 0.00);
+    tl.fromTo("#s5-cutout", { rotateY: -6, rotateZ: -1.5, y: 6 }, { rotateY: 6, rotateZ: 1.5, y: -9, duration: 1.0, ease: "sine.inOut", yoyo: true, repeat: 2 }, 0.08);
     window.__timelines = window.__timelines || {};
     window.__timelines["scene-05"] = tl;
     tl.seek(0);

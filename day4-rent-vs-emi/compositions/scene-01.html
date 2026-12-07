@@ -52,7 +52,7 @@
     font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 28px;
     color: #2B2D31; letter-spacing: 0.6px;
   }
-  .cutout-shadow { filter: drop-shadow(0 14px 24px rgba(43,45,49,0.24)); }
+  .cutout-shadow { filter: drop-shadow(0 22px 32px rgba(43,45,49,0.34)) drop-shadow(0 6px 10px rgba(143,54,28,0.16)); transform-style: preserve-3d; will-change: transform; }
 </style></head>
 <body>
   <div id="root" data-composition-id="scene-01" data-start="0" data-duration="5.93" data-width="1080" data-height="1920">
@@ -75,8 +75,8 @@
         <div class="v2-box-bg"></div>
         <span>EVERY SINGLE MONTH</span>
       </div>
-      <div id="s1-art" style="width:656px;height:500px;display:flex;justify-content:center;align-items:center;margin-top:8px;">
-        <img src="../assets/cutouts/day4_corridor_rental.png" class="cutout-shadow" style="max-width:590px;max-height:490px;object-fit:contain;">
+      <div id="s1-art" style="width:656px;height:500px;display:flex;justify-content:center;align-items:center;margin-top:8px;perspective:900px;transform-style:preserve-3d;">
+        <img id="s1-cutout" src="../assets/cutouts/day4_corridor_rental.png" class="cutout-shadow" style="max-width:590px;max-height:490px;object-fit:contain;">
       </div>
       <div style="display:flex;gap:18px;margin-top:16px;">
         <div id="s1-wf" style="border:2px solid #2B2D31;background:#FAFAFA;padding:10px 26px;font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:28px;color:#2B2D31;">Whitefield</div>
@@ -93,6 +93,7 @@
       onUpdate: () => { numEl.textContent = Math.round(cnt.v).toLocaleString("en-IN"); }
     }, 0.00);
     tl.fromTo("#s1-art", { y: 12 }, { y: 0, duration: 0.25 }, 0.00);
+    tl.fromTo("#s1-cutout", { rotateY: -7, rotateX: 3, y: 8 }, { rotateY: 7, rotateX: -3, y: -10, duration: 1.45, ease: "sine.inOut", yoyo: true, repeat: 3 }, 0.10);
     tl.to("#s1-pulse", { scale: 1.04, transformOrigin: "left center", duration: 0.20 }, 2.48);
     tl.to("#s1-wf", { backgroundColor: "#8F361C", borderColor: "#8F361C", color: "#FFFFFF", duration: 0.16 }, 4.35);
     tl.to("#s1-sj", { backgroundColor: "#8F361C", borderColor: "#8F361C", color: "#FFFFFF", duration: 0.16 }, 5.15);

@@ -52,7 +52,7 @@
     font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 28px;
     color: #2B2D31; letter-spacing: 0.6px;
   }
-  .cutout-shadow { filter: drop-shadow(0 14px 24px rgba(43,45,49,0.24)); }
+  .cutout-shadow { filter: drop-shadow(0 22px 32px rgba(43,45,49,0.34)) drop-shadow(0 6px 10px rgba(143,54,28,0.16)); transform-style: preserve-3d; will-change: transform; }
 </style></head>
 <body>
   <div id="root" data-composition-id="scene-03" data-start="0" data-duration="3.65" data-width="1080" data-height="1920">
@@ -68,8 +68,8 @@
     <div class="stage">
       <div class="v2-kicker">SAME LIFESTYLE &middot; BUY</div>
       <div class="v2-box v2-grid" style="font-size:66px;margin-bottom:20px;"><div class="v2-box-bg"></div><span>&#8377;1.5 Crore Home</span></div>
-      <div id="s3-art" style="width:656px;height:550px;display:flex;justify-content:center;align-items:center;">
-        <img src="../assets/cutouts/day4_new_bengaluru_home.png" class="cutout-shadow" style="max-width:590px;max-height:540px;object-fit:contain;">
+      <div id="s3-art" style="width:656px;height:550px;display:flex;justify-content:center;align-items:center;perspective:900px;transform-style:preserve-3d;">
+        <img id="s3-cutout" src="../assets/cutouts/day4_new_bengaluru_home.png" class="cutout-shadow" style="max-width:590px;max-height:540px;object-fit:contain;">
       </div>
       <div style="margin-top:18px;background:#FAFAFA;border-left:5px solid #8F361C;padding:10px 20px;align-self:flex-start;">
         <span class="sub-line">Whitefield or Sarjapur home</span>
@@ -79,6 +79,7 @@
   <script>
     const tl = gsap.timeline({ defaults: { ease: "steps(4)", overwrite: "auto" }, paused: true });
     tl.fromTo("#s3-art", { x: 18 }, { x: 0, duration: 0.24 }, 0.00);
+    tl.fromTo("#s3-cutout", { rotateY: 6, rotateX: -2, y: 6 }, { rotateY: -6, rotateX: 3, y: -10, duration: 1.15, ease: "sine.inOut", yoyo: true, repeat: 2 }, 0.10);
     window.__timelines = window.__timelines || {};
     window.__timelines["scene-03"] = tl;
     tl.seek(0);

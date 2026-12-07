@@ -52,7 +52,7 @@
     font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 28px;
     color: #2B2D31; letter-spacing: 0.6px;
   }
-  .cutout-shadow { filter: drop-shadow(0 14px 24px rgba(43,45,49,0.24)); }
+  .cutout-shadow { filter: drop-shadow(0 22px 32px rgba(43,45,49,0.34)) drop-shadow(0 6px 10px rgba(143,54,28,0.16)); transform-style: preserve-3d; will-change: transform; }
 </style></head>
 <body>
   <div id="root" data-composition-id="scene-09" data-start="0" data-duration="3.82" data-width="1080" data-height="1920">
@@ -69,8 +69,8 @@
       <div class="v2-kicker">EVERY PAYMENT COUNTS</div>
       <div class="v2-box v2-grid" style="margin-bottom:10px;"><div class="v2-box-bg"></div><span>Closer to Owning</span></div>
       <div class="v2-box v2-copper" style="margin-bottom:20px;"><div class="v2-box-bg"></div><span>Your Home</span></div>
-      <div id="s9-art" style="width:656px;height:450px;display:flex;justify-content:center;align-items:center;">
-        <img src="../assets/cutouts/day4_new_ownership_key.png" class="cutout-shadow" style="max-width:540px;max-height:440px;object-fit:contain;">
+      <div id="s9-art" style="width:656px;height:450px;display:flex;justify-content:center;align-items:center;perspective:900px;transform-style:preserve-3d;">
+        <img id="s9-cutout" src="../assets/cutouts/day4_new_ownership_key.png" class="cutout-shadow" style="max-width:540px;max-height:440px;object-fit:contain;">
       </div>
       <div style="margin-top:18px;">
         <div style="width:656px;height:7px;background:rgba(43,45,49,0.22);position:relative;">
@@ -86,6 +86,7 @@
   <script>
     const tl = gsap.timeline({ defaults: { ease: "steps(4)", overwrite: "auto" }, paused: true });
     tl.fromTo("#s9-art", { scale: 0.96 }, { scale: 1.0, duration: 0.25 }, 0.00);
+    tl.fromTo("#s9-cutout", { rotateY: -7, rotateX: 3, y: 6 }, { rotateY: 7, rotateX: -3, y: -9, duration: 1.2, ease: "sine.inOut", yoyo: true, repeat: 2 }, 0.10);
     tl.to("#s9-prog", { width: "100%", duration: 2.20, ease: "power2.out" }, 0.20);
     window.__timelines = window.__timelines || {};
     window.__timelines["scene-09"] = tl;

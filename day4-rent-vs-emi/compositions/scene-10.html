@@ -52,7 +52,7 @@
     font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 28px;
     color: #2B2D31; letter-spacing: 0.6px;
   }
-  .cutout-shadow { filter: drop-shadow(0 14px 24px rgba(43,45,49,0.24)); }
+  .cutout-shadow { filter: drop-shadow(0 22px 32px rgba(43,45,49,0.34)) drop-shadow(0 6px 10px rgba(143,54,28,0.16)); transform-style: preserve-3d; will-change: transform; }
 </style></head>
 <body>
   <div id="root" data-composition-id="scene-10" data-start="0" data-duration="8.32" data-width="1080" data-height="1920">
@@ -87,6 +87,7 @@
     const tl = gsap.timeline({ defaults: { ease: "steps(4)", overwrite: "auto" }, paused: true });
     tl.set("#s10-a", { opacity: 0 }, 4.18);
     tl.set("#s10-b", { opacity: 1 }, 4.18);
+    tl.fromTo("#s10-b img", { rotateY: -8, rotateX: 3, y: 6 }, { rotateY: 8, rotateX: -3, y: -8, duration: 1.35, ease: "sine.inOut", yoyo: true, repeat: 2 }, 4.25);
     window.__timelines = window.__timelines || {};
     window.__timelines["scene-10"] = tl;
     tl.seek(0);
