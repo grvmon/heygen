@@ -43,10 +43,10 @@
   .cutout-img { max-height: 92%; max-width: 90%; object-fit: contain; filter: drop-shadow(10px 14px 20px rgba(43,45,49,0.28)); transform: rotate(-6deg); }
   .paper-tag { position: absolute; bottom: 26px; right: 34px; background: #AE5032; color: #FFFFFF; font-size: 23px; font-weight: 600; letter-spacing: 2.5px; padding: 10px 22px 8px; border: 2px solid #2B2D31; transform: rotate(-2.5deg); box-shadow: 4px 6px 0 rgba(43,45,49,0.24); }
   </style>
-  <div data-hf-id="hf-7e14" id="root" data-composition-id="scene-02" data-start="0" data-duration="4.20" data-width="1080" data-height="1920">
+  <div data-hf-id="hf-7e14" id="root" data-composition-id="scene-02" data-start="0" data-duration="3.90" data-width="1080" data-height="1920">
     <img data-hf-id="hf-grst" class="bg-layer" src="assets/bg/bg_04_drafting.jpg" alt="Background" />
 
-    <div data-hf-id="hf-as6d" id="s2-hdr" class="clip ed-hdr" data-start="0" data-duration="4.20" data-track-index="1">
+    <div data-hf-id="hf-as6d" id="s2-hdr" class="clip ed-hdr" data-start="0" data-duration="3.90" data-track-index="1">
       <div data-hf-id="hf-y63u" class="ed-num">02</div>
       <div data-hf-id="hf-1nu1" class="ed-titles">
         <div data-hf-id="hf-nwh7" class="ed-eyebrow">TRUE ALL-IN COST</div>
@@ -54,7 +54,7 @@
       </div>
     </div>
 
-    <div data-hf-id="hf-6zmr" id="s2-audit" class="clip audit-card" data-start="0" data-duration="4.20" data-track-index="2">
+    <div data-hf-id="hf-6zmr" id="s2-audit" class="clip audit-card" data-start="0" data-duration="3.90" data-track-index="2">
       <div data-hf-id="hf-edc0" class="tape-bar"></div>
       <div data-hf-id="hf-i5gr" class="audit-top"><span data-hf-id="hf-m2s4" class="left">COST AUDIT</span><span data-hf-id="hf-g0i2" class="right">BASE VS HANDOVER</span></div>
       <div data-hf-id="hf-vxho" class="bar-row">
@@ -65,11 +65,11 @@
       <div data-hf-id="hf-x17o" class="bar-row">
         <div data-hf-id="hf-wu8o" class="bar-lbl">ALL-IN COST</div>
         <div data-hf-id="hf-dok1" class="bar-track"><div data-hf-id="hf-cwy7" id="s2-b2" class="bar-fill-copper"></div><div data-hf-id="hf-yebe" id="s2-b3" class="bar-fill-stripe"></div></div>
-        <div data-hf-id="hf-ytv9" class="bar-val red">₹1.75 Cr</div>
+        <div data-hf-id="hf-ytv9" id="s2-allin-val" class="bar-val red"><span id="s2-v1">₹1.50 Cr</span><span id="s2-v2" style="display:none;">₹1.75 Cr</span></div>
       </div>
     </div>
 
-    <div data-hf-id="hf-y8fc" id="s2-stage" class="clip cutout-zone" data-start="0" data-duration="4.20" data-track-index="3">
+    <div data-hf-id="hf-y8fc" id="s2-stage" class="clip cutout-zone" data-start="0" data-duration="3.90" data-track-index="3">
       <div data-hf-id="hf-h71i" class="halftone-mat">
         <img data-hf-id="hf-pkml" id="s2-img" class="cutout-img" src="assets/cutouts/brass_key_cutout.png" alt="Brass Key" />
         <div data-hf-id="hf-af03" id="s2-tag" class="paper-tag">+₹25 LAKH EXTRAS</div>
@@ -78,16 +78,28 @@
   </div>
   <script>
     const tl = gsap.timeline({ defaults: { ease: "steps(3)", overwrite: "auto" }, paused: true });
+
+    gsap.set("#s2-hdr", { opacity: 0, y: -12 });
+    gsap.set("#s2-audit", { opacity: 0, y: 14 });
+    gsap.set("#s2-img", { opacity: 0, y: -24, scale: 0.90, rotation: -14 });
     gsap.set("#s2-b1", { scaleX: 0 });
     gsap.set("#s2-b2", { scaleX: 0 });
     gsap.set("#s2-b3", { scaleX: 0 });
-    gsap.set("#s2-tag", { opacity: 0, scale: 1.12 });
-    tl.to("#s2-b1", { scaleX: 1, duration: 0.35, ease: "steps(4)" }, 0.15);
-    tl.to("#s2-b2", { scaleX: 1, duration: 0.35, ease: "steps(4)" }, 0.65);
-    tl.to("#s2-b3", { scaleX: 1, duration: 0.30, ease: "steps(3)" }, 2.10);
-    tl.to("#s2-tag", { opacity: 1, scale: 1, duration: 0.22, ease: "steps(3)" }, 2.25);
-    tl.to("#s2-img", { rotation: -4.5, y: -4, duration: 0.45, ease: "steps(2)", repeat: 7, yoyo: true }, 0.25);
-    tl.to("#root > .clip", { x: -60, opacity: 0, duration: 0.24, ease: "steps(3)" }, 3.94);
+    gsap.set("#s2-tag", { opacity: 0, scale: 1.25 });
+
+    tl.to("#s2-hdr", { opacity: 1, y: 0, duration: 0.20 }, 0.00);
+    tl.to("#s2-audit", { opacity: 1, y: 0, duration: 0.22 }, 0.05);
+    tl.to("#s2-img", { opacity: 1, y: 0, scale: 1, rotation: -6, duration: 0.28, ease: "power2.out" }, 0.12);
+    tl.to("#s2-b1", { scaleX: 1, duration: 0.35, ease: "steps(4)" }, 0.18);
+    tl.to("#s2-b2", { scaleX: 1, duration: 0.45, ease: "steps(4)" }, 0.85);
+    tl.to("#s2-b3", { scaleX: 1, duration: 0.28, ease: "steps(3)" }, 1.92);
+    tl.set("#s2-v1", { display: "none" }, 1.94);
+    tl.set("#s2-v2", { display: "inline" }, 1.94);
+    tl.to("#s2-allin-val", { scale: 1.14, duration: 0.12, yoyo: true, repeat: 1 }, 1.96);
+    tl.to("#s2-tag", { opacity: 1, scale: 1, duration: 0.20, ease: "steps(3)" }, 2.45);
+    tl.to("#s2-img", { rotation: -4.2, y: -4, duration: 0.42, ease: "steps(2)", repeat: 6, yoyo: true }, 0.50);
+    tl.to("#root > .clip", { x: -60, opacity: 0, duration: 0.22, ease: "steps(3)" }, 3.66);
+
     window.__timelines = window.__timelines || {};
     window.__timelines["scene-02"] = tl;
     tl.seek(0);

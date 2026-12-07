@@ -26,6 +26,7 @@
   .halftone-box { position: relative; width: 740px; height: 440px; background-image: radial-gradient(rgba(174, 80, 50, 0.30) 2.5px, transparent 2.5px); background-size: 18px 18px; display: flex; justify-content: center; align-items: center; }
   .cutout-img { max-height: 92%; max-width: 90%; object-fit: contain; filter: drop-shadow(10px 14px 22px rgba(43, 45, 49, 0.28)); }
   .stamp-tag { position: absolute; bottom: 18px; right: 20px; background: #AE5032; color: #FFFFFF; font-size: 24px; font-weight: 600; letter-spacing: 2.5px; padding: 10px 24px 8px; border: 2px solid #2B2D31; transform: rotate(-2.8deg); box-shadow: 5px 7px 0 rgba(43,45,49,0.26); }
+  .keys-tag { position: absolute; top: 8px; left: 8px; background: #2B2D31; color: #FAFAFA; font-size: 20px; font-weight: 600; letter-spacing: 2.2px; padding: 9px 18px 7px; border: 2px solid #AE5032; transform: rotate(-2deg); box-shadow: 4px 6px 0 rgba(43,45,49,0.22); }
 
   .check-card { position: absolute; top: 1105px; left: 72px; right: 128px; background: #2B2D31; border: 2px solid #AE5032; box-shadow: 8px 10px 0 rgba(43,45,49,0.22); padding: 26px 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; z-index: 26; }
   .chk-item { display: flex; align-items: center; gap: 14px; color: #FAFAFA; font-size: 22px; font-weight: 600; letter-spacing: 2px; }
@@ -33,10 +34,10 @@
   .chk-box.ok { background: #3D4147; color: #FAFAFA; border: 1.5px solid #9CA3AF; }
   .chk-box.no { background: #AE5032; color: #FFFFFF; border: 1.5px solid #FAFAFA; }
   </style>
-  <div data-hf-id="hf-n60g" id="root" data-composition-id="scene-04" data-start="0" data-duration="7.05" data-width="1080" data-height="1920">
+  <div data-hf-id="hf-n60g" id="root" data-composition-id="scene-04" data-start="0" data-duration="7.16" data-width="1080" data-height="1920">
     <img data-hf-id="hf-pgbl" class="bg-layer" src="assets/bg/bg_clean_noborders.jpg" alt="Background" />
 
-    <div data-hf-id="hf-0yyp" id="s4-hdr" class="clip ed-hdr" data-start="0" data-duration="7.05" data-track-index="1">
+    <div data-hf-id="hf-0yyp" id="s4-hdr" class="clip ed-hdr" data-start="0" data-duration="7.16" data-track-index="1">
       <div data-hf-id="hf-0jy0" class="ed-num">04</div>
       <div data-hf-id="hf-1nu1" class="ed-titles">
         <div data-hf-id="hf-y6ub" class="ed-eyebrow">THE CATCH · STAMP DUTY</div>
@@ -44,32 +45,47 @@
       </div>
     </div>
 
-    <div data-hf-id="hf-3gk2" id="s4-stage" class="clip stage" data-start="0" data-duration="7.05" data-track-index="2">
+    <div data-hf-id="hf-3gk2" id="s4-stage" class="clip stage" data-start="0" data-duration="7.16" data-track-index="2">
       <div data-hf-id="hf-4qqr" class="halftone-box">
         <img data-hf-id="hf-qtud" id="s4-img" class="cutout-img" src="assets/cutouts/bank_facade_cutout.png" alt="Bank Facade" />
+        <div id="s4-keys" class="keys-tag">DUE BEFORE KEYS</div>
         <div data-hf-id="hf-vyt5" id="s4-tag" class="stamp-tag">NO BANK LOAN</div>
       </div>
     </div>
 
-    <div data-hf-id="hf-ht8u" id="s4-chk" class="clip check-card" data-start="0" data-duration="7.05" data-track-index="3">
+    <div data-hf-id="hf-ht8u" id="s4-chk" class="clip check-card" data-start="0" data-duration="7.16" data-track-index="3">
       <div data-hf-id="hf-uhcw" id="s4-c1" class="chk-item"><div data-hf-id="hf-dvxj" class="chk-box ok">✓</div><div data-hf-id="hf-pbxr">FLAT LOAN: FINANCED</div></div>
       <div data-hf-id="hf-5cuj" id="s4-c2" class="chk-item"><div data-hf-id="hf-plh2" class="chk-box no">✗</div><div data-hf-id="hf-idem">STAMP DUTY: ₹9L CASH</div></div>
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ defaults: { ease: "steps(3)", overwrite: "auto" }, paused: true });
+    gsap.set("#s4-hdr", { opacity: 0, y: -12 });
     gsap.set("#s4-stage", { opacity: 0, y: 18, scale: 0.94 });
     gsap.set("#s4-chk", { opacity: 0, y: 16 });
-    gsap.set("#s4-tag", { opacity: 0, scale: 1.15 });
-    gsap.set("#s4-c1", { opacity: 0, y: 12 });
-    gsap.set("#s4-c2", { opacity: 0, y: 12 });
-    tl.to("#s4-stage", { opacity: 1, y: 0, scale: 1, duration: 0.22, ease: "steps(3)" }, 0.05);
-    tl.to("#s4-chk", { opacity: 1, y: 0, duration: 0.22, ease: "steps(3)" }, 0.25);
-    tl.to("#s4-img", { rotation: 0.6, y: -3, duration: 0.45, ease: "steps(2)", repeat: 14, yoyo: true }, 0.25);
-    tl.to("#s4-tag", { opacity: 1, scale: 1, duration: 0.22, ease: "steps(3)" }, 1.55);
-    tl.to("#s4-c1", { opacity: 1, y: 0, duration: 0.22, ease: "steps(3)" }, 1.85);
-    tl.to("#s4-c2", { opacity: 1, y: 0, duration: 0.22, ease: "steps(3)" }, 3.25);
-    tl.to("#root > .clip", { x: -60, opacity: 0, duration: 0.24, ease: "steps(3)" }, 6.79);
+    gsap.set("#s4-tag", { opacity: 0, scale: 1.4 });
+    gsap.set("#s4-c1", { opacity: 0, y: 10 });
+    gsap.set("#s4-c2", { opacity: 0, y: 10, scale: 0.96 });
+    gsap.set("#s4-keys", { opacity: 0, scale: 1.25 });
+
+    tl.to("#s4-hdr", { opacity: 1, y: 0, duration: 0.20 }, 0.00);
+    tl.to("#s4-stage", { opacity: 1, y: 0, scale: 1, duration: 0.22 }, 0.08);
+    tl.to("#s4-chk", { opacity: 1, y: 0, duration: 0.22 }, 0.22);
+    tl.to("#s4-img", { rotation: 0.6, y: -3, duration: 0.45, ease: "steps(2)", repeat: 13, yoyo: true }, 0.30);
+
+    // 1.44s (= 17.56s global): "Banks won't finance..." -> Heavy NO BANK LOAN stamp + micro-shake
+    tl.to("#s4-tag", { opacity: 1, scale: 1, duration: 0.18 }, 1.44);
+    tl.to("#s4-stage", { x: -5, duration: 0.06, yoyo: true, repeat: 3, ease: "none" }, 1.46);
+    tl.to("#s4-c1", { opacity: 1, y: 0, duration: 0.20 }, 2.06);
+
+    // 3.73s (= 19.85s global): "you need nine lakh in cash"
+    tl.to("#s4-c2", { opacity: 1, y: 0, scale: 1.04, duration: 0.20 }, 3.73);
+    tl.to("#s4-c2", { scale: 1, duration: 0.14 }, 3.95);
+
+    // 5.40s (= 21.52s global): "before you even get the keys"
+    tl.to("#s4-keys", { opacity: 1, scale: 1, duration: 0.20 }, 5.40);
+    tl.to("#root > .clip", { x: -60, opacity: 0, duration: 0.22, ease: "steps(3)" }, 6.92);
+
     window.__timelines = window.__timelines || {};
     window.__timelines["scene-04"] = tl;
     tl.seek(0);
