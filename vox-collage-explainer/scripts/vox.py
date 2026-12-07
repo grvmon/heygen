@@ -1056,6 +1056,32 @@ def _strip_visible_text(html_src):
     return re.sub(r'\s+', ' ', html_lib.unescape(cleaned)).strip()
 
 
+def _check_bg_color_family(img_path):
+    """Audit upper-70% paper surface against acre&key warm-cream luxury family -> (errs, metrics)."""
+    import cv2, numpy as np
+    im = cv2.imread(str(img_path))
+    if im is None:
+        return [f'unreadable BG image: {img_path}'], {}
+    arr = im[:, :, ::-1].astype(np.float32) / 255.0
+    paper = arr[:max(1, int(arr.shape[0] * 0.70)), :, :]
+    mr, mg, mb = [float(paper[:, :, c].mean() * 255.0) for c in range(3)]
+    lum = _rel_lum((paper[:, :, ::-1] * 255.0).astype(np.uint8))
+    mean_lum = float(lum.mean())
+    mx = paper.max(axis=2); mn = paper.min(axis=2)
+    sat = float(np.where(mx > 0, (mx - mn) / np.maximum(mx, 1e-6), 0.0).mean() * 100.0)
+    pink_ratio = (mr - mg) / max(1.0, (mg - mb))
+    errs = []
+    if mean_lum < 0.76:
+        errs.append(f'paper too dark/murky (lum={mean_lum:.2f} < 0.76 light-side floor)')
+    if not (mr >= mg - 0.5 and mg >= mb - 0.5):
+        errs.append(f'cool/off-warm cast (RGB={mr:.0f},{mg:.0f},{mb:.0f}, need R>=G>=B)')
+    if pink_ratio > 1.20:
+        errs.append(f'pink-salmon hue drift (ratio={pink_ratio:.2f} > 1.20)')
+    if sat > 22.0:
+        errs.append(f'paper saturation too high ({sat:.1f}% > 22%)')
+    return errs, {'lum': round(mean_lum, 3), 'rgb': (round(mr, 1), round(mg, 1), round(mb, 1)), 'pink_ratio': round(pink_ratio, 2), 'sat': round(sat, 1)}
+
+
 def _hidden_logo_time(idx_src):
     """Return global time when #ak-logo is hidden via gsap/tl.set, or None."""
     m = re.search(r'tl\.set\(\s*["\']#ak-logo["\']\s*,\s*\{\s*opacity\s*:\s*0\s*\}\s*,\s*([\d.]+)\s*\)', idx_src)
@@ -1154,6 +1180,14 @@ def _qc_hf_dir(proj_dir, mp4_path=None, max_duration=30.0):
             if re.search(r'gsap\.set\([^)]*#s1-hdr[^)]*opacity\s*:\s*0\b', sc_src) or re.search(r'gsap\.set\([^)]*\.mat-wrap[^)]*opacity\s*:\s*0\b', sc_src):
                 errs.append('scene-01.html: Frame-0 header or hero mat starts at opacity: 0 (blank hook risk)')
                 hook_ok = False
+        for bg_m in re.finditer(r'<img[^>]+src=["\']([^"\']+)["\']', sc_src):
+            src_rel = bg_m.group(1)
+            bg_p = p / src_rel
+            if 'bg-layer' in sc_src[max(0, bg_m.start() - 80):bg_m.end() + 80] and bg_p.exists() and has_ak_logo:
+                fam_errs, _ = _check_bg_color_family(bg_p)
+                for fe in fam_errs:
+                    errs.append(f'{sp.name}: {src_rel} fails warm-cream color family ({fe})')
+                    pal_ok = False
         sc_t0 = scene_starts.get(sp.name, 0.0)
         logo_visible = has_ak_logo and (logo_hide_t is None or sc_t0 < logo_hide_t - 0.05)
         if logo_visible:
@@ -1342,7 +1376,7 @@ def cmd_gate(a):
 
 
 def cmd_bgs(a):
-    """List the curated 17-item owner-approved VOX background catalog."""
+    """List the curated 17-item owner-approved VOX background catalog (optionally --qc check color family)."""
     cat_p = SKILL / 'references' / 'bg_catalog.json'
     if not cat_p.exists():
         raise SystemExit(f'missing bg catalog: {cat_p}')
@@ -1350,10 +1384,20 @@ def cmd_bgs(a):
     if getattr(a, 'json', False):
         print(json.dumps(cat, indent=2))
         return
+    qc_mode = getattr(a, 'qc', False)
+    qc_errs = 0
     print(f'Approved VOX Backgrounds ({len(cat.get("backgrounds", []))}):')
     for bg in cat.get('backgrounds', []):
-        ok = 'OK' if Path(bg['path']).exists() else 'MISSING'
-        print(f"  {bg['id']:6s} | {bg['size']:9s} | {bg['name']:32s} | {bg['best_for']} [{ok}]")
+        bp = Path(bg['path'])
+        ok = 'OK' if bp.exists() else 'MISSING'
+        extra = ''
+        if qc_mode and bp.exists():
+            fe, mt = _check_bg_color_family(bp)
+            extra = f' | Lum={mt.get("lum", 0):.2f} Pink={mt.get("pink_ratio", 0):.2f}' + (f' [FAIL: {", ".join(fe)}]' if fe else ' [FAMILY PASS]')
+            if fe: qc_errs += 1
+        print(f"  {bg['id']:6s} | {bg['size']:9s} | {bg['name']:32s} | {bg['best_for']} [{ok}]{extra}")
+    if qc_mode and qc_errs:
+        raise SystemExit(f'bgs --qc failed on {qc_errs} background(s)')
 
 
 def cmd_bakeoff(a):
@@ -1509,9 +1553,26 @@ def cmd_selftest(a):
     if 'HIDDEN FEES' not in p_test or 'halftone' not in p_test.lower():
         errs.append('collage_styles compose_collage_prompt check failed')
     with tempfile.TemporaryDirectory() as bd:
+        import cv2, numpy as np
         b_res = collage_styles.run_bakeoff(Path(bd), 'Bengaluru home audit', dry_run=True)
         if not (Path(bd) / 'bakeoff_prompts.json').exists() or len(b_res['prompts']) < 3:
             errs.append('collage_styles run_bakeoff dry_run check failed')
+        # 9. Automated color-family guardrail regression check
+        murky_p = Path(bd) / 'murky.jpg'
+        pink_p = Path(bd) / 'pink.jpg'
+        cream_p = Path(bd) / 'cream.jpg'
+        cv2.imwrite(str(murky_p), np.full((100, 100, 3), 130, dtype=np.uint8))  # dark grey BGR
+        cv2.imwrite(str(pink_p), np.full((100, 100, 3), (220, 218, 245), dtype=np.uint8))  # pink BGR
+        cv2.imwrite(str(cream_p), np.full((100, 100, 3), (225, 240, 248), dtype=np.uint8))  # warm cream BGR
+        me, _ = _check_bg_color_family(murky_p)
+        pe, _ = _check_bg_color_family(pink_p)
+        ce, _ = _check_bg_color_family(cream_p)
+        if not any('light-side floor' in x for x in me):
+            errs.append('selftest color-family missed murky/dark paper')
+        if not any('pink-salmon hue drift' in x for x in pe):
+            errs.append('selftest color-family missed pink hue drift')
+        if ce:
+            errs.append(f'selftest color-family false-failed clean warm cream: {ce}')
     for e in errs: print('ERROR:', e)
     print(f'selftest: {"PASS (0 errors)" if not errs else f"FAIL ({len(errs)} errors)"}')
     if errs: raise SystemExit(1)
@@ -1550,7 +1611,7 @@ def main():
         if n == 'qc': s.add_argument('--strict', action='store_true')
     s = sp.add_parser('qc-hf'); s.add_argument('dir'); s.add_argument('--mp4'); s.add_argument('--max-duration', type=float, default=30.0)
     s = sp.add_parser('gate'); s.add_argument('dir'); s.add_argument('--mp4'); s.add_argument('--max-duration', type=float, default=30.0)
-    s = sp.add_parser('bgs'); s.add_argument('--json', action='store_true')
+    s = sp.add_parser('bgs'); s.add_argument('--json', action='store_true'); s.add_argument('--qc', action='store_true')
     s = sp.add_parser('bakeoff'); s.add_argument('dir'); s.add_argument('--scene', required=True); s.add_argument('--title', default=''); s.add_argument('--themes', default='newsprint-editorial,acrekey-series,hybrid-3d-collage'); s.add_argument('--aspect', default='9:16'); s.add_argument('--bg', default='warm cream paper'); s.add_argument('--res', default='2K'); s.add_argument('--model', default='gemini-nano-banana-2.1'); s.add_argument('--dry-run', action='store_true')
     s = sp.add_parser('sheet'); s.add_argument('project'); s.add_argument('frames', nargs='+')
     a = ap.parse_args()

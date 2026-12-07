@@ -105,12 +105,12 @@
     },
     {
       "id": "BG-19",
-      "name": "FT Salmon Ruled Ledger",
+      "name": "Editorial Ruled Cream Ledger",
       "file": "bg_04_ft_ledger.png",
       "path": "/tmp/heygen-upload/day4-rent-vs-emi/assets/bgs/bg_04_ft_ledger.png",
       "size": "1080x1920",
       "logo_safe": true,
-      "style": "Financial Times–inspired pale salmon ruled ledger lines",
+      "style": "Warm cream ruled editorial ledger lines (light-side white-balanced from salmon)",
       "best_for": "Money, EMI, tax, & math comparisons"
     },
     {
