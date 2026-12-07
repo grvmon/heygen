@@ -69,7 +69,7 @@
       <div class="v2-kicker">DAY 04 &middot; BENGALURU RENT</div>
       <div class="v2-box v2-grid" style="font-size:88px;padding:12px 28px;">
         <div class="v2-box-bg"></div>
-        <span>&#8377;55,000 <span style="font-size:34px;font-family:'Josefin Sans',sans-serif;">/mo</span></span>
+        <span>&#8377;<span id="s1-num">55,000</span> <span style="font-size:34px;font-family:'Josefin Sans',sans-serif;">/mo</span></span>
       </div>
       <div id="s1-pulse" class="v2-box v2-copper" style="font-size:34px;font-family:'Josefin Sans',sans-serif;letter-spacing:1.5px;padding:10px 24px;">
         <div class="v2-box-bg"></div>
@@ -86,6 +86,12 @@
   </div>
   <script>
     const tl = gsap.timeline({ defaults: { ease: "steps(4)", overwrite: "auto" }, paused: true });
+    const cnt = { v: 15000 };
+    const numEl = document.getElementById("s1-num");
+    tl.to(cnt, {
+      v: 55000, duration: 0.42, ease: "steps(5)",
+      onUpdate: () => { numEl.textContent = Math.round(cnt.v).toLocaleString("en-IN"); }
+    }, 0.00);
     tl.fromTo("#s1-art", { y: 12 }, { y: 0, duration: 0.25 }, 0.00);
     tl.to("#s1-pulse", { scale: 1.04, transformOrigin: "left center", duration: 0.20 }, 2.48);
     tl.to("#s1-wf", { backgroundColor: "#8F361C", borderColor: "#8F361C", color: "#FFFFFF", duration: 0.16 }, 4.35);
