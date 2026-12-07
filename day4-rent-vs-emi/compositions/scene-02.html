@@ -68,14 +68,43 @@
     <div class="stage">
       <div class="v2-kicker">THE HIDDEN CATCH</div>
       <div class="v2-box v2-grid" style="margin-bottom:28px;"><div class="v2-box-bg"></div><span>Rent Keeps Rising.</span></div>
-      <div style="background:#FAFAFA;border:1.5px solid #2B2D31;padding:34px 30px 28px;box-shadow:0 10px 22px rgba(43,45,49,0.12);">
-        <svg viewBox="0 0 596 330" width="596" height="330" style="overflow:visible;">
-          <line x1="20" y1="275" x2="570" y2="275" stroke="#2B2D31" stroke-width="3"/>
-          <path id="s2-line" d="M 40 240 L 170 240 L 170 190 L 300 190 L 300 132 L 430 132 L 430 68 L 545 68" fill="none" stroke="#8F361C" stroke-width="7" stroke-linecap="square" stroke-dasharray="900" stroke-dashoffset="900"/>
-          <polygon id="s2-arrow" points="540,52 572,68 540,84" fill="#8F361C" opacity="0"/>
-          <text x="32" y="315" fill="#2B2D31" font-family="Josefin Sans, sans-serif" font-weight="600" font-size="28">Year 1</text>
-          <text x="260" y="315" fill="#2B2D31" font-family="Josefin Sans, sans-serif" font-weight="600" font-size="28">Year 5</text>
-          <text x="480" y="315" fill="#2B2D31" font-family="Josefin Sans, sans-serif" font-weight="600" font-size="28">Year 10</text>
+      <div style="background:#FAFAFA;border:2px solid #2B2D31;padding:30px 28px 26px;box-shadow:0 14px 28px rgba(43,45,49,0.14);">
+        <div style="font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:28px;color:#2B2D31;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;">
+          <span>Monthly Rent Trajectory</span>
+          <span style="color:#8F361C;">+8% / yr</span>
+        </div>
+        <svg viewBox="0 0 600 360" width="600" height="360" style="overflow:visible;">
+          <defs>
+            <linearGradient id="s2-grad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#8F361C" stop-opacity="0.22"/>
+              <stop offset="100%" stop-color="#8F361C" stop-opacity="0.02"/>
+            </linearGradient>
+          </defs>
+          <!-- Gridlines -->
+          <line x1="88" y1="74" x2="580" y2="74" stroke="#D8CFC2" stroke-width="1.5" stroke-dasharray="5 5"/>
+          <line x1="88" y1="138" x2="580" y2="138" stroke="#D8CFC2" stroke-width="1.5" stroke-dasharray="5 5"/>
+          <line x1="88" y1="202" x2="580" y2="202" stroke="#D8CFC2" stroke-width="1.5" stroke-dasharray="5 5"/>
+          <line x1="88" y1="266" x2="580" y2="266" stroke="#D8CFC2" stroke-width="1.5" stroke-dasharray="5 5"/>
+          <!-- Y-axis labels -->
+          <text x="8" y="82" fill="#2B2D31" font-family="Josefin Sans, sans-serif" font-weight="600" font-size="28">₹1.2L</text>
+          <text x="8" y="146" fill="#2B2D31" font-family="Josefin Sans, sans-serif" font-weight="600" font-size="28">₹99k</text>
+          <text x="8" y="210" fill="#2B2D31" font-family="Josefin Sans, sans-serif" font-weight="600" font-size="28">₹74k</text>
+          <text x="8" y="274" fill="#2B2D31" font-family="Josefin Sans, sans-serif" font-weight="600" font-size="28">₹55k</text>
+          <!-- Baseline -->
+          <line x1="88" y1="298" x2="580" y2="298" stroke="#2B2D31" stroke-width="3"/>
+          <!-- Area fill -->
+          <path id="s2-area" d="M 104 266 L 210 266 L 210 202 L 340 202 L 340 138 L 460 138 L 460 74 L 560 74 L 560 298 L 104 298 Z" fill="url(#s2-grad)" opacity="0"/>
+          <!-- Staircase line -->
+          <path id="s2-line" d="M 104 266 L 210 266 L 210 202 L 340 202 L 340 138 L 460 138 L 460 74 L 560 74" fill="none" stroke="#8F361C" stroke-width="7" stroke-linecap="square" stroke-dasharray="900" stroke-dashoffset="900"/>
+          <polygon id="s2-arrow" points="554,58 586,74 554,90" fill="#8F361C" opacity="0"/>
+          <!-- Milestone nodes -->
+          <circle id="s2-dot1" cx="104" cy="266" r="8" fill="#FAFAFA" stroke="#8F361C" stroke-width="4" opacity="0"/>
+          <circle id="s2-dot2" cx="275" cy="202" r="8" fill="#FAFAFA" stroke="#8F361C" stroke-width="4" opacity="0"/>
+          <circle id="s2-dot3" cx="510" cy="74" r="9" fill="#8F361C" stroke="#FAFAFA" stroke-width="3" opacity="0"/>
+          <!-- X-axis labels -->
+          <text x="94" y="340" fill="#2B2D31" font-family="Josefin Sans, sans-serif" font-weight="600" font-size="28">Year 1</text>
+          <text x="275" y="340" fill="#2B2D31" font-family="Josefin Sans, sans-serif" font-weight="600" font-size="28">Year 5</text>
+          <text x="486" y="340" fill="#2B2D31" font-family="Josefin Sans, sans-serif" font-weight="600" font-size="28">Year 10</text>
         </svg>
       </div>
       <div id="s2-stamp" class="v2-box v2-copper" style="margin-top:28px;margin-left:0;font-size:34px;font-family:'Josefin Sans',sans-serif;letter-spacing:1.2px;padding:14px 28px;">
@@ -85,8 +114,12 @@
   </div>
   <script>
     const tl = gsap.timeline({ defaults: { ease: "steps(4)", overwrite: "auto" }, paused: true });
-    tl.to("#s2-line", { strokeDashoffset: 0, duration: 1.10, ease: "power2.out" }, 0.15);
-    tl.to("#s2-arrow", { opacity: 1, duration: 0.15 }, 1.22);
+    tl.to("#s2-dot1", { opacity: 1, duration: 0.12 }, 0.12);
+    tl.to("#s2-line", { strokeDashoffset: 0, duration: 1.15, ease: "power2.out" }, 0.15);
+    tl.to("#s2-area", { opacity: 1, duration: 0.65, ease: "power1.out" }, 0.45);
+    tl.to("#s2-dot2", { opacity: 1, duration: 0.12 }, 0.62);
+    tl.to("#s2-dot3", { opacity: 1, duration: 0.12 }, 1.12);
+    tl.to("#s2-arrow", { opacity: 1, duration: 0.15 }, 1.24);
     tl.fromTo("#s2-stamp", { y: -6, scale: 1.04, transformOrigin: "left center" }, { y: 0, scale: 1.0, duration: 0.18, ease: "power2.out" }, 1.65);
     window.__timelines = window.__timelines || {};
     window.__timelines["scene-02"] = tl;
