@@ -15,7 +15,10 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
   .scene-bg { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 0; }
-  .stage { position: absolute; left: 122px; width: 656px; top: 326px; height: 820px; z-index: 10; pointer-events: none; }
+  .stage {
+    position: absolute; left: 122px; width: 656px; top: 360px; height: 1020px;
+    z-index: 10; pointer-events: none; display: flex; flex-direction: column; justify-content: center;
+  }
   .eyebrow {
     font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 28px;
     letter-spacing: 3.2px; text-transform: uppercase; color: #AE5032;
@@ -24,11 +27,11 @@
   .eyebrow::before { content: ""; display: inline-block; width: 26px; height: 2.5px; background: #AE5032; }
   .headline {
     font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
-    font-size: 62px; line-height: 1.03; color: #2B2D31; letter-spacing: -0.5px;
+    font-size: 64px; line-height: 1.03; color: #2B2D31; letter-spacing: -0.5px;
   }
   .stat-num {
     font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
-    font-variant-numeric: lining-nums tabular-nums; letter-spacing: -1.5px; line-height: 0.94;
+    font-variant-numeric: lining-nums tabular-nums; letter-spacing: -1.5px; line-height: 1.0;
   }
   .sub-line {
     font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 28px;
@@ -39,7 +42,7 @@
 <body>
   <div id="root" data-composition-id="scene-10" data-start="0" data-duration="8.32" data-width="1080" data-height="1920">
     <img class="scene-bg" src="../assets/bgs/bg_10_monocle_frame.png">
-    <div id="s10-a" class="stage" style="display:flex;flex-direction:column;justify-content:center;">
+    <div id="s10-a" class="stage">
       <div style="display:inline-block;align-self:flex-start;background:#2B2D31;color:#FAF7F2;font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:28px;letter-spacing:3px;padding:10px 22px;border:1.5px solid #AE5032;margin-bottom:28px;">DAY 04 OF 30</div>
       <div class="headline" style="font-size:66px;margin-bottom:36px;">Bengaluru<br>Home-Buying Series</div>
       <div style="display:flex;gap:14px;align-items:center;">
@@ -50,7 +53,7 @@
         <div style="font-family:'Josefin Sans',sans-serif;font-size:28px;color:#5A5752;letter-spacing:4px;">&middot;&middot;&middot; 30</div>
       </div>
     </div>
-    <div id="s10-b" class="stage" style="display:flex;flex-direction:column;justify-content:center;align-items:flex-start;opacity:0;">
+    <div id="s10-b" class="stage" style="align-items:flex-start;opacity:0;">
       <div style="background:#2B2D31;color:#FFFFFF;font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:52px;letter-spacing:5px;padding:20px 42px 17px;border:2px solid #AE5032;margin-bottom:34px;">acre&amp;key</div>
       <div class="headline" style="font-size:86px;margin-bottom:34px;">Buy Smarter.</div>
       <div style="background:#AE5032;color:#FFFFFF;font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:32px;letter-spacing:2px;padding:18px 40px;box-shadow:0 8px 20px rgba(174,80,50,0.28);">Follow Acre&amp;Key</div>

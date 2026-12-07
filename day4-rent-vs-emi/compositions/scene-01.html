@@ -15,7 +15,10 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
   .scene-bg { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 0; }
-  .stage { position: absolute; left: 122px; width: 656px; top: 326px; height: 820px; z-index: 10; pointer-events: none; }
+  .stage {
+    position: absolute; left: 122px; width: 656px; top: 360px; height: 1020px;
+    z-index: 10; pointer-events: none; display: flex; flex-direction: column; justify-content: center;
+  }
   .eyebrow {
     font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 28px;
     letter-spacing: 3.2px; text-transform: uppercase; color: #AE5032;
@@ -24,11 +27,11 @@
   .eyebrow::before { content: ""; display: inline-block; width: 26px; height: 2.5px; background: #AE5032; }
   .headline {
     font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
-    font-size: 62px; line-height: 1.03; color: #2B2D31; letter-spacing: -0.5px;
+    font-size: 64px; line-height: 1.03; color: #2B2D31; letter-spacing: -0.5px;
   }
   .stat-num {
     font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
-    font-variant-numeric: lining-nums tabular-nums; letter-spacing: -1.5px; line-height: 0.94;
+    font-variant-numeric: lining-nums tabular-nums; letter-spacing: -1.5px; line-height: 1.0;
   }
   .sub-line {
     font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 28px;
@@ -42,15 +45,15 @@
     <div class="stage">
       <div class="eyebrow">BENGALURU RENT CHECK</div>
       <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:16px;">
-        <span class="stat-num" style="font-size:108px;color:#2B2D31;line-height:1.0;">&#8377;55,000</span>
+        <span class="stat-num" style="font-size:112px;color:#2B2D31;">&#8377;55,000</span>
         <span style="font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:32px;color:#AE5032;">/mo</span>
       </div>
-      <div id="s1-pulse" style="font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:28px;color:#AE5032;letter-spacing:1.8px;text-transform:uppercase;margin-bottom:22px;opacity:0.45;">Every Single Month</div>
-      <div id="s1-art" style="position:relative;width:656px;height:470px;display:flex;justify-content:center;align-items:center;">
-        <div style="position:absolute;width:420px;height:320px;background:#AE5032;opacity:0.14;border-radius:6px;transform:translate(14px,14px);"></div>
-        <img src="../assets/cutouts/day4_corridor_rental.png" class="cutout-shadow" style="max-width:520px;max-height:460px;object-fit:contain;position:relative;z-index:2;">
+      <div id="s1-pulse" style="font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:28px;color:#AE5032;letter-spacing:1.8px;text-transform:uppercase;margin-bottom:26px;opacity:0.45;">Every Single Month</div>
+      <div id="s1-art" style="position:relative;width:656px;height:490px;display:flex;justify-content:center;align-items:center;">
+        <div style="position:absolute;width:430px;height:330px;background:#AE5032;opacity:0.14;border-radius:6px;transform:translate(14px,14px);"></div>
+        <img src="../assets/cutouts/day4_corridor_rental.png" class="cutout-shadow" style="max-width:540px;max-height:480px;object-fit:contain;position:relative;z-index:2;">
       </div>
-      <div style="display:flex;gap:18px;margin-top:18px;">
+      <div style="display:flex;gap:18px;margin-top:24px;">
         <div id="s1-wf" style="border:1.5px solid #2B2D31;background:#FDFBF7;padding:10px 24px;font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:28px;color:#2B2D31;opacity:0.25;">Whitefield</div>
         <div id="s1-sj" style="border:1.5px solid #2B2D31;background:#FDFBF7;padding:10px 24px;font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:28px;color:#2B2D31;opacity:0.25;">Sarjapur</div>
       </div>

@@ -15,7 +15,10 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
   .scene-bg { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 0; }
-  .stage { position: absolute; left: 122px; width: 656px; top: 326px; height: 820px; z-index: 10; pointer-events: none; }
+  .stage {
+    position: absolute; left: 122px; width: 656px; top: 360px; height: 1020px;
+    z-index: 10; pointer-events: none; display: flex; flex-direction: column; justify-content: center;
+  }
   .eyebrow {
     font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 28px;
     letter-spacing: 3.2px; text-transform: uppercase; color: #AE5032;
@@ -24,11 +27,11 @@
   .eyebrow::before { content: ""; display: inline-block; width: 26px; height: 2.5px; background: #AE5032; }
   .headline {
     font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
-    font-size: 62px; line-height: 1.03; color: #2B2D31; letter-spacing: -0.5px;
+    font-size: 64px; line-height: 1.03; color: #2B2D31; letter-spacing: -0.5px;
   }
   .stat-num {
     font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
-    font-variant-numeric: lining-nums tabular-nums; letter-spacing: -1.5px; line-height: 0.94;
+    font-variant-numeric: lining-nums tabular-nums; letter-spacing: -1.5px; line-height: 1.0;
   }
   .sub-line {
     font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 28px;
@@ -41,16 +44,16 @@
     <img class="scene-bg" src="../assets/bgs/bg_05_kraft_tear.png">
     <div class="stage">
       <div class="eyebrow">MONTHLY DIFFERENCE</div>
-      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:24px;">
-        <span class="stat-num" style="font-size:108px;color:#AE5032;">+&#8377;43,000</span>
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:26px;">
+        <span class="stat-num" style="font-size:110px;color:#AE5032;">+&#8377;43,000</span>
         <span style="font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:32px;color:#2B2D31;">/mo</span>
       </div>
-      <div id="s5-art" style="width:656px;height:480px;display:flex;justify-content:center;align-items:center;">
-        <img src="../assets/cutouts/day4_new_monthly_gap_scale.png" class="cutout-shadow" style="max-width:590px;max-height:460px;object-fit:contain;">
+      <div id="s5-art" style="width:656px;height:490px;display:flex;justify-content:center;align-items:center;">
+        <img src="../assets/cutouts/day4_new_monthly_gap_scale.png" class="cutout-shadow" style="max-width:600px;max-height:470px;object-fit:contain;">
       </div>
-      <div style="display:flex;justify-content:space-between;padding:0 36px;margin-top:12px;">
+      <div style="display:flex;justify-content:space-between;padding:0 36px;margin-top:16px;">
         <span class="sub-line" style="color:#2B2D31;">Rent: &#8377;55k</span>
-        <span class="sub-line" style="color:#AE5032;">EMI: &#8377;98k</span>
+        <span class="sub-line" style="color:#AE5032;">Buying: &#8377;98k</span>
       </div>
     </div>
   </div>

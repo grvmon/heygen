@@ -15,7 +15,10 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
   .scene-bg { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 0; }
-  .stage { position: absolute; left: 122px; width: 656px; top: 326px; height: 820px; z-index: 10; pointer-events: none; }
+  .stage {
+    position: absolute; left: 122px; width: 656px; top: 360px; height: 1020px;
+    z-index: 10; pointer-events: none; display: flex; flex-direction: column; justify-content: center;
+  }
   .eyebrow {
     font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 28px;
     letter-spacing: 3.2px; text-transform: uppercase; color: #AE5032;
@@ -24,11 +27,11 @@
   .eyebrow::before { content: ""; display: inline-block; width: 26px; height: 2.5px; background: #AE5032; }
   .headline {
     font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
-    font-size: 62px; line-height: 1.03; color: #2B2D31; letter-spacing: -0.5px;
+    font-size: 64px; line-height: 1.03; color: #2B2D31; letter-spacing: -0.5px;
   }
   .stat-num {
     font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
-    font-variant-numeric: lining-nums tabular-nums; letter-spacing: -1.5px; line-height: 0.94;
+    font-variant-numeric: lining-nums tabular-nums; letter-spacing: -1.5px; line-height: 1.0;
   }
   .sub-line {
     font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 28px;
@@ -39,15 +42,15 @@
 <body>
   <div id="root" data-composition-id="scene-06" data-start="0" data-duration="2.33" data-width="1080" data-height="1920">
     <img class="scene-bg" src="../assets/bgs/bg_06_noir_window.png">
-    <div class="stage" style="display:flex;flex-direction:column;justify-content:center;padding-bottom:60px;">
-      <div class="eyebrow" style="color:#F5B89E;">TIME HORIZON</div>
+    <div class="stage" style="top:330px;height:780px;">
+      <div class="eyebrow" style="color:#F5B89E;">FAST-FORWARD</div>
       <div class="headline" style="font-size:94px;color:#FAF7F2;margin-bottom:44px;">10 Years<br>Later</div>
       <div style="position:relative;width:656px;height:80px;">
         <div style="position:absolute;top:16px;left:0;width:656px;height:3px;background:rgba(250,247,242,0.22);"></div>
         <div id="s6-bar" style="position:absolute;top:15px;left:0;width:40px;height:5px;background:#AE5032;"></div>
-        <div style="position:absolute;top:36px;left:0;font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:28px;color:rgba(250,247,242,0.65);">YR 01</div>
-        <div style="position:absolute;top:36px;left:285px;font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:28px;color:rgba(250,247,242,0.65);">YR 05</div>
-        <div style="position:absolute;top:36px;right:0;font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:28px;color:#F5B89E;">YR 10</div>
+        <div style="position:absolute;top:36px;left:0;font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:28px;color:rgba(250,247,242,0.72);">Year 1</div>
+        <div style="position:absolute;top:36px;left:285px;font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:28px;color:rgba(250,247,242,0.72);">Year 5</div>
+        <div style="position:absolute;top:36px;right:0;font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:28px;color:#F5B89E;">Year 10</div>
       </div>
     </div>
   </div>

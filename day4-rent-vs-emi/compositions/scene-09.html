@@ -15,7 +15,10 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
   .scene-bg { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 0; }
-  .stage { position: absolute; left: 122px; width: 656px; top: 326px; height: 820px; z-index: 10; pointer-events: none; }
+  .stage {
+    position: absolute; left: 122px; width: 656px; top: 360px; height: 1020px;
+    z-index: 10; pointer-events: none; display: flex; flex-direction: column; justify-content: center;
+  }
   .eyebrow {
     font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 28px;
     letter-spacing: 3.2px; text-transform: uppercase; color: #AE5032;
@@ -24,11 +27,11 @@
   .eyebrow::before { content: ""; display: inline-block; width: 26px; height: 2.5px; background: #AE5032; }
   .headline {
     font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
-    font-size: 62px; line-height: 1.03; color: #2B2D31; letter-spacing: -0.5px;
+    font-size: 64px; line-height: 1.03; color: #2B2D31; letter-spacing: -0.5px;
   }
   .stat-num {
     font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
-    font-variant-numeric: lining-nums tabular-nums; letter-spacing: -1.5px; line-height: 0.94;
+    font-variant-numeric: lining-nums tabular-nums; letter-spacing: -1.5px; line-height: 1.0;
   }
   .sub-line {
     font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 28px;
@@ -40,18 +43,18 @@
   <div id="root" data-composition-id="scene-09" data-start="0" data-duration="3.82" data-width="1080" data-height="1920">
     <img class="scene-bg" src="../assets/bgs/bg_09_terracotta_bloom.png">
     <div class="stage">
-      <div class="eyebrow">THE SHIFT</div>
-      <div class="headline" style="margin-bottom:22px;">Closer to <span style="color:#AE5032;">Owning</span><br>Your Home</div>
-      <div id="s9-art" style="width:656px;height:440px;display:flex;justify-content:center;align-items:center;">
-        <img src="../assets/cutouts/day4_new_ownership_key.png" class="cutout-shadow" style="max-width:500px;max-height:430px;object-fit:contain;">
+      <div class="eyebrow">EVERY PAYMENT COUNTS</div>
+      <div class="headline" style="margin-bottom:26px;">Closer to <span style="color:#AE5032;">Owning</span><br>Your Home</div>
+      <div id="s9-art" style="width:656px;height:460px;display:flex;justify-content:center;align-items:center;">
+        <img src="../assets/cutouts/day4_new_ownership_key.png" class="cutout-shadow" style="max-width:520px;max-height:450px;object-fit:contain;">
       </div>
-      <div style="margin-top:18px;">
+      <div style="margin-top:22px;">
         <div style="width:656px;height:6px;background:rgba(43,45,49,0.16);position:relative;">
           <div id="s9-prog" style="height:6px;width:45%;background:#AE5032;"></div>
         </div>
-        <div style="display:flex;justify-content:space-between;margin-top:12px;">
-          <span class="sub-line">Every EMI</span>
-          <span class="sub-line" style="color:#AE5032;">100% Yours</span>
+        <div style="display:flex;justify-content:space-between;margin-top:14px;">
+          <span class="sub-line">Monthly Payment</span>
+          <span class="sub-line" style="color:#AE5032;">Owning Your Home</span>
         </div>
       </div>
     </div>

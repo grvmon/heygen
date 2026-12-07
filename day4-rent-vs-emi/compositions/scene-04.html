@@ -15,7 +15,10 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
   .scene-bg { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 0; }
-  .stage { position: absolute; left: 122px; width: 656px; top: 326px; height: 820px; z-index: 10; pointer-events: none; }
+  .stage {
+    position: absolute; left: 122px; width: 656px; top: 360px; height: 1020px;
+    z-index: 10; pointer-events: none; display: flex; flex-direction: column; justify-content: center;
+  }
   .eyebrow {
     font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 28px;
     letter-spacing: 3.2px; text-transform: uppercase; color: #AE5032;
@@ -24,11 +27,11 @@
   .eyebrow::before { content: ""; display: inline-block; width: 26px; height: 2.5px; background: #AE5032; }
   .headline {
     font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
-    font-size: 62px; line-height: 1.03; color: #2B2D31; letter-spacing: -0.5px;
+    font-size: 64px; line-height: 1.03; color: #2B2D31; letter-spacing: -0.5px;
   }
   .stat-num {
     font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
-    font-variant-numeric: lining-nums tabular-nums; letter-spacing: -1.5px; line-height: 0.94;
+    font-variant-numeric: lining-nums tabular-nums; letter-spacing: -1.5px; line-height: 1.0;
   }
   .sub-line {
     font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 28px;
@@ -41,23 +44,23 @@
     <img class="scene-bg" src="../assets/bgs/bg_04_ft_ledger.png">
     <div class="stage">
       <div class="eyebrow">LOAN BREAKDOWN</div>
-      <div class="headline" style="margin-bottom:32px;">The Buying Math</div>
+      <div class="headline" style="margin-bottom:36px;">The Buying Math</div>
       <div style="background:#FDFBF7;border:1px solid rgba(43,45,49,0.20);padding:28px 34px;box-shadow:0 8px 20px rgba(43,45,49,0.06);">
-        <div id="s4-r1" style="display:flex;justify-content:space-between;align-items:baseline;padding:20px 0;border-bottom:1px solid rgba(43,45,49,0.16);opacity:0.32;">
+        <div id="s4-r1" style="display:flex;justify-content:space-between;align-items:baseline;padding:22px 0;border-bottom:1px solid rgba(43,45,49,0.16);opacity:0.32;">
           <span class="sub-line" style="color:#2B2D31;">Paid Upfront</span>
           <span class="stat-num" style="font-size:54px;color:#2B2D31;">25%</span>
         </div>
-        <div id="s4-r2" style="display:flex;justify-content:space-between;align-items:baseline;padding:20px 0;border-bottom:1px solid rgba(43,45,49,0.16);opacity:0.32;">
+        <div id="s4-r2" style="display:flex;justify-content:space-between;align-items:baseline;padding:22px 0;border-bottom:1px solid rgba(43,45,49,0.16);opacity:0.32;">
           <span class="sub-line" style="color:#2B2D31;">Loan Tenure</span>
           <span class="stat-num" style="font-size:54px;color:#2B2D31;">20 Years</span>
         </div>
-        <div id="s4-r3" style="display:flex;justify-content:space-between;align-items:baseline;padding:20px 0;opacity:0.32;">
-          <span class="sub-line" style="color:#2B2D31;">Interest Rate</span>
-          <span class="stat-num" style="font-size:54px;color:#2B2D31;">8.5% p.a.</span>
+        <div id="s4-r3" style="display:flex;justify-content:space-between;align-items:baseline;padding:22px 0;opacity:0.32;">
+          <span class="sub-line" style="color:#2B2D31;">Interest</span>
+          <span class="stat-num" style="font-size:54px;color:#2B2D31;">8.5%</span>
         </div>
       </div>
-      <div id="s4-emi" style="margin-top:34px;padding:24px 32px;background:#2B2D31;border-left:6px solid #AE5032;display:flex;justify-content:space-between;align-items:baseline;opacity:0.20;">
-        <span style="font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:30px;color:#FAF7F2;letter-spacing:1.5px;">MONTHLY EMI</span>
+      <div id="s4-emi" style="margin-top:36px;padding:26px 32px;background:#2B2D31;border-left:6px solid #AE5032;display:flex;justify-content:space-between;align-items:baseline;opacity:0.20;">
+        <span style="font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:28px;color:#FAF7F2;letter-spacing:1.2px;">MONTHLY PAYMENT</span>
         <span class="stat-num" style="font-size:74px;color:#FAF7F2;">~&#8377;98,000</span>
       </div>
     </div>

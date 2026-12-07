@@ -15,7 +15,10 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
   .scene-bg { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 0; }
-  .stage { position: absolute; left: 122px; width: 656px; top: 326px; height: 820px; z-index: 10; pointer-events: none; }
+  .stage {
+    position: absolute; left: 122px; width: 656px; top: 360px; height: 1020px;
+    z-index: 10; pointer-events: none; display: flex; flex-direction: column; justify-content: center;
+  }
   .eyebrow {
     font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 28px;
     letter-spacing: 3.2px; text-transform: uppercase; color: #AE5032;
@@ -24,11 +27,11 @@
   .eyebrow::before { content: ""; display: inline-block; width: 26px; height: 2.5px; background: #AE5032; }
   .headline {
     font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
-    font-size: 62px; line-height: 1.03; color: #2B2D31; letter-spacing: -0.5px;
+    font-size: 64px; line-height: 1.03; color: #2B2D31; letter-spacing: -0.5px;
   }
   .stat-num {
     font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
-    font-variant-numeric: lining-nums tabular-nums; letter-spacing: -1.5px; line-height: 0.94;
+    font-variant-numeric: lining-nums tabular-nums; letter-spacing: -1.5px; line-height: 1.0;
   }
   .sub-line {
     font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 28px;
@@ -41,18 +44,18 @@
     <img class="scene-bg" src="../assets/bgs/bg_02_graph_vellum.png">
     <div class="stage">
       <div class="eyebrow">THE HIDDEN CATCH</div>
-      <div class="headline" style="margin-bottom:34px;">Rent Keeps Rising.</div>
-      <div style="background:#FDFBF7;border:1px solid rgba(43,45,49,0.18);padding:34px 30px 28px;box-shadow:0 8px 20px rgba(43,45,49,0.08);">
+      <div class="headline" style="margin-bottom:36px;">Rent Keeps Rising.</div>
+      <div style="background:#FDFBF7;border:1px solid rgba(43,45,49,0.18);padding:36px 30px 30px;box-shadow:0 8px 20px rgba(43,45,49,0.08);">
         <svg viewBox="0 0 596 340" width="596" height="340" style="overflow:visible;">
           <line x1="20" y1="285" x2="570" y2="285" stroke="#2B2D31" stroke-width="2.5"/>
           <path id="s2-line" d="M 40 250 L 170 250 L 170 198 L 300 198 L 300 138 L 430 138 L 430 72 L 545 72" fill="none" stroke="#AE5032" stroke-width="6" stroke-linecap="square" stroke-dasharray="900" stroke-dashoffset="900"/>
           <polygon id="s2-arrow" points="540,56 572,72 540,88" fill="#AE5032" opacity="0"/>
-          <text x="40" y="324" fill="#5A5752" font-family="Josefin Sans, sans-serif" font-weight="600" font-size="28">YR 1</text>
-          <text x="275" y="324" fill="#5A5752" font-family="Josefin Sans, sans-serif" font-weight="600" font-size="28">YR 5</text>
-          <text x="495" y="324" fill="#AE5032" font-family="Josefin Sans, sans-serif" font-weight="600" font-size="28">YR 10</text>
+          <text x="32" y="324" fill="#5A5752" font-family="Josefin Sans, sans-serif" font-weight="600" font-size="28">Year 1</text>
+          <text x="260" y="324" fill="#5A5752" font-family="Josefin Sans, sans-serif" font-weight="600" font-size="28">Year 5</text>
+          <text x="480" y="324" fill="#AE5032" font-family="Josefin Sans, sans-serif" font-weight="600" font-size="28">Year 10</text>
         </svg>
       </div>
-      <div id="s2-stamp" style="margin-top:34px;display:inline-block;background:#2B2D31;color:#FAF7F2;padding:14px 30px;font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:32px;letter-spacing:2px;border-left:5px solid #AE5032;opacity:0.22;">&#8377;0 OWNERSHIP</div>
+      <div id="s2-stamp" style="margin-top:36px;align-self:flex-start;background:#2B2D31;color:#FAF7F2;padding:16px 32px;font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:32px;letter-spacing:1.5px;border-left:5px solid #AE5032;opacity:0.22;">Never Becomes Yours</div>
     </div>
   </div>
   <script>

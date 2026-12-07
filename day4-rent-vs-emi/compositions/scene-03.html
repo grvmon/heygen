@@ -15,7 +15,10 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
   .scene-bg { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 0; }
-  .stage { position: absolute; left: 122px; width: 656px; top: 326px; height: 820px; z-index: 10; pointer-events: none; }
+  .stage {
+    position: absolute; left: 122px; width: 656px; top: 360px; height: 1020px;
+    z-index: 10; pointer-events: none; display: flex; flex-direction: column; justify-content: center;
+  }
   .eyebrow {
     font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 28px;
     letter-spacing: 3.2px; text-transform: uppercase; color: #AE5032;
@@ -24,11 +27,11 @@
   .eyebrow::before { content: ""; display: inline-block; width: 26px; height: 2.5px; background: #AE5032; }
   .headline {
     font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
-    font-size: 62px; line-height: 1.03; color: #2B2D31; letter-spacing: -0.5px;
+    font-size: 64px; line-height: 1.03; color: #2B2D31; letter-spacing: -0.5px;
   }
   .stat-num {
     font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
-    font-variant-numeric: lining-nums tabular-nums; letter-spacing: -1.5px; line-height: 0.94;
+    font-variant-numeric: lining-nums tabular-nums; letter-spacing: -1.5px; line-height: 1.0;
   }
   .sub-line {
     font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 28px;
@@ -41,12 +44,12 @@
     <img class="scene-bg" src="../assets/bgs/bg_03_travertine_slate.png">
     <div class="stage">
       <div class="eyebrow">SAME LIFESTYLE &middot; BUY</div>
-      <div class="headline" style="font-size:66px;margin-bottom:24px;">&#8377;1.5 Crore Home</div>
-      <div id="s3-art" style="position:relative;width:656px;height:540px;display:flex;justify-content:center;align-items:center;">
+      <div class="headline" style="font-size:66px;margin-bottom:28px;">&#8377;1.5 Crore Home</div>
+      <div id="s3-art" style="position:relative;width:656px;height:550px;display:flex;justify-content:center;align-items:center;">
         <div style="position:absolute;bottom:14px;width:540px;height:28px;background:#AE5032;opacity:0.25;"></div>
-        <img src="../assets/cutouts/day4_new_bengaluru_home.png" class="cutout-shadow" style="max-width:560px;max-height:520px;object-fit:contain;position:relative;z-index:2;">
+        <img src="../assets/cutouts/day4_new_bengaluru_home.png" class="cutout-shadow" style="max-width:570px;max-height:530px;object-fit:contain;position:relative;z-index:2;">
       </div>
-      <div class="sub-line" style="margin-top:20px;border-left:3px solid #AE5032;padding-left:16px;">Comparable Whitefield / Sarjapur flat</div>
+      <div class="sub-line" style="margin-top:22px;border-left:3px solid #AE5032;padding-left:16px;">Whitefield or Sarjapur home</div>
     </div>
   </div>
   <script>

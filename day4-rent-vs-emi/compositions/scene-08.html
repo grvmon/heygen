@@ -15,7 +15,10 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
   .scene-bg { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 0; }
-  .stage { position: absolute; left: 122px; width: 656px; top: 326px; height: 820px; z-index: 10; pointer-events: none; }
+  .stage {
+    position: absolute; left: 122px; width: 656px; top: 360px; height: 1020px;
+    z-index: 10; pointer-events: none; display: flex; flex-direction: column; justify-content: center;
+  }
   .eyebrow {
     font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 28px;
     letter-spacing: 3.2px; text-transform: uppercase; color: #AE5032;
@@ -24,11 +27,11 @@
   .eyebrow::before { content: ""; display: inline-block; width: 26px; height: 2.5px; background: #AE5032; }
   .headline {
     font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
-    font-size: 62px; line-height: 1.03; color: #2B2D31; letter-spacing: -0.5px;
+    font-size: 64px; line-height: 1.03; color: #2B2D31; letter-spacing: -0.5px;
   }
   .stat-num {
     font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
-    font-variant-numeric: lining-nums tabular-nums; letter-spacing: -1.5px; line-height: 0.94;
+    font-variant-numeric: lining-nums tabular-nums; letter-spacing: -1.5px; line-height: 1.0;
   }
   .sub-line {
     font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 28px;
@@ -40,17 +43,17 @@
   <div id="root" data-composition-id="scene-08" data-start="0" data-duration="4.15" data-width="1080" data-height="1920">
     <img class="scene-bg" src="../assets/bgs/bg_08_compass_sand.png">
     <div class="stage">
-      <div class="eyebrow">YEAR 10 REALITY CHECK</div>
-      <div class="headline" style="margin-bottom:44px;">Loan Balance Left</div>
-      <div style="background:#FDFBF7;border:1px solid rgba(43,45,49,0.20);padding:42px 34px;box-shadow:0 8px 20px rgba(43,45,49,0.06);">
-        <div style="display:flex;justify-content:space-between;margin-bottom:18px;">
+      <div class="eyebrow">AFTER 10 YEARS</div>
+      <div class="headline" style="margin-bottom:44px;">What You Still Owe</div>
+      <div style="background:#FDFBF7;border:1px solid rgba(43,45,49,0.20);padding:46px 34px;box-shadow:0 8px 20px rgba(43,45,49,0.06);">
+        <div style="display:flex;justify-content:space-between;margin-bottom:20px;">
           <span class="sub-line" style="color:#2B2D31;">Home Value</span>
           <span class="stat-num" style="font-size:46px;color:#2B2D31;">&#8377;2.69 Cr</span>
         </div>
-        <div style="width:100%;height:76px;background:#EFE7DA;border:2px solid #2B2D31;position:relative;overflow:hidden;">
+        <div style="width:100%;height:78px;background:#EFE7DA;border:2px solid #2B2D31;position:relative;overflow:hidden;">
           <div id="s8-loan" style="position:absolute;right:0;top:0;height:100%;width:0%;background:#AE5032;"></div>
         </div>
-        <div id="s8-note" style="display:flex;justify-content:space-between;align-items:baseline;margin-top:26px;opacity:0.25;">
+        <div id="s8-note" style="display:flex;justify-content:space-between;align-items:baseline;margin-top:28px;opacity:0.25;">
           <span class="sub-line" style="color:#AE5032;">Still Owed on Loan</span>
           <span class="stat-num" style="font-size:58px;color:#AE5032;">&#8377;79 Lakh</span>
         </div>
