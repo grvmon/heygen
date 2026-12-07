@@ -75,6 +75,20 @@ THEME_PRESETS = {
         "finish": "matte cotton paper tooth, subtle archival halftone dots, translucent masking tape",
         "mood": "restrained urban data journalism",
     },
+    "bengaluru-re": {
+        "idiom": "newsprint-editorial",
+        "palette": "titanium frost #FAFAFA, warm cream #FAF6EE, charcoal #2B2D31, matte terracotta #AE5032, sand #E9D9C5",
+        "type_style": "editorial serif headlines + architectural monospace coordinate ticks",
+        "finish": "subtle Bengaluru cadastre plot lines, fine drafting ticks, matte cotton tooth",
+        "mood": "architectural investigative urban report",
+    },
+    "blueprint-radial": {
+        "idiom": "modern-flat",
+        "palette": "warm cream #FAF6EE, obsidian #2B2D31, matte terracotta #AE5032",
+        "type_style": "editorial serif headlines paired with crisp geometric tabular labels",
+        "finish": "fine 28px drafting grid fading radially into smooth paper margins, subtle terracotta arc",
+        "mood": "clean architectural blueprint minimal",
+    },
     "american-retro": {
         "idiom": "american-retro",
         "palette": "bold retro primaries — terracotta red, mustard, teal, cream",
