@@ -9,7 +9,7 @@ The user gives a topic. You deliver a finished MP4 (1920x1080, H.264/AAC, defaul
 
 ## The look (why it works)
 
-It is a paper collage animated by hand. On a crisp Titanium Frost (`#FAFAFA`) board, a black-and-white photo or engraving is cut out with a thin `#FAFAFA` edge and a newspaper halftone dot screen, and slapped down on a painted terracotta gradient block (`#E88D67` → `#9E3F23`). Obsidian Black (`#2B2D31`) felt-pen notes circle and point at things, gradient brush underlines sit cleanly beneath key words, a grid panel and a clipped newspaper column sit behind, and big serif titles type on. The last beat lands on a ransom-note word. Everything moves "on twos", while the textures and line jitter move slowly, so it feels handmade rather than jittery, and every text element maintains WCAG 7AAA (`>= 7.0:1`) contrast. `#E88D67` → `#9E3F23` is the only accent gradient—don't use a dark background.
+It is a paper collage animated by hand. On a crisp Titanium Frost (`#FAFAFA`) or Warm Cream (`#FAF6EE`) board, a photo or engraving is cut out with a thin `#FAFAFA` sticker rim and a newspaper halftone dot screen, and mounted over an editorial terracotta block (`#E88D67` → `#9E3F23` in 16:9 explainers; locked solid `#AE5032` Matte Terracotta in 9:16 acre&key series). Obsidian Black (`#2B2D31`) ink notes/frames, hairline grid paper, and big serif headlines drive the hierarchy. Everything moves "on twos" (`steps(2)`/`steps(3)`), maintaining WCAG 7AAA (`>= 7.0:1`) contrast on readable copy. Never swap `#AE5032` out for off-brand peach/red in 9:16 series reels.
 
 ### Word-synced captions (`vox-ank` style)
 Every video automatically generates word-synced captions rendered above the beats:
@@ -42,14 +42,17 @@ Write like a sharp, curious human journalist with dry wit—never like a textboo
   2. **The Mechanism / Tension (Beats 2–3):** Relatable, concrete facts. Use short, rhythmic sentences (one breath each). Avoid dry abstractions; show physical objects (a missing chicken, an inverted bowl, a tickled foot).
   3. **The Deadpan Payoff (Final Beat):** Contrast the serious documentary framing (`FIG. 01`, forensic charts, alibi audits) with absurd human or canine reality. The sentence lands squarely on the final ransom-note word.
 - **Pacing Math:** About 2.6 spoken words per second: 10 s ≈ 25 words in 4 beats, 20 s ≈ 50 words in 6–7 beats, 30 s ≈ 75 words in 9–10 beats.
+- **Sub-30s Reel Cap (9:16 Series):** Target `28.0s–29.95s` strictly under `30.00s` (so VO breathes cleanly without rushing; if a master sits around `30.2s`, apply a smooth `setpts=0.988*PTS` + `atempo=1.0121` post-render pass rather than compressing narration unnaturally).
 - Show the user the script in one line before generating anything paid. Don't wait for approval unless they asked to review it.
 
-### Tactile Foley & Soundscape
+### Tactile Foley, Hook & Soundscape
 Every video layers tactile analog audio so the collage feels physically assembled on a desk:
-- **Tape Peels (`sfx_tape`):** Crisp adhesive pull-and-stick snaps accompany every tape tag and figure label.
-- **Marker Strokes (`sfx_marker`):** Soft, natural felt-pen drag sounds accompany handwritten circles and underlines.
-- **Paper Rustle (`sfx_sheet` & `sfx_slide`):** Cotton paper sliding friction triggers when sheets and charts enter.
-- **Card Slap (`sfx_slap`):** Tactile dull thuds when cut-out photos and ransom letters drop into place.
+- **0.00s Shutter Print-Jolt Hook (`sfx_shutter_snap`):** Open Scene 1 at `opacity: 1` (zero blank Frame 0) with a 3-frame `#2B2D31` / `#AE5032` ink registration flash (`0.04s–0.17s`) and inward-safe `steps(2)` jolt synced to `sfx_shutter_snap.mp3` (`0.00s`), followed cleanly by `#vo-main` (`0.12s`).
+- **Tape Peels & Ruler Ticks (`sfx_tape`, `sfx_ruler_tick`):** Crisp adhesive pull-and-stick snaps or rhythmic drafting-ruler ticks during bar/chart growth.
+- **Marker Strokes (`sfx_marker`):** Soft felt-pen drag sounds accompany handwritten circles and `#AE5032` underlines.
+- **Paper Transitions (`sfx_sheet`, `sfx_slide`, `sfx_whoosh_paper`):** Cotton paper sliding friction triggers when sheets enter or wipe between scenes.
+- **Pitched Stamp Triad (`sfx_stamp_low` → `sfx_stamp_mid` → `sfx_stamp_high`):** Escalating pitch stamps for A/B/C multi-card reveals, numeric chips, and tags (`sfx_slap` for photos).
+- **Silence-Drop Tension Release (`sfx_reverse_rise` → Dead Stop):** Duck `bed-act13` cleanly into `sfx_reverse_rise.mp3` right before the key twist/catch scene so the hero statement lands in dead silence, then accent with real-world cues (`sfx_lock_deny`, `sfx_key_clink`, `sfx_cash_ding`, `sfx_ui_click`) and an ascending `sfx_chime_c` → `sfx_chime_e` → `sfx_chime_g` finale triad.
 - **1-to-1 SFX ↔ Visual Motion Sync (Mandatory):** Every single SFX cue (`sfx-01` → `sfx-N`) MUST have a matching, timestamp-aligned on-screen micro-motion (scale pop `1.04 → 1.0`, `clipPath` wipe, row highlight `#F5EBDD`, stamp slam `y: -6 → 0`, bar fill, or cursor click) at that exact local timestamp so sight and sound hit together. Never place an unmotivated SFX cue over a static frame.
 
 ### 4. Storyboard
@@ -92,7 +95,7 @@ For each image:
 1. Run `VOX make <project> --draft` first (timing + layout + brush cache + half-res preview) and **inspect `<project>/out/contact.jpg`**: check for overlaps, cut-off hands/tags, stray cutout background, and beat sync.
 2. Fix points/cues/pan/push in `storyboard.json` and run full `VOX make <project>`.
     - Inspect **all 5 seam frames** around every scene cut (`review-seam-NN.jpg`) and full-resolution cutout PNGs before finalizing.
-3. **Run `VOX qc <project>`** (or `hyperframes check --at-transitions --no-cache` for HyperFrames builds) to audit geometry/bounds/overlaps, transition overshoot, safe zones, and WCAG contrast across rendered/sampled frames (`ERROR:` exits non-zero). Inspect specific frames with `VOX sheet <project> <frames…>` or `hyperframes snapshot --review`. During rapid fix iterations, validate via `check --at-transitions` + `snapshot --review` and run the final `.mp4` render once all checks pass (`0` errors, `0` layout/motion/craft/audio warnings).
+3. **Run `VOX qc <project>`** for storyboard/Remotion builds, or **`VOX qc-hf <project-dir> [--mp4 <path>]`** for HyperFrames HTML reels (plus `npx hyperframes lint` and `npx hyperframes check --json`) to audit 13yo readability/jargon, `#AE5032` palette discipline, blank Frame-0 prevention, logo-zone clutter, safe areas, non-overlapping audio tracks, and final `ffprobe` bounds (`< 30.0s`, `1080×1920`, `30 fps`, `h264`/`aac`). Inspect contact sheets via `read_file` before delivering.
 
 ### 8. Deliver
 
@@ -143,8 +146,14 @@ Follow these non-negotiable rules learned from production runs:
    - Never set `arrow_to` on an uncircled person/face point inside a cutout — arrows may only target **circled** elements (stopping at the outer rim), chart series points, or non-cutout targets.
    - Ensure chart `label` (`at`) and `clipping` boxes do not sit in the path of a `note` arrow.
    - `VOX qc` rejects any `_arrow` stroke that crosses non-source text/labels, crosses a `clipping`, targets an uncircled cutout interior, or slices across a cutout's head/face zone as an **`ERROR:`**.
-13. **13-Year-Old Plain English Copy:** Every visible headline, bucket chip, tag, and stamp must be understood immediately in one glance by a 13-year-old (`2–3` plain everyday words per chip, `0` corporate/technical jargon like `VENEER` / `VETTING` / `RESALE + RENT LIQUIDITY`, `0` redundant badge words already stated in the headline).
-14. **Harmonized Vertical Spacing Rhythm (Measure DOM Rects):** Never guess vertical alignment from CSS `top` alone (rotated cards, dashed outlines, multi-line hooks, and cutout transparent padding shift visual edges). Measure rendered bounding boxes and enforce balanced `9:16` rhythm across **Logo → Heading (`~40px`) → Hero Visual (`~45–55px`) → Chips (`~34–48px`) → Captions (`~135–175px`) → Skyline/Footer (`~135–150px`)** with zero top-bunching or large dead canyons.
+13. **13-Year-Old Plain English & Mute-Scroll Hook Gate (Enforced by `VOX qc` & `VOX qc-hf`):**
+   - **Zero Jargon Anywhere on Screen:** Audit **every** eyebrow, headline, chart header, bar label, card subtitle, checklist item, tag, and bio subline—not just chips—so a 13-year-old understands it in one glance. Ban realtor/finance jargon (`ALL-IN COST`, `COST AUDIT`, `BASE VS HANDOVER`, `FINANCED`, `UNDER-CONSTRUCTION`, `REGISTRATION`, `AMENITIES`, `FLOOR RISE`, `LIQUIDITY`, `ADVISORY`, `VETTING`, `VENEER`) and use plain everyday English (`THE REAL BILL`, `PRICE CHECK`, `TAG VS REAL BILL`, `PRICE TAG`, `FINAL BILL`, `BANK LOAN OK`, `POOL, GYM & EXTRAS`).
+   - **Self-Contained Mute-Scroll Frame 0:** Opening eyebrow + headline must make full sense with audio muted (clear subject + clear conflict, zero ambiguous fragments like `Can’t Buy ₹1.50 Cr.` without saying *what*).
+   - **0 Redundant Words:** Strip repeated words already clear from context.
+14. **Harmonized Vertical Spacing & Logo-Corner Hygiene (`VOX qc-hf`):**
+   - Never guess vertical alignment from CSS `top` alone. Measure rendered DOM bounding rects across `9:16` (`60..960 × 250..1470` Instagram Reels guardrail or `120..795 × 269..1248` cross-platform bar) for balanced rhythm (**Logo → Heading → Hero → Chips → Captions → Skyline**) with zero top-bunching or large dead gaps.
+   - **Clean Top-Right Logo Zone:** In `9:16` reels with a persistent top-right `#ak-logo` (`x >= 560, y <= 380`), scene backgrounds must be pushed-back clean paper (`bg_*_clean.jpg`)—never let heavy diagonal terracotta tears or high-contrast dark cutouts cross under or collide with the logo.
+   - **Tactile Props Only:** Never draw fake CSS gradient pushpins or cardboard triangles; use clean masking-tape strips (`rgba(235, 224, 198, 0.86)`) or high-res halftone paper cutouts.
 15. **Opaque Cut Seams & Physical Paper Transitions (No Blank / Ghost Frames):**
    - Never fade a scene out to `opacity: 0` before a cut or start primary elements at `opacity: 0` on frame `0` — this creates dead blank parchment frames and washed-out ghost blobs on `review-seam-NN.jpg`.
    - Open every scene at `opacity: 1` with punchy `steps(3)` transform snaps (`x`/`y`/`scale`), move backing slabs + tape + hero image together as one opaque unit (never flash bare pink/peach backing boxes), render pending checklist rows at muted `~0.30` opacity until highlighted (`1.0`), keep peel/reveal cutaways seated behind top layers before the top layer slides away, and never show a CTA shell with its action button (`Follow`) hidden.

@@ -57,3 +57,17 @@ After `VOX cutout`, **always open `<project>/public/img/<name>.png` immediately 
 - background left over → regenerate with a flatter shadowless backdrop, or raise `--tol`;
 - parts missing → lower `--tol` for engravings, or boost subject/backdrop separation;
 - warning about `> 1.4×` upscale → use a tighter-framed high-res source image (`scale <= 1.4×`) instead of upscaling a distant crop.
+
+## Clean Background Plates (`--kind bg-clean` for Persistent Top-Right Logo)
+
+When a `9:16` series carries a persistent top-right `#ak-logo` badge (`x >= 560, y <= 380`), **never** generate heavy diagonal terracotta cuts, dark ink stamps, or busy architectural sketches in the top-right corner. Use clean paper plates (`bg_*_clean.jpg`) where corner tears sit at the bottom or far top-left only:
+
+```text
+Subtle warm cream drafting / newsprint paper texture (#FAF6EE to #F4F0E8), hairline light taupe geometric grid and faint margin ticks, pushed-back matte archival print surface. Keep the entire upper-right quadrant completely clean, pale, and unobstructed with zero dark stains, zero terracotta shapes, zero borders, and zero text.
+```
+
+## Tactile Pins & Tape (Never Draw Fake CSS Gradient Props)
+
+Never synthesize pushpins, cork dots, or torn cardboard in raw CSS gradients—they flatten next to authentic halftone ink cutouts. Use either:
+- Translucent warm ivory masking tape (`rgba(235, 224, 198, 0.86)`) tilted `±1.5°–2°` with subtle `0 2px 4px` shadow; OR
+- A dedicated studio-lit halftone paper cutout generated cleanly and isolated via `VOX cutout`.
