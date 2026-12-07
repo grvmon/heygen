@@ -70,6 +70,8 @@ Every video layers tactile analog audio so the collage feels physically assemble
   - **Anti-Fatigue & Anti-Boredom:** Never stack `>= 3` SFX inside `0.20s`, and never leave `> 3.60s` between consecutive non-bed SFX beats during active scenes.
 - **1-to-1 SFX ↔ Visual Motion Sync (Mandatory):** Every single SFX cue (`sfx-01` → `sfx-N`) MUST have a matching, timestamp-aligned on-screen micro-motion (scale pop `1.04 → 1.0`, `clipPath` wipe, row highlight `#F5EBDD`, stamp slam `y: -6 → 0`, bar fill, or cursor click) at that exact local timestamp so sight and sound hit together. Never place an unmotivated SFX cue over a static frame.
 
+- **0–3s Visual Hook Selection (`VOX hooks`):** Every new Reel selects 1 of the 10 high-retention `0.00s–3.00s` visual hooks (`references/visual-hooks.md` / `VOX hooks --list` / `VOX hooks --render hook-01-redaction`) paired with `>= 2` SFX triggers in the first `2.60s` and an open-loop `[ 01 / 03 ]` progress breadcrumb or teased payoff row so viewers watch past `20s`.
+
 ### 4. Storyboard
 
 Create the project with `VOX new <project> --title "<title>"`, then write `<project>/storyboard.json`. Read `references/storyboard.md` now for the beat types, every field and a complete example. In short:
@@ -190,6 +192,7 @@ Follow these non-negotiable rules learned from production runs:
 - `scripts/vox.py`: the CLI for everything above (`VOX -h`, incl. `bgs`, `bakeoff`, `qc-hf`, `gate`, `selftest`).
 - `scripts/collage_styles.py`: ported `vox-director` `STYLE_LIBRARY` (`acrekey-series`, `bengaluru-re`, `blueprint-radial`, `newsprint-editorial`, `hybrid-3d-collage`; zero banned gold/mustard) + `compose_collage_prompt()` + Gemini Nano Banana bake-off runner.
 - `scripts/bg_studio.py`: procedural light-cream VOX background generator (`bengaluru-cadastre`, `drafting-halftone`, `blueprint-radial`, `torn-newsprint`) locked to `#FAF6EE`/`#AE5032` and validated by `_check_bg_color_family()`.
+- `scripts/hook_templates.py` & `references/visual-hooks.md`: 10 high-retention (`0.00s–3.00s`) mute-safe IG 9:16 Visual Hooks + headless Chrome contact-sheet renderer (`VOX hooks --preview`).
 - `references/bg_catalog.json`: self-contained 20-item owner-approved background catalog (`BG-01`..`BG-33`, `Q=94` JPEGs in `assets/bg/`).
 - `references/instagram-safe-zone-guardrails.md`: mandatory Acre&Key 4-format Instagram Creative Safe-Zone Guardrails (`9:16`, `4:5`, `1:1`, `16:9`) & 10-point Pre-Export Quality Checklist.
 - `scripts/layout.py`: beat layouts, mapping storyboard to scene.

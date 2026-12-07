@@ -1296,6 +1296,13 @@ def _qc_hf_dir(proj_dir, mp4_path=None, max_duration=30.0):
             warns.append(f'attention drop risk: {t1 - t0:.2f}s (>3.60s) without SFX cue between {id0} ({t0:.2f}s) and {id1} ({t1:.2f}s)')
     if len(sfx_starts) >= 2 and vo_end > 0 and (vo_end - sfx_starts[-1][0]) > 3.60:
         warns.append(f'attention drop risk: {vo_end - sfx_starts[-1][0]:.2f}s (>3.60s) tail without closing SFX after {sfx_starts[-1][1]}')
+    if sfx_starts and sum(1 for t, _ in sfx_starts if t <= 2.60) < 2:
+        warns.append('weak 0-3s audio hook: <2 SFX triggers in first 2.60s (scroll-stop risk)')
+    s1_p = p / 'compositions' / 'scene-01.html'
+    if s1_p.exists():
+        s1_txt = s1_p.read_text(encoding='utf-8')
+        if not re.search(r'(?:gsap\.|@keyframes|transition\s*:|requestAnimationFrame|document\.getElementById)', s1_txt):
+            warns.append('static 0-3s scene-01.html: no motion/tween keywords found (scroll-stop risk)')
     if hook_ok: info['checks_passed'] += 1
     for tid, segs in tracks.items():
         segs.sort()
@@ -1520,6 +1527,27 @@ def cmd_gen_bg(a):
         sp = out_dir / f'gen_bg_preview_{a.aspect.replace(":", "x")}.jpg'
         sheet.save(sp, quality=92)
         print('preview sheet:', sp)
+
+
+def cmd_hooks(a):
+    """List, preview (5x2 Chrome contact sheet), or render 1 of the 10 High-Retention Visual Hooks."""
+    sys.path.insert(0, str(SKILL / 'scripts'))
+    import hook_templates
+    if getattr(a, 'list', False) or (not getattr(a, 'preview', None) and not getattr(a, 'render', None)):
+        print(f'acre&key 10 High-Retention Visual Hooks (0.00s-3.00s):')
+        for hid in sorted(hook_templates.HOOK_SPECS):
+            h = hook_templates.HOOK_SPECS[hid]
+            print(f'  {hid:20s} | {h["name"]:30s} | {h["goal"]}')
+        return
+    if getattr(a, 'render', None):
+        html_out = hook_templates.render_hook_html(a.render)
+        out_p = Path(a.out).resolve() if getattr(a, 'out', None) else (Path.cwd() / f'{a.render}.html')
+        out_p.parent.mkdir(parents=True, exist_ok=True)
+        out_p.write_text(html_out, encoding='utf-8')
+        print(f'rendered hook starter -> {out_p}')
+    if getattr(a, 'preview', None):
+        sheet_p, hero_p = hook_templates.render_hooks_sheet(Path(a.preview).resolve(), hero_hook=getattr(a, 'hero', 'hook-01-redaction'))
+        print(f'visual hooks sheet -> {sheet_p} | hero sample -> {hero_p}')
 
 
 def cmd_make(a):
@@ -1768,6 +1796,26 @@ def cmd_selftest(a):
             errs.append('selftest audio guardrail missed >=3 SFX within 200ms')
         if not any('attention drop risk' in x for x in aw):
             errs.append('selftest audio guardrail missed >3.60s gap without SFX')
+        # 12. 10 High-Retention Visual Hooks validation + 0-3s single-SFX opener detection
+        import hook_templates
+        if len(hook_templates.HOOK_SPECS) != 10:
+            errs.append(f'expected 10 HOOK_SPECS, got {len(hook_templates.HOOK_SPECS)}')
+        for hid in sorted(hook_templates.HOOK_SPECS):
+            hdir = Path(bd) / f'hook_chk_{hid}'
+            (hdir / 'compositions').mkdir(parents=True)
+            (hdir / 'index.html').write_text('<div id="root" data-width="1080" data-height="1920"><div id="ak-logo">acre&amp;key</div></div>')
+            (hdir / 'compositions/scene-01.html').write_text(hook_templates.render_hook_html(hid))
+            he, hw, _ = _qc_hf_dir(hdir)
+            for h_err in he:
+                if 'missing matte terracotta' in h_err.lower() or 'off-palette' in h_err.lower() or 'jargon' in h_err.lower() or 'gold' in h_err.lower():
+                    errs.append(f'visual hook {hid} failed QC: {h_err}')
+        weak_dir = Path(bd) / 'weak_hook_test'
+        (weak_dir / 'compositions').mkdir(parents=True)
+        (weak_dir / 'compositions/scene-01.html').write_text('<div>STATIC POSTER</div>')
+        (weak_dir / 'index.html').write_text('<audio id="vo-main" data-start="0.00" data-duration="4.00" data-volume="1.0"></audio><audio id="sfx-1" data-start="0.00" data-duration="0.20" data-volume="0.6"></audio>')
+        _, ww, _ = _qc_hf_dir(weak_dir)
+        if not any('weak 0-3s audio hook' in x for x in ww) or not any('static 0-3s scene-01.html' in x for x in ww):
+            errs.append('selftest 0-3s hook density check missed weak opener')
     for e in errs: print('ERROR:', e)
     print(f'selftest: {"PASS (0 errors)" if not errs else f"FAIL ({len(errs)} errors)"}')
     if errs: raise SystemExit(1)
@@ -1809,10 +1857,11 @@ def main():
     s = sp.add_parser('bgs'); s.add_argument('--json', action='store_true'); s.add_argument('--qc', action='store_true')
     s = sp.add_parser('gen-bg'); s.add_argument('dir'); s.add_argument('--preset', default='all', choices=['all', 'bengaluru-cadastre', 'drafting-halftone', 'blueprint-radial', 'torn-newsprint']); s.add_argument('--aspect', default='9:16', choices=['9:16', '4:5', '1:1', '16:9'])
     s = sp.add_parser('bakeoff'); s.add_argument('dir'); s.add_argument('--scene', required=True); s.add_argument('--title', default=''); s.add_argument('--themes', default='newsprint-editorial,acrekey-series,hybrid-3d-collage'); s.add_argument('--aspect', default='9:16'); s.add_argument('--bg', default='warm cream paper'); s.add_argument('--res', default='2K'); s.add_argument('--model', default='gemini-nano-banana-2.1'); s.add_argument('--dry-run', action='store_true')
+    s = sp.add_parser('hooks'); s.add_argument('--list', action='store_true'); s.add_argument('--preview'); s.add_argument('--hero', default='hook-01-redaction'); s.add_argument('--render'); s.add_argument('--out')
     s = sp.add_parser('sheet'); s.add_argument('project'); s.add_argument('frames', nargs='+')
     a = ap.parse_args()
     {'setup': cmd_setup, 'doctor': cmd_doctor, '_tex': lambda a: make_textures(HOME / 'tex'), 'selftest': cmd_selftest, 'new': cmd_new, 'grid': cmd_grid, 'cutout': cmd_cutout, 'say': cmd_say,
-     'join': cmd_join, 'timing': cmd_timing, 'build': cmd_build, 'brush': cmd_brush, 'render': cmd_render, 'make': cmd_make, 'sheet': cmd_sheet, 'qc': cmd_qc, 'qc-hf': cmd_qc_hf, 'gate': cmd_gate, 'bgs': cmd_bgs, 'gen-bg': cmd_gen_bg, 'bakeoff': cmd_bakeoff}[a.cmd](a)
+     'join': cmd_join, 'timing': cmd_timing, 'build': cmd_build, 'brush': cmd_brush, 'render': cmd_render, 'make': cmd_make, 'sheet': cmd_sheet, 'qc': cmd_qc, 'qc-hf': cmd_qc_hf, 'gate': cmd_gate, 'bgs': cmd_bgs, 'gen-bg': cmd_gen_bg, 'bakeoff': cmd_bakeoff, 'hooks': cmd_hooks}[a.cmd](a)
 
 
 if __name__ == '__main__':
