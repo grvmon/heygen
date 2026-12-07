@@ -1,0 +1,624 @@
+{
+  "audio": "assets/vo.mp3",
+  "language": "en",
+  "words": [
+    {
+      "text": "If",
+      "start": 0.1,
+      "end": 0.2,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "you've",
+      "start": 0.24,
+      "end": 0.4,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "got",
+      "start": 0.44,
+      "end": 0.58,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "one",
+      "start": 0.72,
+      "end": 0.82,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "and",
+      "start": 0.84,
+      "end": 0.9,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "a",
+      "start": 0.94,
+      "end": 0.98,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "half",
+      "start": 1.02,
+      "end": 1.2,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "crore",
+      "start": 1.24,
+      "end": 1.42,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "to",
+      "start": 1.46,
+      "end": 1.54,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "buy",
+      "start": 1.58,
+      "end": 1.7,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "a",
+      "start": 1.76,
+      "end": 1.8,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "home",
+      "start": 1.86,
+      "end": 2,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "in",
+      "start": 2.04,
+      "end": 2.12,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "Bengaluru,",
+      "start": 2.18,
+      "end": 2.8,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "you",
+      "start": 3.18,
+      "end": 3.32,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "cannot",
+      "start": 3.38,
+      "end": 3.74,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "afford",
+      "start": 3.78,
+      "end": 4.04,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "a",
+      "start": 4.08,
+      "end": 4.12,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "one",
+      "start": 4.16,
+      "end": 4.24,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "and",
+      "start": 4.26,
+      "end": 4.32,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "a",
+      "start": 4.36,
+      "end": 4.4,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "half",
+      "start": 4.44,
+      "end": 4.6,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "crore",
+      "start": 4.66,
+      "end": 4.84,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "flat",
+      "start": 4.9,
+      "end": 5.16,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "because",
+      "start": 5.36,
+      "end": 5.6,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "that",
+      "start": 5.66,
+      "end": 5.84,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "flat",
+      "start": 5.9,
+      "end": 6.12,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "could",
+      "start": 6.18,
+      "end": 6.4,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "actually",
+      "start": 6.5,
+      "end": 6.86,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "cost",
+      "start": 6.9,
+      "end": 7.14,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "you",
+      "start": 7.2,
+      "end": 7.3,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "one",
+      "start": 7.52,
+      "end": 7.64,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "crore",
+      "start": 7.74,
+      "end": 7.98,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "and",
+      "start": 8.02,
+      "end": 8.119,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "seventy-five",
+      "start": 8.28,
+      "end": 8.96,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "lakh.",
+      "start": 9.06,
+      "end": 9.34,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "Around",
+      "start": 9.5,
+      "end": 9.78,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "six",
+      "start": 9.88,
+      "end": 10.08,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "lakh",
+      "start": 10.14,
+      "end": 10.3,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "twenty-five",
+      "start": 10.34,
+      "end": 10.76,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "thousand",
+      "start": 10.84,
+      "end": 11.2,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "goes",
+      "start": 11.28,
+      "end": 11.48,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "towards",
+      "start": 11.52,
+      "end": 11.82,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "GST,",
+      "start": 11.92,
+      "end": 12.34,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "nine",
+      "start": 12.54,
+      "end": 12.74,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "lakh",
+      "start": 12.8,
+      "end": 13.02,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "towards",
+      "start": 13.06,
+      "end": 13.34,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "stamp",
+      "start": 13.4,
+      "end": 13.6,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "duty,",
+      "start": 13.68,
+      "end": 13.92,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "and",
+      "start": 14.08,
+      "end": 14.24,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "another",
+      "start": 14.32,
+      "end": 14.64,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "ten",
+      "start": 14.68,
+      "end": 14.86,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "lakh",
+      "start": 14.94,
+      "end": 15.18,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "for",
+      "start": 15.24,
+      "end": 15.36,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "floor",
+      "start": 15.42,
+      "end": 15.6,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "rise",
+      "start": 15.68,
+      "end": 15.94,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "and",
+      "start": 16,
+      "end": 16.1,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "parking.",
+      "start": 16.2,
+      "end": 16.52,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "But",
+      "start": 16.64,
+      "end": 16.88,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "here's",
+      "start": 17.08,
+      "end": 17.28,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "the",
+      "start": 17.3,
+      "end": 17.38,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "catch.",
+      "start": 17.44,
+      "end": 17.76,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "Banks",
+      "start": 18.1,
+      "end": 18.42,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "won't",
+      "start": 18.58,
+      "end": 18.8,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "finance",
+      "start": 18.88,
+      "end": 19.24,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "stamp",
+      "start": 19.28,
+      "end": 19.48,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "duty.",
+      "start": 19.54,
+      "end": 19.76,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "That",
+      "start": 19.84,
+      "end": 19.96,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "means",
+      "start": 20.02,
+      "end": 20.32,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "you",
+      "start": 20.5,
+      "end": 20.56,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "need",
+      "start": 20.6,
+      "end": 20.8,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "nine",
+      "start": 20.9,
+      "end": 21.12,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "lakh",
+      "start": 21.18,
+      "end": 21.34,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "in",
+      "start": 21.38,
+      "end": 21.46,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "cash",
+      "start": 21.6,
+      "end": 21.94,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "before",
+      "start": 22.12,
+      "end": 22.38,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "you",
+      "start": 22.44,
+      "end": 22.54,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "even",
+      "start": 22.62,
+      "end": 22.8,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "get",
+      "start": 22.86,
+      "end": 22.96,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "the",
+      "start": 23,
+      "end": 23.1,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "keys.",
+      "start": 23.16,
+      "end": 23.54,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "That's",
+      "start": 23.8,
+      "end": 24.1,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "day",
+      "start": 24.18,
+      "end": 24.32,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "five.",
+      "start": 24.42,
+      "end": 24.64,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "Tomorrow",
+      "start": 24.72,
+      "end": 25.1,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "we're",
+      "start": 25.3,
+      "end": 25.44,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "finding",
+      "start": 25.5,
+      "end": 25.74,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "out",
+      "start": 25.8,
+      "end": 25.96,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "what",
+      "start": 26,
+      "end": 26.18,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "two",
+      "start": 26.22,
+      "end": 26.34,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "and",
+      "start": 26.36,
+      "end": 26.44,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "a",
+      "start": 26.48,
+      "end": 26.5,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "half",
+      "start": 26.56,
+      "end": 26.74,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "crore",
+      "start": 26.8,
+      "end": 27.1,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "actually",
+      "start": 27.22,
+      "end": 27.56,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "buys",
+      "start": 27.62,
+      "end": 27.86,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "you",
+      "start": 27.92,
+      "end": 28.06,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "in",
+      "start": 28.12,
+      "end": 28.22,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "Whitefield,",
+      "start": 28.28,
+      "end": 28.74,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "Sarjapur,",
+      "start": 28.98,
+      "end": 29.46,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "and",
+      "start": 29.62,
+      "end": 29.74,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "North",
+      "start": 29.82,
+      "end": 30,
+      "speaker": "speaker_0"
+    },
+    {
+      "text": "Bengaluru.",
+      "start": 30.06,
+      "end": 30.5,
+      "speaker": "speaker_0"
+    }
+  ]
+}

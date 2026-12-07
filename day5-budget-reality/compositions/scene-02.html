@@ -1,0 +1,95 @@
+<template>
+  <style>
+  @font-face {
+    font-family: 'Cormorant Garamond';
+    src: url('assets/brand-kit/bkit_c9b3d415b3/Cormorant-Garamond-700-font-1-woff2-abe816658119.woff2') format('woff2');
+    font-weight: 700; font-style: normal; font-display: swap;
+  }
+  @font-face {
+    font-family: 'Josefin Sans';
+    src: url('assets/brand-kit/bkit_c9b3d415b3/Josefin-Sans-600-font-0-woff2-94970cbe38a0.woff2') format('woff2');
+    font-weight: 600; font-style: normal; font-display: swap;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  #root { width: 1080px; height: 1920px; position: relative; overflow: hidden; background: transparent; font-family: 'Josefin Sans', sans-serif; pointer-events: none; }
+  .bg-layer { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 0; transform: scaleX(-1); }
+
+  .ed-hdr { position: absolute; top: 382px; left: 72px; right: 128px; z-index: 28; display: flex; align-items: flex-start; gap: 16px; }
+  .ed-num { background: #AE5032; color: #FFFFFF; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 40px; width: 72px; height: 72px; display: flex; align-items: center; justify-content: center; box-shadow: 4px 5px 0 rgba(43,45,49,0.22); flex-shrink: 0; margin-top: 8px; }
+  .ed-titles { display: flex; flex-direction: column; align-items: flex-start; }
+  .ed-eyebrow { background: #2B2D31; color: #FAFAFA; font-size: 22px; font-weight: 600; letter-spacing: 3px; padding: 7px 18px 5px; margin-bottom: -4px; z-index: 2; }
+  .ed-title-box { position: relative; background-color: #FAFAFA; background-image: linear-gradient(to right, rgba(43,45,49,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(43,45,49,0.06) 1px, transparent 1px); background-size: 22px 22px; color: #2B2D31; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 56px; line-height: 1.05; padding: 14px 28px 16px; box-shadow: 6px 8px 0 rgba(43,45,49,0.16); transform: rotate(-0.7deg); }
+  .tape-sm { position: absolute; top: -12px; right: 24px; width: 92px; height: 24px; background: rgba(235, 224, 198, 0.86); box-shadow: 0 2px 4px rgba(0,0,0,0.10); transform: rotate(2deg); }
+
+  /* Video 2 Deal Audit Bar Chart Card */
+  .audit-card { position: absolute; top: 565px; left: 72px; right: 128px; background: #FFFFFF; border: 1.5px solid rgba(43,45,49,0.18); box-shadow: 8px 10px 0 rgba(43,45,49,0.14); padding: 30px 32px; z-index: 26; }
+  .tape-bar { position: absolute; top: -14px; right: 64px; width: 120px; height: 28px; background: rgba(235, 224, 198, 0.85); box-shadow: 0 2px 5px rgba(0,0,0,0.12); transform: rotate(-1.5deg); }
+  .audit-top { display: flex; justify-content: space-between; font-size: 22px; font-weight: 600; letter-spacing: 2.5px; margin-bottom: 18px; }
+  .audit-top .left { color: #2B2D31; }
+  .audit-top .right { color: #AE5032; }
+  .bar-row { display: flex; align-items: center; gap: 18px; margin-bottom: 14px; }
+  .bar-row:last-child { margin-bottom: 0; }
+  .bar-lbl { width: 190px; font-size: 22px; font-weight: 600; letter-spacing: 1.5px; color: #2B2D31; }
+  .bar-track { flex: 1; height: 28px; background: #ECEAE4; position: relative; overflow: hidden; display: flex; }
+  .bar-fill-dark { width: 76%; height: 100%; background: #2B2D31; transform-origin: left center; }
+  .bar-fill-copper { width: 76%; height: 100%; background: #AE5032; transform-origin: left center; }
+  .bar-fill-stripe { width: 22%; height: 100%; background: repeating-linear-gradient(-45deg, #2B2D31, #2B2D31 8px, #AE5032 8px, #AE5032 16px); transform-origin: left center; }
+  .bar-val { width: 140px; text-align: right; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 32px; color: #2B2D31; }
+  .bar-val.red { color: #AE5032; }
+
+  /* Halftone Dot Stage + Cutout */
+  .cutout-zone { position: absolute; top: 835px; left: 72px; right: 128px; height: 470px; display: flex; justify-content: center; align-items: center; z-index: 24; }
+  .halftone-mat { position: relative; width: 740px; height: 430px; background-image: radial-gradient(rgba(174, 80, 50, 0.34) 2.5px, transparent 2.5px); background-size: 18px 18px; display: flex; justify-content: center; align-items: center; }
+  .cutout-img { max-height: 92%; max-width: 90%; object-fit: contain; filter: drop-shadow(10px 14px 20px rgba(43,45,49,0.28)); transform: rotate(-6deg); }
+  .paper-tag { position: absolute; bottom: 26px; right: 34px; background: #AE5032; color: #FFFFFF; font-size: 23px; font-weight: 600; letter-spacing: 2.5px; padding: 10px 22px 8px; border: 2px solid #2B2D31; transform: rotate(-2.5deg); box-shadow: 4px 6px 0 rgba(43,45,49,0.24); }
+  </style>
+  <div data-hf-id="hf-7e14" id="root" data-composition-id="scene-02" data-start="0" data-duration="4.20" data-width="1080" data-height="1920">
+    <img data-hf-id="hf-grst" class="bg-layer" src="assets/bg/bg_04_drafting.jpg" alt="Background" />
+
+    <div data-hf-id="hf-as6d" id="s2-hdr" class="clip ed-hdr" data-start="0" data-duration="4.20" data-track-index="1">
+      <div data-hf-id="hf-y63u" class="ed-num">02</div>
+      <div data-hf-id="hf-1nu1" class="ed-titles">
+        <div data-hf-id="hf-nwh7" class="ed-eyebrow">TRUE ALL-IN COST</div>
+        <div data-hf-id="hf-epgs" class="ed-title-box"><div data-hf-id="hf-bftd" class="tape-sm"></div>Actually Costs ₹1.75 Cr.</div>
+      </div>
+    </div>
+
+    <div data-hf-id="hf-6zmr" id="s2-audit" class="clip audit-card" data-start="0" data-duration="4.20" data-track-index="2">
+      <div data-hf-id="hf-edc0" class="tape-bar"></div>
+      <div data-hf-id="hf-i5gr" class="audit-top"><span data-hf-id="hf-m2s4" class="left">COST AUDIT</span><span data-hf-id="hf-g0i2" class="right">BASE VS HANDOVER</span></div>
+      <div data-hf-id="hf-vxho" class="bar-row">
+        <div data-hf-id="hf-8tce" class="bar-lbl">LISTED PRICE</div>
+        <div data-hf-id="hf-2kxp" class="bar-track"><div data-hf-id="hf-g4kp" id="s2-b1" class="bar-fill-dark"></div></div>
+        <div data-hf-id="hf-ngjv" class="bar-val">₹1.50 Cr</div>
+      </div>
+      <div data-hf-id="hf-x17o" class="bar-row">
+        <div data-hf-id="hf-wu8o" class="bar-lbl">ALL-IN COST</div>
+        <div data-hf-id="hf-dok1" class="bar-track"><div data-hf-id="hf-cwy7" id="s2-b2" class="bar-fill-copper"></div><div data-hf-id="hf-yebe" id="s2-b3" class="bar-fill-stripe"></div></div>
+        <div data-hf-id="hf-ytv9" class="bar-val red">₹1.75 Cr</div>
+      </div>
+    </div>
+
+    <div data-hf-id="hf-y8fc" id="s2-stage" class="clip cutout-zone" data-start="0" data-duration="4.20" data-track-index="3">
+      <div data-hf-id="hf-h71i" class="halftone-mat">
+        <img data-hf-id="hf-pkml" id="s2-img" class="cutout-img" src="assets/cutouts/brass_key_cutout.png" alt="Brass Key" />
+        <div data-hf-id="hf-af03" id="s2-tag" class="paper-tag">+₹25 LAKH EXTRAS</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ defaults: { ease: "steps(3)", overwrite: "auto" }, paused: true });
+    gsap.set("#s2-b1", { scaleX: 0 });
+    gsap.set("#s2-b2", { scaleX: 0 });
+    gsap.set("#s2-b3", { scaleX: 0 });
+    gsap.set("#s2-tag", { opacity: 0, scale: 1.12 });
+    tl.to("#s2-b1", { scaleX: 1, duration: 0.35, ease: "steps(4)" }, 0.15);
+    tl.to("#s2-b2", { scaleX: 1, duration: 0.35, ease: "steps(4)" }, 0.65);
+    tl.to("#s2-b3", { scaleX: 1, duration: 0.30, ease: "steps(3)" }, 2.10);
+    tl.to("#s2-tag", { opacity: 1, scale: 1, duration: 0.22, ease: "steps(3)" }, 2.25);
+    tl.to("#s2-img", { rotation: -4.5, y: -4, duration: 0.45, ease: "steps(2)", repeat: 7, yoyo: true }, 0.25);
+    tl.to("#root > .clip", { x: -60, opacity: 0, duration: 0.24, ease: "steps(3)" }, 3.94);
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-02"] = tl;
+    tl.seek(0);
+  </script>
+</template>
