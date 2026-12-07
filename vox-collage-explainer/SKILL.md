@@ -50,6 +50,7 @@ Every video layers tactile analog audio so the collage feels physically assemble
 - **Marker Strokes (`sfx_marker`):** Soft, natural felt-pen drag sounds accompany handwritten circles and underlines.
 - **Paper Rustle (`sfx_sheet` & `sfx_slide`):** Cotton paper sliding friction triggers when sheets and charts enter.
 - **Card Slap (`sfx_slap`):** Tactile dull thuds when cut-out photos and ransom letters drop into place.
+- **1-to-1 SFX ↔ Visual Motion Sync (Mandatory):** Every single SFX cue (`sfx-01` → `sfx-N`) MUST have a matching, timestamp-aligned on-screen micro-motion (scale pop `1.04 → 1.0`, `clipPath` wipe, row highlight `#F5EBDD`, stamp slam `y: -6 → 0`, bar fill, or cursor click) at that exact local timestamp so sight and sound hit together. Never place an unmotivated SFX cue over a static frame.
 
 ### 4. Storyboard
 
