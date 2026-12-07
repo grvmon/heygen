@@ -84,6 +84,7 @@
     const tl = gsap.timeline({ defaults: { ease: "steps(4)", overwrite: "auto" }, paused: true });
     tl.fromTo("#s5-art", { y: 12 }, { y: 0, duration: 0.22 }, 0.00);
     tl.fromTo("#s5-cutout", { rotateY: -6, rotateZ: -1.5, y: 6 }, { rotateY: 6, rotateZ: 1.5, y: -9, duration: 1.0, ease: "sine.inOut", yoyo: true, repeat: 2 }, 0.08);
+    tl.to("#host-scene-05 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(3) > div", { scale: 1.03, duration: 0.14, yoyo: true, repeat: 1 }, 2.99);
     window.__timelines = window.__timelines || {};
     window.__timelines["scene-05"] = tl;
     tl.seek(0);

@@ -80,6 +80,7 @@
     const tl = gsap.timeline({ defaults: { ease: "steps(4)", overwrite: "auto" }, paused: true });
     tl.fromTo("#s3-art", { x: 18 }, { x: 0, duration: 0.24 }, 0.00);
     tl.fromTo("#s3-cutout", { rotateY: 6, rotateX: -2, y: 6 }, { rotateY: -6, rotateX: 3, y: -10, duration: 1.15, ease: "sine.inOut", yoyo: true, repeat: 2 }, 0.10);
+    tl.fromTo("#host-scene-03 > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(4)", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.28, ease: "power2.out" }, 0.44);
     window.__timelines = window.__timelines || {};
     window.__timelines["scene-03"] = tl;
     tl.seek(0);

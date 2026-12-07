@@ -87,7 +87,7 @@
     const tl = gsap.timeline({ defaults: { ease: "steps(4)", overwrite: "auto" }, paused: true });
     tl.to("#s2-line", { strokeDashoffset: 0, duration: 1.10, ease: "power2.out" }, 0.15);
     tl.to("#s2-arrow", { opacity: 1, duration: 0.15 }, 1.22);
-    tl.to("#s2-stamp", { scale: 1.03, transformOrigin: "left center", duration: 0.20 }, 1.95);
+    tl.fromTo("#s2-stamp", { y: -6, scale: 1.04, transformOrigin: "left center" }, { y: 0, scale: 1.0, duration: 0.18, ease: "power2.out" }, 1.65);
     window.__timelines = window.__timelines || {};
     window.__timelines["scene-02"] = tl;
     tl.seek(0);

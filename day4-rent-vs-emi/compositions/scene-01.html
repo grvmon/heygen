@@ -94,9 +94,11 @@
     }, 0.00);
     tl.fromTo("#s1-art", { y: 12 }, { y: 0, duration: 0.25 }, 0.00);
     tl.fromTo("#s1-cutout", { rotateY: -7, rotateX: 3, y: 8 }, { rotateY: 7, rotateX: -3, y: -10, duration: 1.45, ease: "sine.inOut", yoyo: true, repeat: 3 }, 0.10);
-    tl.to("#s1-pulse", { scale: 1.04, transformOrigin: "left center", duration: 0.20 }, 2.48);
+    tl.to("#s1-pulse", { scale: 1.04, transformOrigin: "left center", duration: 0.18, yoyo: true, repeat: 1 }, 2.17);
+    tl.fromTo("#s1-art", { rotateZ: -2 }, { rotateZ: 0, duration: 0.22, ease: "power2.out" }, 3.23);
     tl.to("#s1-wf", { backgroundColor: "#8F361C", borderColor: "#8F361C", color: "#FFFFFF", duration: 0.16 }, 4.35);
     tl.to("#s1-sj", { backgroundColor: "#8F361C", borderColor: "#8F361C", color: "#FFFFFF", duration: 0.16 }, 5.15);
+    tl.to(["#s1-wf", "#s1-sj"], { scale: 1.04, duration: 0.14, yoyo: true, repeat: 1 }, 5.69);
     window.__timelines = window.__timelines || {};
     window.__timelines["scene-01"] = tl;
     tl.seek(0);
