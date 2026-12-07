@@ -776,10 +776,10 @@ def _text_box(el, beat_dur):
 
 def _ig_default_safe(W, H, sb=None):
     """Return canonical Instagram / platform safe-zone exclusions for (W, H)."""
+    if (W, H) in ((1080, 1350), (1080, 1080)):
+        return {'left': 50, 'right': 50, 'top': 50, 'bottom': 50}
     if (W, H) == (1080, 1920) or H > W:
         return {'left': 60, 'right': 120, 'top': 250, 'bottom': 320}
-    if (W, H) == (1080, 1350) or (W, H) == (1080, 1080):
-        return {'left': 50, 'right': 50, 'top': 50, 'bottom': 50}
     if isinstance(sb, dict) and sb.get('platform') == 'instagram':
         return {'left': 100, 'right': 100, 'top': 60, 'bottom': 60}
     return {'left': 60, 'right': 60, 'top': 80, 'bottom': 120}
@@ -1069,10 +1069,10 @@ def _strip_visible_text(html_src):
     return re.sub(r'\s+', ' ', html_lib.unescape(cleaned)).strip()
 
 
-def _check_bg_color_family(img_path):
+def _check_bg_color_family(img_path, fast=False):
     """Audit upper-70% paper surface against acre&key warm-cream luxury family -> (errs, metrics)."""
     import cv2, numpy as np
-    im = cv2.imread(str(img_path))
+    im = cv2.imread(str(img_path), cv2.IMREAD_REDUCED_COLOR_4 if fast else cv2.IMREAD_COLOR)
     if im is None:
         return [f'unreadable BG image: {img_path}'], {}
     arr = im[:, :, ::-1].astype(np.float32) / 255.0
@@ -1128,19 +1128,21 @@ def _qc_hf_dir(proj_dir, mp4_path=None, max_duration=30.0):
     banned_gold = {h.upper() for h in (tok.get('banned_gold_hex') or ['#C5A059', '#D4AF37', '#FFD700', '#E6BE8A', '#F4C430'])}
     dw_m = re.search(r'data-width=["\'](\d+)["\']', idx_src)
     dh_m = re.search(r'data-height=["\'](\d+)["\']', idx_src)
-    if dw_m and dh_m and (int(dw_m.group(1)), int(dh_m.group(1))) not in ((1080, 1920), (1080, 1350), (1080, 1080), (1920, 1080)):
-        errs.append(f'index.html: unsupported canvas {dw_m.group(1)}x{dh_m.group(1)} (must be 9:16/4:5/1:1/16:9)')
+    cw, ch = (int(dw_m.group(1)), int(dh_m.group(1))) if (dw_m and dh_m) else (1080, 1920)
+    if (cw, ch) not in ((1080, 1920), (1080, 1350), (1080, 1080), (1920, 1080)):
+        errs.append(f'index.html: unsupported canvas {cw}x{ch} (must be 9:16/4:5/1:1/16:9)')
+    ig_sf = _ig_default_safe(cw, ch, {'platform': 'instagram'})
     if has_ak_logo:
         for logo_blk in re.findall(r'#ak-logo\s*\{([^}]+)\}', idx_src):
             lt_m = re.search(r'(?<![-\w])top\s*:\s*(\d+)px', logo_blk)
             lr_m = re.search(r'(?<![-\w])right\s*:\s*(\d+)px', logo_blk)
             ll_m = re.search(r'(?<![-\w])left\s*:\s*(\d+)px', logo_blk)
-            if lt_m and int(lt_m.group(1)) < 250:
-                errs.append(f'index.html: #ak-logo top {lt_m.group(1)}px < 250px Instagram top safe-zone')
-            if lr_m and int(lr_m.group(1)) < 120:
-                errs.append(f'index.html: #ak-logo right {lr_m.group(1)}px < 120px Instagram action-rail safe-zone')
-            if ll_m and int(ll_m.group(1)) < 60:
-                errs.append(f'index.html: #ak-logo left {ll_m.group(1)}px < 60px Instagram left safe-zone')
+            if lt_m and int(lt_m.group(1)) < ig_sf['top']:
+                errs.append(f'index.html: #ak-logo top {lt_m.group(1)}px < {ig_sf["top"]}px Instagram top safe-zone')
+            if lr_m and int(lr_m.group(1)) < ig_sf['right']:
+                errs.append(f'index.html: #ak-logo right {lr_m.group(1)}px < {ig_sf["right"]}px Instagram action-rail safe-zone')
+            if ll_m and int(ll_m.group(1)) < ig_sf['left']:
+                errs.append(f'index.html: #ak-logo left {ll_m.group(1)}px < {ig_sf["left"]}px Instagram left safe-zone')
     all_css_src = idx_src + '\n' + '\n'.join(sp.read_text(encoding='utf-8') for sp in scenes)
     pal_ok = True
     if has_ak_logo and '#AE5032' not in all_css_src.upper():
@@ -1196,14 +1198,14 @@ def _qc_hf_dir(proj_dir, mp4_path=None, max_duration=30.0):
                 lm = re.search(r'(?<![-\w])left\s*:\s*(\d+)px', blk)
                 rm = re.search(r'(?<![-\w])right\s*:\s*(\d+)px', blk)
                 tm = re.search(r'(?<![-\w])top\s*:\s*(\d+)px', blk)
-                if lm and int(lm.group(1)) < 60:
-                    errs.append(f'{sp.name}: container left {lm.group(1)}px < 60px IG guardrail')
+                if lm and int(lm.group(1)) < ig_sf['left']:
+                    errs.append(f'{sp.name}: container left {lm.group(1)}px < {ig_sf["left"]}px IG guardrail')
                     prop_ok = False
-                if rm and int(rm.group(1)) < 120:
-                    errs.append(f'{sp.name}: container right {rm.group(1)}px < 120px IG guardrail')
+                if rm and int(rm.group(1)) < ig_sf['right']:
+                    errs.append(f'{sp.name}: container right {rm.group(1)}px < {ig_sf["right"]}px IG guardrail')
                     prop_ok = False
-                if tm and int(tm.group(1)) < 250:
-                    errs.append(f'{sp.name}: container top {tm.group(1)}px < 250px IG guardrail')
+                if tm and int(tm.group(1)) < ig_sf['top']:
+                    errs.append(f'{sp.name}: container top {tm.group(1)}px < {ig_sf["top"]}px IG guardrail')
                     prop_ok = False
         for img_m in re.finditer(r'<img[^>]+src=["\']([^"\']+)["\']', sc_src):
             src_rel = img_m.group(1)
@@ -1211,7 +1213,7 @@ def _qc_hf_dir(proj_dir, mp4_path=None, max_duration=30.0):
                 errs.append(f'{sp.name}: missing image asset {src_rel}')
                 prop_ok = False
         if sp.name == 'scene-01.html':
-            if re.search(r'gsap\.set\([^)]*#s1-hdr[^)]*opacity\s*:\s*0\b', sc_src) or re.search(r'gsap\.set\([^)]*\.mat-wrap[^)]*opacity\s*:\s*0\b', sc_src):
+            if re.search(r'gsap\.set\([^)]*(?:#s1-hdr|\.mat-wrap|\.ed-hdr|\.stage|#hook-card|#hero-card|#hero-title|#hook-title)[^)]*opacity\s*:\s*0\b', sc_src):
                 errs.append('scene-01.html: Frame-0 header or hero mat starts at opacity: 0 (blank hook risk)')
                 hook_ok = False
         for bg_m in re.finditer(r'<img[^>]+src=["\']([^"\']+)["\']', sc_src):
@@ -1399,12 +1401,17 @@ def cmd_gate(a):
         raise SystemExit(f'BLOCKED [gate]: hyperframes check ok=False')
     if chk.get('runtimeErrors') or chk.get('audioErrors'):
         raise SystemExit(f'BLOCKED [gate]: runtimeErrors={len(chk.get("runtimeErrors", []))} audioErrors={len(chk.get("audioErrors", []))}')
+    idx_src_g = (p / 'index.html').read_text(encoding='utf-8') if (p / 'index.html').exists() else ''
+    dw_g = re.search(r'data-width=["\'](\d+)["\']', idx_src_g)
+    dh_g = re.search(r'data-height=["\'](\d+)["\']', idx_src_g)
+    gw, gh = (int(dw_g.group(1)), int(dh_g.group(1))) if (dw_g and dh_g) else (1080, 1920)
+    gs = _ig_default_safe(gw, gh, {'platform': 'instagram'})
     for f in chk.get('frames', []):
         for el in f.get('elements', []):
             r = el.get('rect', {})
-            if r and (r.get('left', 999) < 60 or r.get('right', 0) > 960 or r.get('top', 999) < 250 or r.get('bottom', 0) > 1600):
+            if r and (r.get('left', 999) < gs['left'] or r.get('right', 0) > gw - gs['right'] or r.get('top', 999) < gs['top'] or r.get('bottom', 0) > gh - gs['bottom']):
                 if el.get('id') not in ('root',) and 'bg-layer' not in el.get('className', ''):
-                    raise SystemExit(f'BLOCKED [gate]: Instagram guardrail breach at t={f.get("time")} ({el.get("id")}: {r})')
+                    raise SystemExit(f'BLOCKED [gate]: Instagram guardrail breach ({gw}x{gh} safe={gs}) at t={f.get("time")} ({el.get("id")}: {r})')
     # 3. VOX qc-hf
     errs, warns, info = _qc_hf_dir(p, mp4_p, getattr(a, 'max_duration', 30.0))
     for w in warns: print('warning:', w)
@@ -1440,7 +1447,7 @@ def cmd_gate(a):
 
 
 def cmd_bgs(a):
-    """List the curated 17-item owner-approved VOX background catalog (optionally --qc check color family)."""
+    """List the self-contained 20-item owner-approved VOX background catalog (optionally --qc check color family)."""
     cat_p = SKILL / 'references' / 'bg_catalog.json'
     if not cat_p.exists():
         raise SystemExit(f'missing bg catalog: {cat_p}')
@@ -1452,11 +1459,11 @@ def cmd_bgs(a):
     qc_errs = 0
     print(f'Approved VOX Backgrounds ({len(cat.get("backgrounds", []))}):')
     for bg in cat.get('backgrounds', []):
-        bp = Path(bg['path'])
+        bp = Path(bg['path']) if Path(bg['path']).exists() else (SKILL / 'assets' / 'bg' / bg['file'])
         ok = 'OK' if bp.exists() else 'MISSING'
         extra = ''
         if qc_mode and bp.exists():
-            fe, mt = _check_bg_color_family(bp)
+            fe, mt = _check_bg_color_family(bp, fast=True)
             extra = f' | Lum={mt.get("lum", 0):.2f} Pink={mt.get("pink_ratio", 0):.2f}' + (f' [FAIL: {", ".join(fe)}]' if fe else ' [FAMILY PASS]')
             if fe: qc_errs += 1
         print(f"  {bg['id']:6s} | {bg['size']:9s} | {bg['name']:32s} | {bg['best_for']} [{ok}]{extra}")
@@ -1489,7 +1496,7 @@ def cmd_gen_bg(a):
     presets = bg_studio.PRESETS if a.preset == 'all' else (a.preset,)
     paths = []
     for i, pr in enumerate(presets):
-        dest = out_dir / f'bg_{pr}_{a.aspect.replace(":", "x")}.png'
+        dest = out_dir / f'bg_{pr}_{a.aspect.replace(":", "x")}.jpg'
         bg_studio.generate_bg(pr, dest, width=W, height=H, seed=42 + i * 11)
         fe, mt = _check_bg_color_family(dest)
         print(f'generated {dest.name} | Lum={mt.get("lum", 0):.2f} Pink={mt.get("pink_ratio", 0):.2f}' + (f' [FAIL: {fe}]' if fe else ' [FAMILY PASS]'))
@@ -1557,14 +1564,39 @@ def cmd_selftest(a):
     for bad in ('sfx_room.mp3', 'sfx_squeak.mp3'):
         if (sfx_dir / bad).exists():
             errs.append(f'banned noisy SFX present: {bad}')
+    sfx_cache_p = HOME / 'tmp' / 'sfx_qc_cache.json'
+    sfx_cache = json.loads(sfx_cache_p.read_text()) if sfx_cache_p.exists() else {}
+    cache_dirty = False
+    to_check = []
     for f in sorted(sfx_dir.glob('*.mp3')):
-        r = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(f), '-af', 'volumedetect', '-f', 'null', '-'], capture_output=True, text=True)
-        if r.returncode != 0:
-            errs.append(f'corrupt SFX {f.name}')
+        st = f.stat()
+        sig = f'{st.st_size}:{int(st.st_mtime_ns)}'
+        cached = sfx_cache.get(f.name)
+        if cached and cached.get('sig') == sig:
+            if not cached.get('ok', False):
+                errs.append(cached.get('err', f'corrupt/clipping SFX {f.name}'))
         else:
+            to_check.append((f, sig))
+    if to_check:
+        from concurrent.futures import ThreadPoolExecutor
+        def _probe_sfx(item):
+            fp, sig = item
+            r = subprocess.run(['ffmpeg', '-v', 'error', '-i', str(fp), '-af', 'volumedetect', '-f', 'null', '-'], capture_output=True, text=True)
+            if r.returncode != 0:
+                return fp.name, {'sig': sig, 'ok': False, 'err': f'corrupt SFX {fp.name}'}
             m_max = re.search(r'max_volume:\s*([-\d.]+)\s*dB', r.stderr or '')
             if m_max and float(m_max.group(1)) > 0.0:
-                errs.append(f'clipping SFX {f.name}: max_volume {m_max.group(1)} dB > 0.0 dB')
+                return fp.name, {'sig': sig, 'ok': False, 'err': f'clipping SFX {fp.name}: max_volume {m_max.group(1)} dB > 0.0 dB'}
+            return fp.name, {'sig': sig, 'ok': True}
+        with ThreadPoolExecutor(max_workers=6) as ex:
+            for name, res in ex.map(_probe_sfx, to_check):
+                sfx_cache[name] = res
+                cache_dirty = True
+                if not res['ok']:
+                    errs.append(res['err'])
+    if cache_dirty:
+        sfx_cache_p.parent.mkdir(parents=True, exist_ok=True)
+        sfx_cache_p.write_text(json.dumps(sfx_cache, indent=2))
     # 4. Dual-format layout regression on example storyboard
     ex = SKILL / 'examples/tickle/storyboard.json'
     if ex.exists():
@@ -1698,12 +1730,23 @@ def cmd_selftest(a):
         for exp in ('#ak-logo top 180px < 250px', '#ak-logo right 40px < 120px', 'banned gold/flashy hex'):
             if not any(exp in x for x in ge):
                 errs.append(f'selftest IG guardrail missed: {exp}')
+        ok_4x5_dir = Path(bd) / 'ok_4x5_test'
+        (ok_4x5_dir / 'compositions').mkdir(parents=True)
+        (ok_4x5_dir / 'index.html').write_text(
+            '<div id="root" data-width="1080" data-height="1350"></div>'
+            '<style>#ak-logo { top: 60px; right: 60px; color: #AE5032; }</style>'
+            '<div id="ak-logo">acre&amp;key</div>'
+        )
+        (ok_4x5_dir / 'compositions/scene-01.html').write_text('<div>4:5 FORMAT TEST</div>')
+        e_4x5, _, _ = _qc_hf_dir(ok_4x5_dir)
+        if any('#ak-logo' in x for x in e_4x5):
+            errs.append(f'selftest 4:5 multi-format false-failed #ak-logo: {e_4x5}')
         sys.path.insert(0, str(SKILL / 'scripts'))
         import bg_studio
         for pr in bg_studio.PRESETS:
-            gp = Path(bd) / f'{pr}.png'
-            bg_studio.generate_bg(pr, gp, width=1080, height=1920)
-            gfe, _ = _check_bg_color_family(gp)
+            gp = Path(bd) / f'{pr}.jpg'
+            bg_studio.generate_bg(pr, gp, width=360, height=640)
+            gfe, _ = _check_bg_color_family(gp, fast=True)
             if gfe:
                 errs.append(f'bg_studio preset {pr} failed color-family QC: {gfe}')
         # 11. Engagement Audio Mix Lock, Anti-Fatigue Density Cap, & Attention-Gap Check

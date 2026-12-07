@@ -42,10 +42,6 @@ STYLE_LIBRARY = {
         "feature: bold cut-out illustrations laid over a broadsheet newspaper page, heavy halftone "
         "print dots, aged newsprint texture with slight ink misregistration, tactile editorial energy."
     ),
-    "gilded-deco": (
-        "Vintage luxury editorial paper collage: aged cream paper with visible grain, champagne-gold "
-        "paper accents, thin geometric line frames, torn newspaper clippings, fine halftone dots, museum calm."
-    ),
     "hybrid-3d-collage": (
         "Editorial mixed-media paper collage featuring tactile 3D stylized miniature cutouts cleanly "
         "die-cut with thick cream-white torn paper borders and crisp real drop shadows, layered over "
@@ -56,14 +52,14 @@ STYLE_LIBRARY = {
 THEME_PRESETS = {
     "newsprint-editorial": {
         "idiom": "newsprint-editorial",
-        "palette": "cream white, deep terracotta/crimson, mustard yellow, charcoal black",
+        "palette": "warm cream #FAF6EE, matte terracotta #AE5032, warm sand #E9D9C5, charcoal black #2B2D31",
         "type_style": "bold condensed newsprint headlines, all-caps",
         "finish": "aged paper, heavy halftone dots, high contrast, slight print misregistration",
         "mood": "energetic, tactile, cinematic editorial",
     },
     "hybrid-3d-collage": {
         "idiom": "hybrid-3d-collage",
-        "palette": "warm mustard, deep crimson, teal, charcoal, cream newsprint",
+        "palette": "warm cream #FAF6EE, matte terracotta #AE5032, slate navy #1F2A36, charcoal #2B2D31, warm sand #E9D9C5",
         "type_style": "bold condensed newsprint tabloid headline, all-caps",
         "finish": "aged paper grain, halftone print dots, crisp die-cut sticker edges, subtle drop shadows",
         "mood": "playful, tactile, punchy editorial",
@@ -91,7 +87,7 @@ THEME_PRESETS = {
     },
     "american-retro": {
         "idiom": "american-retro",
-        "palette": "bold retro primaries — terracotta red, mustard, teal, cream",
+        "palette": "warm cream #FAF6EE, terracotta red #AE5032, warm sand #E9D9C5, slate #1F2A36",
         "type_style": "bold wood-type / heavy slab, all-caps",
         "finish": "heavy halftone dots, aged newsprint, slight misregistration",
         "mood": "nostalgic, punchy",
@@ -110,16 +106,9 @@ THEME_PRESETS = {
         "finish": "photocopy grain, heavy misregistration",
         "mood": "urgent, rebellious",
     },
-    "gilded-deco": {
-        "idiom": "gilded-deco",
-        "palette": "aged cream, champagne gold, charcoal black, muted deep gold",
-        "type_style": "elegant high-contrast didone serif, wide letter-spacing",
-        "finish": "gold foil, aged paper grain, fine halftone, slight misregistration",
-        "mood": "luxurious, calm, vintage editorial",
-    },
 }
 
-DEFAULT_STYLE = "newsprint-editorial"
+DEFAULT_STYLE = "acrekey-series"
 
 
 def resolve_theme(name: str):

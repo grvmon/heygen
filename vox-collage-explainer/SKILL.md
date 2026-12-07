@@ -13,7 +13,7 @@ The user gives a topic or says **"New Video"**. Every build follows a fail-close
   1. **Written VO** (exact spoken script text), AND
   2. **Recorded VO** (the user's recorded audio file).
 - **Never Create Any VO Unasked:** You MUST **NOT** generate, synthesize, or create any TTS voiceover (`VOX say`, `flow_narrate`, Gemini TTS, ElevenLabs TTS) unless the user **explicitly asks you to create/generate VO**. `vox.py say` is code-locked behind `--user-requested-tts` and aborts otherwise.
-- **Per-Scene Background Selection Gate:** After receiving the VO and splitting into scenes, run **`VOX bgs`** (and show the retained 17-item visual library from `references/bg_catalog.json` or run a **`VOX bakeoff`** style pass using ported `vox-director` templates) and **explicitly ask the user which background to use for EACH scene** before building scenes or rendering. Never auto-assign backgrounds silently or pull deleted/excluded BGs.
+- **Per-Scene Background Selection Gate:** After receiving the VO and splitting into scenes, run **`VOX bgs`** (and show the retained 20-item self-contained visual library from `references/bg_catalog.json` or run a **`VOX bakeoff`** style pass using ported `vox-director` templates) and **explicitly ask the user which background to use for EACH scene** before building scenes or rendering. Never auto-assign backgrounds silently or pull deleted/excluded BGs.
 
 ## The look (why it works)
 
@@ -22,7 +22,7 @@ It is a paper collage animated by hand. On a crisp Titanium Frost (`#FAFAFA`) or
 ### Word-synced captions (`vox-ank` style)
 Every video automatically generates word-synced captions rendered above the beats:
 - **Chunking:** 3-word chunks grouped cleanly and aligned to word-level timestamps in `timing.json`.
-- **Safe area:** Placed cleanly inside platform safe bounds (`bottom: 72px` in 16:9 YouTube; `bottom: 295px` in 9:16 Instagram Reels / YouTube Shorts, centered between `safe.left` and `width - safe.right`).
+- **Safe area:** Placed cleanly inside platform safe bounds (`bottom >= 60px` in 16:9; `bottom >= 320px` and `>= 450px` for high-caption 9:16 Instagram Reels, centered between `safe.left` and `width - safe.right`).
 - **Typography & contrast:** Rendered in **Cormorant Garamond Bold (700)** (`~38px` in 16:9, `~44px` in 9:16) with `#2B2D31` Obsidian Black resting text and zero pill container box.
 - **Highlighter wash:** The currently spoken word highlights with `linear-gradient(135deg, #E88D67, #9E3F23)` terracotta gradient fill, `#FFFFFF` text, and subtle ambient shadow.
 
@@ -188,9 +188,9 @@ Follow these non-negotiable rules learned from production runs:
 ## Files
 
 - `scripts/vox.py`: the CLI for everything above (`VOX -h`, incl. `bgs`, `bakeoff`, `qc-hf`, `gate`, `selftest`).
-- `scripts/collage_styles.py`: ported `vox-director` `STYLE_LIBRARY` (`newsprint-editorial`, `acrekey-series`, `hybrid-3d-collage`, `gilded-deco`) + `compose_collage_prompt()` + Gemini Nano Banana bake-off runner.
+- `scripts/collage_styles.py`: ported `vox-director` `STYLE_LIBRARY` (`acrekey-series`, `bengaluru-re`, `blueprint-radial`, `newsprint-editorial`, `hybrid-3d-collage`; zero banned gold/mustard) + `compose_collage_prompt()` + Gemini Nano Banana bake-off runner.
 - `scripts/bg_studio.py`: procedural light-cream VOX background generator (`bengaluru-cadastre`, `drafting-halftone`, `blueprint-radial`, `torn-newsprint`) locked to `#FAF6EE`/`#AE5032` and validated by `_check_bg_color_family()`.
-- `references/bg_catalog.json`: curated 17-item owner-approved background catalog (`BG-01`..`BG-30` filtered).
+- `references/bg_catalog.json`: self-contained 20-item owner-approved background catalog (`BG-01`..`BG-33`, `Q=94` JPEGs in `assets/bg/`).
 - `references/instagram-safe-zone-guardrails.md`: mandatory Acre&Key 4-format Instagram Creative Safe-Zone Guardrails (`9:16`, `4:5`, `1:1`, `16:9`) & 10-point Pre-Export Quality Checklist.
 - `scripts/layout.py`: beat layouts, mapping storyboard to scene.
 - `scripts/render_brush.mjs`: p5.brush layer renderer.
