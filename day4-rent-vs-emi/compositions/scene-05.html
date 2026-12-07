@@ -1,79 +1,64 @@
-<template>
-  <style>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<style>
   @font-face {
     font-family: 'Cormorant Garamond';
-    src: url('assets/brand-kit/bkit_c9b3d415b3/Cormorant-Garamond-700-font-1-woff2-abe816658119.woff2') format('woff2');
+    src: url('../assets/brand-kit/bkit_c9b3d415b3/Cormorant-Garamond-700-font-1-woff2-abe816658119.woff2') format('woff2');
     font-weight: 700; font-style: normal; font-display: swap;
   }
   @font-face {
     font-family: 'Josefin Sans';
-    src: url('assets/brand-kit/bkit_c9b3d415b3/Josefin-Sans-600-font-0-woff2-94970cbe38a0.woff2') format('woff2');
+    src: url('../assets/brand-kit/bkit_c9b3d415b3/Josefin-Sans-600-font-0-woff2-94970cbe38a0.woff2') format('woff2');
     font-weight: 600; font-style: normal; font-display: swap;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  #root { width: 1080px; height: 1920px; position: relative; overflow: hidden; background: transparent; pointer-events: none; }
-  .col { position: absolute; left: 122px; width: 656px; top: 326px; z-index: 25; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+  .scene-bg { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 0; }
+  .stage { position: absolute; left: 122px; width: 656px; top: 326px; height: 820px; z-index: 10; pointer-events: none; }
   .eyebrow {
-    display: flex; align-items: center; gap: 14px;
     font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 28px;
-    letter-spacing: 3px; color: #AE5032; margin-bottom: 14px;
+    letter-spacing: 3.2px; text-transform: uppercase; color: #AE5032;
+    display: flex; align-items: center; gap: 12px; margin-bottom: 14px;
   }
-  .eyebrow-rule { width: 28px; height: 2.5px; background: #AE5032; flex-shrink: 0; }
-  .hero-h {
+  .eyebrow::before { content: ""; display: inline-block; width: 26px; height: 2.5px; background: #AE5032; }
+  .headline {
     font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
-    font-size: 62px; line-height: 1.04; color: #2B2D31; margin-bottom: 20px;
+    font-size: 62px; line-height: 1.03; color: #2B2D31; letter-spacing: -0.5px;
   }
-  .hairline { width: 100%; height: 1px; background: rgba(43,45,49,0.16); margin-bottom: 22px; }
-  .art-stage {
-    position: relative; width: 100%; height: 416px; display: flex; align-items: center; justify-content: center;
-    margin-bottom: 18px;
+  .stat-num {
+    font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
+    font-variant-numeric: lining-nums tabular-nums; letter-spacing: -1.5px; line-height: 0.94;
   }
-  .vox-dots {
-    position: absolute; width: 380px; height: 380px; border-radius: 50%;
-    background-image: radial-gradient(rgba(174,80,50,0.22) 2px, transparent 2px);
-    background-size: 16px 16px; z-index: 0;
-  }
-  .terra-block {
-    position: absolute; width: 320px; height: 240px; bottom: 26px;
-    background: #AE5032; transform: rotate(1.1deg); z-index: 1;
-    box-shadow: 0 12px 26px rgba(43,45,49,0.16);
-  }
-  .art-img {
-    position: relative; z-index: 2; max-width: 390px; max-height: 400px; object-fit: contain;
-    filter: drop-shadow(0 12px 24px rgba(43,45,49,0.22));
-  }
-  .foot-line {
-    width: 100%; border-top: 1px solid rgba(43,45,49,0.16); padding-top: 16px;
-    display: flex; justify-content: space-between;
+  .sub-line {
     font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 28px;
-    letter-spacing: 1px; color: #2B2D31;
+    color: #5A5752; letter-spacing: 0.8px;
   }
-  .foot-line .gone { color: #AE5032; }
-  </style>
-
-  <div id="root" data-composition-id="scene-05" data-start="0" data-duration="3.00" data-width="1080" data-height="1920">
-    <div id="s5-col" class="clip col" data-start="0" data-duration="3.00" data-track-index="1">
-      <div class="eyebrow"><span class="eyebrow-rule"></span><span>WHERE RENT GOES</span></div>
-      <div class="hero-h">Never Seen Again.</div>
-      <div class="hairline"></div>
-      <div class="art-stage">
-        <div class="vox-dots"></div>
-        <div class="terra-block"></div>
-        <img id="s5-img" class="art-img" src="assets/cutouts/day4_dead_rent.png" alt="Folded paper rent receipts vanishing into drop tray" />
+  .cutout-shadow { filter: drop-shadow(0 12px 22px rgba(43,45,49,0.20)); }
+</style></head>
+<body>
+  <div id="root" data-composition-id="scene-05" data-start="0" data-duration="3.20" data-width="1080" data-height="1920">
+    <img class="scene-bg" src="../assets/bgs/bg_05_kraft_tear.png">
+    <div class="stage">
+      <div class="eyebrow">MONTHLY DIFFERENCE</div>
+      <div style="display:flex;align-items:baseline;gap:14px;margin-bottom:24px;">
+        <span class="stat-num" style="font-size:108px;color:#AE5032;">+&#8377;43,000</span>
+        <span style="font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:32px;color:#2B2D31;">/mo</span>
       </div>
-      <div class="foot-line">
-        <span>₹45,000 GONE</span>
-        <span class="gone">0% GOES TO YOU</span>
+      <div id="s5-art" style="width:656px;height:480px;display:flex;justify-content:center;align-items:center;">
+        <img src="../assets/cutouts/day4_new_monthly_gap_scale.png" class="cutout-shadow" style="max-width:590px;max-height:460px;object-fit:contain;">
+      </div>
+      <div style="display:flex;justify-content:space-between;padding:0 36px;margin-top:12px;">
+        <span class="sub-line" style="color:#2B2D31;">Rent: &#8377;55k</span>
+        <span class="sub-line" style="color:#AE5032;">EMI: &#8377;98k</span>
       </div>
     </div>
   </div>
-
   <script>
-    const tl = gsap.timeline({ defaults: { ease: "power2.out", overwrite: "auto" }, paused: true });
-    tl.fromTo("#s5-col", { y: 8 }, { y: 0, duration: 0.22 }, 0.00);
-    tl.fromTo("#s5-img", { y: -12, scale: 0.97 }, { y: 0, scale: 1.015, duration: 2.20, ease: "sine.inOut" }, 0.04);
+    const tl = gsap.timeline({ defaults: { ease: "steps(4)", overwrite: "auto" }, paused: true });
+    tl.fromTo("#s5-art", { y: 12 }, { y: 0, duration: 0.22 }, 0.00);
     window.__timelines = window.__timelines || {};
     window.__timelines["scene-05"] = tl;
     tl.seek(0);
   </script>
-</template>
+</body></html>

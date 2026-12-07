@@ -1,85 +1,67 @@
-<template>
-  <style>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<style>
   @font-face {
     font-family: 'Cormorant Garamond';
-    src: url('assets/brand-kit/bkit_c9b3d415b3/Cormorant-Garamond-700-font-1-woff2-abe816658119.woff2') format('woff2');
+    src: url('../assets/brand-kit/bkit_c9b3d415b3/Cormorant-Garamond-700-font-1-woff2-abe816658119.woff2') format('woff2');
     font-weight: 700; font-style: normal; font-display: swap;
   }
   @font-face {
     font-family: 'Josefin Sans';
-    src: url('assets/brand-kit/bkit_c9b3d415b3/Josefin-Sans-600-font-0-woff2-94970cbe38a0.woff2') format('woff2');
+    src: url('../assets/brand-kit/bkit_c9b3d415b3/Josefin-Sans-600-font-0-woff2-94970cbe38a0.woff2') format('woff2');
     font-weight: 600; font-style: normal; font-display: swap;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  #root { width: 1080px; height: 1920px; position: relative; overflow: hidden; background: transparent; pointer-events: none; }
-  .col {
-    position: absolute; left: 122px; width: 656px; top: 382px; z-index: 25;
-    display: flex; flex-direction: column; align-items: center; text-align: center;
-  }
-  .crest {
-    background: #2B2D31; color: #FFFFFF;
-    font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 50px;
-    letter-spacing: 5px; padding: 20px 44px 16px; border: 1.5px solid #AE5032;
-    box-shadow: 0 10px 24px rgba(43,45,49,0.14); margin-bottom: 28px;
-  }
-  .series-line {
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+  .scene-bg { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 0; }
+  .stage { position: absolute; left: 122px; width: 656px; top: 326px; height: 820px; z-index: 10; pointer-events: none; }
+  .eyebrow {
     font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 28px;
-    letter-spacing: 2.5px; color: #5A5752; margin-bottom: 18px;
+    letter-spacing: 3.2px; text-transform: uppercase; color: #AE5032;
+    display: flex; align-items: center; gap: 12px; margin-bottom: 14px;
   }
-  .series-line strong { color: #AE5032; font-weight: 600; }
-  .cta-h {
+  .eyebrow::before { content: ""; display: inline-block; width: 26px; height: 2.5px; background: #AE5032; }
+  .headline {
     font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
-    font-size: 84px; line-height: 0.98; color: #2B2D31; margin-bottom: 34px;
+    font-size: 62px; line-height: 1.03; color: #2B2D31; letter-spacing: -0.5px;
   }
-  .cta-h em { font-style: normal; border-bottom: 4px solid #AE5032; }
-  .ig-card {
-    position: relative; display: inline-flex; align-items: center; gap: 22px;
-    background: #FDFBF7; border: 1px solid rgba(43,45,49,0.22);
-    box-shadow: 0 10px 26px rgba(43,45,49,0.10); border-radius: 14px; padding: 14px 22px;
+  .stat-num {
+    font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
+    font-variant-numeric: lining-nums tabular-nums; letter-spacing: -1.5px; line-height: 0.94;
   }
-  </style>
-
-  <div id="root" data-composition-id="scene-10" data-start="0" data-duration="7.77" data-width="1080" data-height="1920">
-    <div id="s10-center" class="clip col" data-start="0" data-duration="7.77" data-track-index="1">
-      <div class="crest">acre&amp;key</div>
-      <div class="series-line"><strong>DAY 04</strong> &nbsp;|&nbsp; BENGALURU SERIES</div>
-      <div id="s10-h" class="cta-h">Buy <em>Smarter.</em></div>
-
-      <div class="ig-card">
-        <div style="display:flex;align-items:center;gap:12px;">
-          <div style="width:46px;height:46px;border-radius:50%;background:#2B2D31;border:1.5px solid #AE5032;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:18px;" data-layout-ignore>a&amp;k</div>
-          <div style="text-align:left;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
-            <div style="font-size:28px;font-weight:700;color:#262626;line-height:1.15;">@acrenkey</div>
-            <div style="font-size:18px;font-weight:500;color:#55555A;line-height:1.2;" data-layout-ignore>Home Buyer Concierge</div>
-          </div>
-        </div>
-        <div style="position:relative;display:inline-flex;align-items:center;justify-content:center;">
-          <div id="s10-cta" style="background:#0095F6;color:#FFFFFF;border-radius:10px;padding:13px 34px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:28px;font-weight:600;min-width:172px;text-align:center;">
-            <span id="s10-cta-follow">Follow</span>
-            <span id="s10-cta-following" style="display:none;">Following</span>
-          </div>
-          <svg id="s10-cursor" width="38" height="44" viewBox="0 0 24 28" fill="none" style="position:absolute;right:-14px;bottom:-20px;filter:drop-shadow(2px 4px 4px rgba(0,0,0,0.24));z-index:30;">
-            <path d="M4 2 L4 22 L9.5 17 L13.5 25 L16.5 23.5 L12.5 15.5 L19.5 15.5 Z" fill="#FFFFFF" stroke="#2B2D31" stroke-width="2" stroke-linejoin="round"/>
-          </svg>
-        </div>
+  .sub-line {
+    font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 28px;
+    color: #5A5752; letter-spacing: 0.8px;
+  }
+  .cutout-shadow { filter: drop-shadow(0 12px 22px rgba(43,45,49,0.20)); }
+</style></head>
+<body>
+  <div id="root" data-composition-id="scene-10" data-start="0" data-duration="8.32" data-width="1080" data-height="1920">
+    <img class="scene-bg" src="../assets/bgs/bg_10_monocle_frame.png">
+    <div id="s10-a" class="stage" style="display:flex;flex-direction:column;justify-content:center;">
+      <div style="display:inline-block;align-self:flex-start;background:#2B2D31;color:#FAF7F2;font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:28px;letter-spacing:3px;padding:10px 22px;border:1.5px solid #AE5032;margin-bottom:28px;">DAY 04 OF 30</div>
+      <div class="headline" style="font-size:66px;margin-bottom:36px;">Bengaluru<br>Home-Buying Series</div>
+      <div style="display:flex;gap:14px;align-items:center;">
+        <div style="width:52px;height:52px;border:1.5px solid rgba(43,45,49,0.3);display:flex;align-items:center;justify-content:center;font-family:'Josefin Sans',sans-serif;font-size:28px;color:#5A5752;">01</div>
+        <div style="width:52px;height:52px;border:1.5px solid rgba(43,45,49,0.3);display:flex;align-items:center;justify-content:center;font-family:'Josefin Sans',sans-serif;font-size:28px;color:#5A5752;">02</div>
+        <div style="width:52px;height:52px;border:1.5px solid rgba(43,45,49,0.3);display:flex;align-items:center;justify-content:center;font-family:'Josefin Sans',sans-serif;font-size:28px;color:#5A5752;">03</div>
+        <div style="width:64px;height:64px;background:#AE5032;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:32px;box-shadow:0 6px 14px rgba(174,80,50,0.30);">04</div>
+        <div style="font-family:'Josefin Sans',sans-serif;font-size:28px;color:#5A5752;letter-spacing:4px;">&middot;&middot;&middot; 30</div>
       </div>
     </div>
+    <div id="s10-b" class="stage" style="display:flex;flex-direction:column;justify-content:center;align-items:flex-start;opacity:0;">
+      <div style="background:#2B2D31;color:#FFFFFF;font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:52px;letter-spacing:5px;padding:20px 42px 17px;border:2px solid #AE5032;margin-bottom:34px;">acre&amp;key</div>
+      <div class="headline" style="font-size:86px;margin-bottom:34px;">Buy Smarter.</div>
+      <div style="background:#AE5032;color:#FFFFFF;font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:32px;letter-spacing:2px;padding:18px 40px;box-shadow:0 8px 20px rgba(174,80,50,0.28);">Follow Acre&amp;Key</div>
+    </div>
   </div>
-
   <script>
-    const tl = gsap.timeline({ defaults: { ease: "power2.out", overwrite: "auto" }, paused: true });
-    tl.fromTo("#s10-center", { scale: 0.97, y: 6 }, { scale: 1, y: 0, duration: 0.22 }, 0.00);
-    tl.fromTo("#s10-cursor", { x: 90, y: 70, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 0.45 }, 3.55);
-    tl.to("#s10-cursor", { scale: 0.84, duration: 0.10 }, 4.25);
-    tl.to("#s10-cta", { scale: 0.94, duration: 0.10 }, 4.25);
-    tl.to("#s10-cursor", { scale: 1, duration: 0.12 }, 4.37);
-    tl.to("#s10-cta", { scale: 1, backgroundColor: "#EFEFEF", color: "#262626", duration: 0.14 }, 4.37);
-    tl.set("#s10-cta-follow", { display: "none" }, 4.39);
-    tl.set("#s10-cta-following", { display: "inline" }, 4.39);
-    tl.to("#s10-h", { scale: 1.03, duration: 0.90, ease: "sine.inOut" }, 5.10);
-    tl.to("#s10-h", { scale: 1.00, duration: 0.80, ease: "sine.inOut" }, 6.10);
+    const tl = gsap.timeline({ defaults: { ease: "steps(4)", overwrite: "auto" }, paused: true });
+    tl.set("#s10-a", { opacity: 0 }, 4.18);
+    tl.set("#s10-b", { opacity: 1 }, 4.18);
     window.__timelines = window.__timelines || {};
     window.__timelines["scene-10"] = tl;
     tl.seek(0);
   </script>
-</template>
+</body></html>

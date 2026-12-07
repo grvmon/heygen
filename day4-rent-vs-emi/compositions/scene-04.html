@@ -1,94 +1,75 @@
-<template>
-  <style>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<style>
   @font-face {
     font-family: 'Cormorant Garamond';
-    src: url('assets/brand-kit/bkit_c9b3d415b3/Cormorant-Garamond-700-font-1-woff2-abe816658119.woff2') format('woff2');
+    src: url('../assets/brand-kit/bkit_c9b3d415b3/Cormorant-Garamond-700-font-1-woff2-abe816658119.woff2') format('woff2');
     font-weight: 700; font-style: normal; font-display: swap;
   }
   @font-face {
     font-family: 'Josefin Sans';
-    src: url('assets/brand-kit/bkit_c9b3d415b3/Josefin-Sans-600-font-0-woff2-94970cbe38a0.woff2') format('woff2');
+    src: url('../assets/brand-kit/bkit_c9b3d415b3/Josefin-Sans-600-font-0-woff2-94970cbe38a0.woff2') format('woff2');
     font-weight: 600; font-style: normal; font-display: swap;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  #root { width: 1080px; height: 1920px; position: relative; overflow: hidden; background: transparent; pointer-events: none; }
-  .col { position: absolute; left: 122px; width: 656px; top: 326px; z-index: 25; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+  .scene-bg { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 0; }
+  .stage { position: absolute; left: 122px; width: 656px; top: 326px; height: 820px; z-index: 10; pointer-events: none; }
   .eyebrow {
-    display: flex; align-items: center; gap: 14px;
     font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 28px;
-    letter-spacing: 3px; color: #AE5032; margin-bottom: 14px;
+    letter-spacing: 3.2px; text-transform: uppercase; color: #AE5032;
+    display: flex; align-items: center; gap: 12px; margin-bottom: 14px;
   }
-  .eyebrow-rule { width: 28px; height: 2.5px; background: #AE5032; flex-shrink: 0; }
-  .hero-h {
+  .eyebrow::before { content: ""; display: inline-block; width: 26px; height: 2.5px; background: #AE5032; }
+  .headline {
     font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
-    font-size: 62px; line-height: 1.04; color: #2B2D31; margin-bottom: 24px;
+    font-size: 62px; line-height: 1.03; color: #2B2D31; letter-spacing: -0.5px;
   }
-  .vox-sheet-wrap {
-    position: relative; width: 100%; padding: 28px 26px 22px;
-    filter: drop-shadow(0 10px 24px rgba(43,45,49,0.12));
+  .stat-num {
+    font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
+    font-variant-numeric: lining-nums tabular-nums; letter-spacing: -1.5px; line-height: 0.94;
   }
-  .vox-sheet-bg {
-    position: absolute; inset: 0; background-color: #FAF6EE;
-    background-image:
-      linear-gradient(to right, rgba(43,45,49,0.045) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(43,45,49,0.045) 1px, transparent 1px);
-    background-size: 22px 22px;
-    border: 1px solid rgba(43,45,49,0.12);
-    filter: url(#d4-deckle-04); z-index: 0;
-  }
-  .vox-tape {
-    position: absolute; top: -10px; left: 50%; transform: translateX(-50%) rotate(1.2deg);
-    width: 76px; height: 20px; background: rgba(214,192,160,0.92);
-    border-left: 1.5px dashed rgba(43,45,49,0.28); border-right: 1.5px dashed rgba(43,45,49,0.28);
-    z-index: 3;
-  }
-  .sheet-inner { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 20px; }
-  .port-img {
-    max-width: 430px; max-height: 350px; object-fit: contain;
-    filter: drop-shadow(0 10px 20px rgba(43,45,49,0.18));
-  }
-  .ledger-row {
-    width: 100%; border-top: 1px solid rgba(43,45,49,0.16); padding-top: 18px;
-    display: flex; justify-content: space-between; align-items: baseline;
+  .sub-line {
     font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 28px;
-    letter-spacing: 1px; color: #2B2D31;
+    color: #5A5752; letter-spacing: 0.8px;
   }
-  .ledger-row .highlight { color: #AE5032; }
-  </style>
-
-  <svg width="0" height="0" style="position:absolute;pointer-events:none;">
-    <defs>
-      <filter id="d4-deckle-04" x="-4%" y="-4%" width="108%" height="108%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="21" result="noise"/>
-        <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" xChannelSelector="R" yChannelSelector="G"/>
-      </filter>
-    </defs>
-  </svg>
-
-  <div id="root" data-composition-id="scene-04" data-start="0" data-duration="4.44" data-width="1080" data-height="1920">
-    <div id="s4-col" class="clip col" data-start="0" data-duration="4.44" data-track-index="1">
-      <div class="eyebrow"><span class="eyebrow-rule"></span><span>THE CASE FOR RENTING</span></div>
-      <div class="hero-h">On Paper,<br/>Renting Wins.</div>
-      <div class="vox-sheet-wrap">
-        <div class="vox-sheet-bg"></div>
-        <div class="vox-tape"></div>
-        <div class="sheet-inner">
-          <img id="s4-img" class="port-img" src="assets/cutouts/day4_invest_portfolio.png" alt="Ivory investment portfolio with brass clip and upward arrow" />
-          <div class="ledger-row">
-            <span>KEEP DOWN PAYMENT</span>
-            <span class="highlight">INVEST REST</span>
-          </div>
+  .cutout-shadow { filter: drop-shadow(0 12px 22px rgba(43,45,49,0.20)); }
+</style></head>
+<body>
+  <div id="root" data-composition-id="scene-04" data-start="0" data-duration="8.34" data-width="1080" data-height="1920">
+    <img class="scene-bg" src="../assets/bgs/bg_04_ft_ledger.png">
+    <div class="stage">
+      <div class="eyebrow">LOAN BREAKDOWN</div>
+      <div class="headline" style="margin-bottom:32px;">The Buying Math</div>
+      <div style="background:#FDFBF7;border:1px solid rgba(43,45,49,0.20);padding:28px 34px;box-shadow:0 8px 20px rgba(43,45,49,0.06);">
+        <div id="s4-r1" style="display:flex;justify-content:space-between;align-items:baseline;padding:20px 0;border-bottom:1px solid rgba(43,45,49,0.16);opacity:0.32;">
+          <span class="sub-line" style="color:#2B2D31;">Paid Upfront</span>
+          <span class="stat-num" style="font-size:54px;color:#2B2D31;">25%</span>
         </div>
+        <div id="s4-r2" style="display:flex;justify-content:space-between;align-items:baseline;padding:20px 0;border-bottom:1px solid rgba(43,45,49,0.16);opacity:0.32;">
+          <span class="sub-line" style="color:#2B2D31;">Loan Tenure</span>
+          <span class="stat-num" style="font-size:54px;color:#2B2D31;">20 Years</span>
+        </div>
+        <div id="s4-r3" style="display:flex;justify-content:space-between;align-items:baseline;padding:20px 0;opacity:0.32;">
+          <span class="sub-line" style="color:#2B2D31;">Interest Rate</span>
+          <span class="stat-num" style="font-size:54px;color:#2B2D31;">8.5% p.a.</span>
+        </div>
+      </div>
+      <div id="s4-emi" style="margin-top:34px;padding:24px 32px;background:#2B2D31;border-left:6px solid #AE5032;display:flex;justify-content:space-between;align-items:baseline;opacity:0.20;">
+        <span style="font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:30px;color:#FAF7F2;letter-spacing:1.5px;">MONTHLY EMI</span>
+        <span class="stat-num" style="font-size:74px;color:#FAF7F2;">~&#8377;98,000</span>
       </div>
     </div>
   </div>
-
   <script>
-    const tl = gsap.timeline({ defaults: { ease: "power2.out", overwrite: "auto" }, paused: true });
-    tl.fromTo("#s4-col", { y: 8 }, { y: 0, duration: 0.22 }, 0.00);
-    tl.fromTo("#s4-img", { scale: 0.96 }, { scale: 1.015, duration: 2.40, ease: "sine.inOut" }, 0.05);
+    const tl = gsap.timeline({ defaults: { ease: "steps(4)", overwrite: "auto" }, paused: true });
+    tl.to("#s4-r1", { opacity: 1, duration: 0.18 }, 0.23);
+    tl.to("#s4-r2", { opacity: 1, duration: 0.18 }, 1.58);
+    tl.to("#s4-r3", { opacity: 1, duration: 0.18 }, 3.20);
+    tl.to("#s4-emi", { opacity: 1, y: -4, duration: 0.22 }, 4.85);
     window.__timelines = window.__timelines || {};
     window.__timelines["scene-04"] = tl;
     tl.seek(0);
   </script>
-</template>
+</body></html>

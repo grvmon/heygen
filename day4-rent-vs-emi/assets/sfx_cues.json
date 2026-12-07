@@ -1,0 +1,222 @@
+{
+  "audio": "assets/vo.mp3",
+  "pre_roll_sec": 0.25,
+  "cues": [
+    {
+      "id": "sfx-01",
+      "file": "sfx_hook_impact.mp3",
+      "start": 0.0,
+      "duration": 0.42,
+      "volume": 0.72,
+      "role": "First-3s Cold-Open Hook: desk slam + twin paper snap + 3-note attention ping before VO opens at 0.43s"
+    },
+    {
+      "id": "sfx-02",
+      "file": "sfx_cash_ding.mp3",
+      "start": 2.17,
+      "duration": 0.28,
+      "volume": 0.45,
+      "role": "Clean register chime inside 2.16..2.53s gap after 'Fifty-five thousand rupees.'"
+    },
+    {
+      "id": "sfx-03",
+      "file": "sfx_sheet.mp3",
+      "start": 3.23,
+      "duration": 0.38,
+      "volume": 0.48,
+      "role": "Page flip snap inside 3.21..3.66s gap after 'Every month.'"
+    },
+    {
+      "id": "sfx-04",
+      "file": "sfx_type_burst.mp3",
+      "start": 5.69,
+      "duration": 0.36,
+      "volume": 0.38,
+      "role": "Crisp 4-tap typewriter burst inside 5.68..6.18s pause locking 'Whitefield or Sarjapur?'"
+    },
+    {
+      "id": "sfx-05",
+      "file": "sfx_slap.mp3",
+      "start": 7.58,
+      "duration": 0.28,
+      "volume": 0.4,
+      "role": "Detent thud inside 7.58..7.93s pause before 'But the home never becomes yours.'"
+    },
+    {
+      "id": "sfx-06",
+      "file": "sfx_tape_crisp.mp3",
+      "start": 9.66,
+      "duration": 0.24,
+      "volume": 0.44,
+      "role": "Audible tape peel inside 9.65..10.07s gap"
+    },
+    {
+      "id": "sfx-07",
+      "file": "sfx_slide_crisp.mp3",
+      "start": 10.3,
+      "duration": 0.27,
+      "volume": 0.42,
+      "role": "Crisp paper slide inside 10.30..10.58s breath into 'what if you bought...'"
+    },
+    {
+      "id": "sfx-08",
+      "file": "sfx_type_burst.mp3",
+      "start": 13.3,
+      "duration": 0.36,
+      "volume": 0.38,
+      "role": "Ledger opening ticks inside 13.29..13.74s pause"
+    },
+    {
+      "id": "sfx-09",
+      "file": "sfx_tick.mp3",
+      "start": 15.09,
+      "duration": 0.12,
+      "volume": 0.44,
+      "role": "Loan param tick inside 15.08..15.24s breath ('25% -> 20-yr')"
+    },
+    {
+      "id": "sfx-10",
+      "file": "sfx_coin_tick.mp3",
+      "start": 16.71,
+      "duration": 0.14,
+      "volume": 0.44,
+      "role": "Loan param bead click inside 16.70..16.86s breath ('20-yr -> 8.5%')"
+    },
+    {
+      "id": "sfx-11",
+      "file": "sfx_slap.mp3",
+      "start": 18.36,
+      "duration": 0.28,
+      "volume": 0.42,
+      "role": "EMI number stamp inside 18.35..18.68s pause before '\u20b998,000'"
+    },
+    {
+      "id": "sfx-12",
+      "file": "sfx_scribble.mp3",
+      "start": 21.66,
+      "duration": 0.34,
+      "volume": 0.4,
+      "role": "Ink bracket underscore inside 21.65..22.05s pause before '+\u20b943,000'"
+    },
+    {
+      "id": "sfx-13",
+      "file": "sfx_sheet.mp3",
+      "start": 24.84,
+      "duration": 0.38,
+      "volume": 0.44,
+      "role": "Page clear snap inside 24.83..25.27s pause before 'Now,'"
+    },
+    {
+      "id": "sfx-14",
+      "file": "sfx_fastforward.mp3",
+      "start": 25.75,
+      "duration": 0.72,
+      "volume": 0.62,
+      "role": "Retention Switch: accelerating mechanical ticks + whoosh across 'fast-forward ten years'"
+    },
+    {
+      "id": "sfx-15",
+      "file": "sfx_slap.mp3",
+      "start": 27.2,
+      "duration": 0.28,
+      "volume": 0.42,
+      "role": "Left column stamp inside 27.17..27.60s pause right before 'Renting?'"
+    },
+    {
+      "id": "sfx-16",
+      "file": "sfx_marker_crisp.mp3",
+      "start": 28.03,
+      "duration": 0.28,
+      "volume": 0.4,
+      "role": "Highlighter trace inside 28.02..28.33s pause before 'Around 96 lakh'"
+    },
+    {
+      "id": "sfx-17",
+      "file": "sfx_tape_crisp.mp3",
+      "start": 31.5,
+      "duration": 0.24,
+      "volume": 0.46,
+      "role": "Right column peel inside 31.48..31.87s pause right before 'Buying?'"
+    },
+    {
+      "id": "sfx-18",
+      "file": "sfx_slide_crisp.mp3",
+      "start": 32.33,
+      "duration": 0.3,
+      "volume": 0.42,
+      "role": "Buying column glide inside 32.32..32.66s pause before 'Your 1.5 crore home'"
+    },
+    {
+      "id": "sfx-19",
+      "file": "sfx_cash_ding.mp3",
+      "start": 34.71,
+      "duration": 0.14,
+      "volume": 0.48,
+      "role": "Value glint bell inside 34.72..34.84s pause before 'could be worth 2.69 Cr'"
+    },
+    {
+      "id": "sfx-20",
+      "file": "sfx_marker_crisp.mp3",
+      "start": 37.02,
+      "duration": 0.32,
+      "volume": 0.38,
+      "role": "Reality-check mark inside 37.00..37.42s pause before 'After ten years'"
+    },
+    {
+      "id": "sfx-21",
+      "file": "sfx_coin_tick.mp3",
+      "start": 38.3,
+      "duration": 0.12,
+      "volume": 0.44,
+      "role": "Deduction click inside 38.29..38.43s pause before 'still owe 79 lakh'"
+    },
+    {
+      "id": "sfx-22",
+      "file": "sfx_slide_crisp.mp3",
+      "start": 41.16,
+      "duration": 0.34,
+      "volume": 0.42,
+      "role": "Equity shift slide inside 41.15..41.56s pause into 'owning your home'"
+    },
+    {
+      "id": "sfx-23",
+      "file": "sfx_type_burst.mp3",
+      "start": 44.98,
+      "duration": 0.36,
+      "volume": 0.4,
+      "role": "Series slate ticks inside 44.97..45.39s pause opening 'Day Four'"
+    },
+    {
+      "id": "sfx-24",
+      "file": "sfx_coin_tick.mp3",
+      "start": 46.88,
+      "duration": 0.15,
+      "volume": 0.45,
+      "role": "Retention anchor click inside 46.88..47.03s breath between 'Day Four | 30-day series'"
+    },
+    {
+      "id": "sfx-25",
+      "file": "sfx_sheet.mp3",
+      "start": 49.16,
+      "duration": 0.36,
+      "volume": 0.46,
+      "role": "CTA endslate snap inside 49.14..49.58s pause right before 'Follow Acre&Key.'"
+    },
+    {
+      "id": "sfx-26",
+      "file": "sfx_resolve_chime.mp3",
+      "start": 49.56,
+      "duration": 1.15,
+      "volume": 0.44,
+      "role": "Warm felt architectural cadence chord cradling 'Follow Acre&Key. Buy smarter.'"
+    },
+    {
+      "id": "sfx-27",
+      "file": "sfx_slap.mp3",
+      "start": 51.64,
+      "duration": 0.22,
+      "volume": 0.44,
+      "role": "Closing sign-off seal right after final word 'smarter.' (51.62s)"
+    }
+  ]
+}

@@ -1,99 +1,67 @@
-<template>
-  <style>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<style>
   @font-face {
     font-family: 'Cormorant Garamond';
-    src: url('assets/brand-kit/bkit_c9b3d415b3/Cormorant-Garamond-700-font-1-woff2-abe816658119.woff2') format('woff2');
+    src: url('../assets/brand-kit/bkit_c9b3d415b3/Cormorant-Garamond-700-font-1-woff2-abe816658119.woff2') format('woff2');
     font-weight: 700; font-style: normal; font-display: swap;
   }
   @font-face {
     font-family: 'Josefin Sans';
-    src: url('assets/brand-kit/bkit_c9b3d415b3/Josefin-Sans-600-font-0-woff2-94970cbe38a0.woff2') format('woff2');
+    src: url('../assets/brand-kit/bkit_c9b3d415b3/Josefin-Sans-600-font-0-woff2-94970cbe38a0.woff2') format('woff2');
     font-weight: 600; font-style: normal; font-display: swap;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  #root { width: 1080px; height: 1920px; position: relative; overflow: hidden; background: transparent; pointer-events: none; }
-  .col { position: absolute; left: 122px; width: 656px; top: 326px; z-index: 25; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+  .scene-bg { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 0; }
+  .stage { position: absolute; left: 122px; width: 656px; top: 326px; height: 820px; z-index: 10; pointer-events: none; }
   .eyebrow {
-    display: flex; align-items: center; gap: 14px;
     font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 28px;
-    letter-spacing: 3px; color: #AE5032; margin-bottom: 14px;
+    letter-spacing: 3.2px; text-transform: uppercase; color: #AE5032;
+    display: flex; align-items: center; gap: 12px; margin-bottom: 14px;
   }
-  .eyebrow-rule { width: 28px; height: 2.5px; background: #AE5032; flex-shrink: 0; }
-  .hero-h {
+  .eyebrow::before { content: ""; display: inline-block; width: 26px; height: 2.5px; background: #AE5032; }
+  .headline {
     font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
-    font-size: 62px; line-height: 1.04; color: #2B2D31; margin-bottom: 20px;
+    font-size: 62px; line-height: 1.03; color: #2B2D31; letter-spacing: -0.5px;
   }
-  .home-stage {
-    position: relative; width: 100%; height: 356px; display: flex; align-items: center; justify-content: center;
-    margin-bottom: 18px;
-  }
-  .terra-backdrop {
-    position: absolute; width: 470px; height: 260px; bottom: 26px;
-    background: #AE5032; transform: rotate(0.9deg); z-index: 0;
-    box-shadow: 0 12px 24px rgba(43,45,49,0.14);
-  }
-  .home-img {
-    position: relative; z-index: 2; max-width: 445px; max-height: 342px; object-fit: contain;
-    filter: drop-shadow(0 12px 24px rgba(43,45,49,0.20));
-  }
-  .split-table {
-    width: 100%; display: grid; grid-template-columns: 1fr 1fr;
-    border-top: 1.5px solid rgba(43,45,49,0.20); border-bottom: 1.5px solid rgba(43,45,49,0.20);
-    background-color: #FAF6EE;
-    background-image:
-      linear-gradient(to right, rgba(43,45,49,0.04) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(43,45,49,0.04) 1px, transparent 1px);
-    background-size: 20px 20px;
-  }
-  .split-cell { padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; }
-  .split-cell:first-child { border-right: 1px solid rgba(43,45,49,0.16); }
-  .split-kicker {
-    font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 28px;
-    letter-spacing: 1.5px; color: #5A5752;
-  }
-  .split-num {
+  .stat-num {
     font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
-    font-variant-numeric: lining-nums tabular-nums; font-size: 56px; line-height: 1; color: #2B2D31;
+    font-variant-numeric: lining-nums tabular-nums; letter-spacing: -1.5px; line-height: 0.94;
   }
-  .split-cell.own .split-kicker { color: #AE5032; }
-  .split-cell.own .split-num { color: #AE5032; }
-  .split-sub {
+  .sub-line {
     font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 28px;
-    letter-spacing: 1px; color: #2B2D31;
+    color: #5A5752; letter-spacing: 0.8px;
   }
-  </style>
-
-  <div id="root" data-composition-id="scene-02" data-start="0" data-duration="7.93" data-width="1080" data-height="1920">
-    <div id="s2-col" class="clip col" data-start="0" data-duration="7.93" data-track-index="1">
-      <div class="eyebrow"><span class="eyebrow-rule"></span><span>BENGALURU BENCHMARK</span></div>
-      <div class="hero-h">Same ₹1.5 Cr Home.<br/>Two Monthly Costs.</div>
-      <div class="home-stage">
-        <div class="terra-backdrop"></div>
-        <img id="s2-home" class="home-img" src="assets/cutouts/day4_same_bengaluru_home.png" alt="Contemporary Bengaluru residence elevation" />
+  .cutout-shadow { filter: drop-shadow(0 12px 22px rgba(43,45,49,0.20)); }
+</style></head>
+<body>
+  <div id="root" data-composition-id="scene-02" data-start="0" data-duration="3.93" data-width="1080" data-height="1920">
+    <img class="scene-bg" src="../assets/bgs/bg_02_graph_vellum.png">
+    <div class="stage">
+      <div class="eyebrow">THE HIDDEN CATCH</div>
+      <div class="headline" style="margin-bottom:34px;">Rent Keeps Rising.</div>
+      <div style="background:#FDFBF7;border:1px solid rgba(43,45,49,0.18);padding:34px 30px 28px;box-shadow:0 8px 20px rgba(43,45,49,0.08);">
+        <svg viewBox="0 0 596 340" width="596" height="340" style="overflow:visible;">
+          <line x1="20" y1="285" x2="570" y2="285" stroke="#2B2D31" stroke-width="2.5"/>
+          <path id="s2-line" d="M 40 250 L 170 250 L 170 198 L 300 198 L 300 138 L 430 138 L 430 72 L 545 72" fill="none" stroke="#AE5032" stroke-width="6" stroke-linecap="square" stroke-dasharray="900" stroke-dashoffset="900"/>
+          <polygon id="s2-arrow" points="540,56 572,72 540,88" fill="#AE5032" opacity="0"/>
+          <text x="40" y="324" fill="#5A5752" font-family="Josefin Sans, sans-serif" font-weight="600" font-size="28">YR 1</text>
+          <text x="275" y="324" fill="#5A5752" font-family="Josefin Sans, sans-serif" font-weight="600" font-size="28">YR 5</text>
+          <text x="495" y="324" fill="#AE5032" font-family="Josefin Sans, sans-serif" font-weight="600" font-size="28">YR 10</text>
+        </svg>
       </div>
-      <div class="split-table">
-        <div id="s2-rent" class="split-cell">
-          <span class="split-kicker">RENT IT</span>
-          <span class="split-num">₹45,000</span>
-          <span class="split-sub">PER MONTH</span>
-        </div>
-        <div id="s2-own" class="split-cell own" style="opacity:0.28;">
-          <span class="split-kicker">BUY IT</span>
-          <span class="split-num">~₹1,00,000</span>
-          <span class="split-sub">MONTHLY EMI</span>
-        </div>
-      </div>
+      <div id="s2-stamp" style="margin-top:34px;display:inline-block;background:#2B2D31;color:#FAF7F2;padding:14px 30px;font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:32px;letter-spacing:2px;border-left:5px solid #AE5032;opacity:0.22;">&#8377;0 OWNERSHIP</div>
     </div>
   </div>
-
   <script>
-    const tl = gsap.timeline({ defaults: { ease: "power2.out", overwrite: "auto" }, paused: true });
-    tl.fromTo("#s2-col", { y: 8 }, { y: 0, duration: 0.22 }, 0.00);
-    tl.fromTo("#s2-home", { scale: 0.97 }, { scale: 1.01, duration: 2.20, ease: "sine.inOut" }, 0.05);
-    tl.to("#s2-own", { opacity: 1, duration: 0.25 }, 3.10);
-    tl.to("#s2-home", { scale: 1.025, duration: 2.40, ease: "sine.inOut" }, 4.20);
+    const tl = gsap.timeline({ defaults: { ease: "steps(4)", overwrite: "auto" }, paused: true });
+    tl.to("#s2-line", { strokeDashoffset: 0, duration: 1.10, ease: "power2.out" }, 0.15);
+    tl.to("#s2-arrow", { opacity: 1, duration: 0.15 }, 1.22);
+    tl.to("#s2-stamp", { opacity: 1, y: -4, duration: 0.20 }, 1.95);
     window.__timelines = window.__timelines || {};
     window.__timelines["scene-02"] = tl;
     tl.seek(0);
   </script>
-</template>
+</body></html>

@@ -1,92 +1,68 @@
-<template>
-  <style>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<style>
   @font-face {
     font-family: 'Cormorant Garamond';
-    src: url('assets/brand-kit/bkit_c9b3d415b3/Cormorant-Garamond-700-font-1-woff2-abe816658119.woff2') format('woff2');
+    src: url('../assets/brand-kit/bkit_c9b3d415b3/Cormorant-Garamond-700-font-1-woff2-abe816658119.woff2') format('woff2');
     font-weight: 700; font-style: normal; font-display: swap;
   }
   @font-face {
     font-family: 'Josefin Sans';
-    src: url('assets/brand-kit/bkit_c9b3d415b3/Josefin-Sans-600-font-0-woff2-94970cbe38a0.woff2') format('woff2');
+    src: url('../assets/brand-kit/bkit_c9b3d415b3/Josefin-Sans-600-font-0-woff2-94970cbe38a0.woff2') format('woff2');
     font-weight: 600; font-style: normal; font-display: swap;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  #root { width: 1080px; height: 1920px; position: relative; overflow: hidden; background: transparent; pointer-events: none; }
-  .col { position: absolute; left: 122px; width: 656px; top: 380px; z-index: 25; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+  .scene-bg { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 0; }
+  .stage { position: absolute; left: 122px; width: 656px; top: 326px; height: 820px; z-index: 10; pointer-events: none; }
   .eyebrow {
-    display: flex; align-items: center; gap: 14px;
     font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 28px;
-    letter-spacing: 3px; color: #2B2D31; margin-bottom: 24px;
+    letter-spacing: 3.2px; text-transform: uppercase; color: #AE5032;
+    display: flex; align-items: center; gap: 12px; margin-bottom: 14px;
   }
-  .eyebrow-rule { width: 28px; height: 2.5px; background: #AE5032; flex-shrink: 0; }
-  .verdict-wrap {
-    position: relative; width: 100%; padding: 44px 36px;
-    filter: drop-shadow(0 12px 26px rgba(43,45,49,0.12));
-  }
-  .verdict-bg {
-    position: absolute; inset: 0; background-color: #FAF6EE;
-    background-image:
-      linear-gradient(to right, rgba(43,45,49,0.045) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(43,45,49,0.045) 1px, transparent 1px);
-    background-size: 22px 22px;
-    border: 1px solid rgba(43,45,49,0.16);
-    filter: url(#d4-deckle-08); z-index: 0;
-  }
-  .vox-tape {
-    position: absolute; top: -10px; left: 50%; transform: translateX(-50%) rotate(-1.2deg);
-    width: 76px; height: 20px; background: rgba(214,192,160,0.92);
-    border-left: 1.5px dashed rgba(43,45,49,0.28); border-right: 1.5px dashed rgba(43,45,49,0.28);
-    z-index: 3;
-  }
-  .verdict-card { position: relative; z-index: 2; }
-  .q-line {
+  .eyebrow::before { content: ""; display: inline-block; width: 26px; height: 2.5px; background: #AE5032; }
+  .headline {
     font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
-    font-variant-numeric: lining-nums; font-size: 62px; line-height: 1.05; color: #5A5752;
-    margin-bottom: 24px;
+    font-size: 62px; line-height: 1.03; color: #2B2D31; letter-spacing: -0.5px;
   }
-  .rule { width: 92px; height: 3px; background: #AE5032; margin-bottom: 24px; }
-  .ans-line {
+  .stat-num {
     font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
-    font-size: 104px; line-height: 0.96; color: #AE5032; margin-bottom: 26px;
+    font-variant-numeric: lining-nums tabular-nums; letter-spacing: -1.5px; line-height: 0.94;
   }
-  .note {
+  .sub-line {
     font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 28px;
-    letter-spacing: 1.2px; color: #2B2D31; padding-top: 20px;
-    border-top: 1px solid rgba(43,45,49,0.14);
+    color: #5A5752; letter-spacing: 0.8px;
   }
-  </style>
-
-  <svg width="0" height="0" style="position:absolute;pointer-events:none;">
-    <defs>
-      <filter id="d4-deckle-08" x="-4%" y="-4%" width="108%" height="108%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="51" result="noise"/>
-        <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" xChannelSelector="R" yChannelSelector="G"/>
-      </filter>
-    </defs>
-  </svg>
-
-  <div id="root" data-composition-id="scene-08" data-start="0" data-duration="2.20" data-width="1080" data-height="1920">
-    <div id="s8-col" class="clip col" data-start="0" data-duration="2.20" data-track-index="1">
-      <div class="eyebrow"><span class="eyebrow-rule"></span><span>THE 2-YEAR RULE</span></div>
-      <div class="verdict-wrap">
-        <div class="verdict-bg"></div>
-        <div class="vox-tape"></div>
-        <div class="verdict-card">
-          <div class="q-line">Leaving in 2 Years?</div>
-          <div class="rule"></div>
-          <div id="s8-ans" class="ans-line">Just Rent.</div>
-          <div class="note">PRESERVE CAPITAL &amp; FLEXIBILITY</div>
+  .cutout-shadow { filter: drop-shadow(0 12px 22px rgba(43,45,49,0.20)); }
+</style></head>
+<body>
+  <div id="root" data-composition-id="scene-08" data-start="0" data-duration="4.15" data-width="1080" data-height="1920">
+    <img class="scene-bg" src="../assets/bgs/bg_08_compass_sand.png">
+    <div class="stage">
+      <div class="eyebrow">YEAR 10 REALITY CHECK</div>
+      <div class="headline" style="margin-bottom:44px;">Loan Balance Left</div>
+      <div style="background:#FDFBF7;border:1px solid rgba(43,45,49,0.20);padding:42px 34px;box-shadow:0 8px 20px rgba(43,45,49,0.06);">
+        <div style="display:flex;justify-content:space-between;margin-bottom:18px;">
+          <span class="sub-line" style="color:#2B2D31;">Home Value</span>
+          <span class="stat-num" style="font-size:46px;color:#2B2D31;">&#8377;2.69 Cr</span>
+        </div>
+        <div style="width:100%;height:76px;background:#EFE7DA;border:2px solid #2B2D31;position:relative;overflow:hidden;">
+          <div id="s8-loan" style="position:absolute;right:0;top:0;height:100%;width:0%;background:#AE5032;"></div>
+        </div>
+        <div id="s8-note" style="display:flex;justify-content:space-between;align-items:baseline;margin-top:26px;opacity:0.25;">
+          <span class="sub-line" style="color:#AE5032;">Still Owed on Loan</span>
+          <span class="stat-num" style="font-size:58px;color:#AE5032;">&#8377;79 Lakh</span>
         </div>
       </div>
     </div>
   </div>
-
   <script>
-    const tl = gsap.timeline({ defaults: { ease: "power2.out", overwrite: "auto" }, paused: true });
-    tl.fromTo("#s8-col", { y: 8 }, { y: 0, duration: 0.18 }, 0.00);
-    tl.fromTo("#s8-ans", { y: 6 }, { y: 0, duration: 0.22 }, 0.60);
+    const tl = gsap.timeline({ defaults: { ease: "steps(4)", overwrite: "auto" }, paused: true });
+    tl.to("#s8-loan", { width: "29.4%", duration: 0.85, ease: "power2.out" }, 0.35);
+    tl.to("#s8-note", { opacity: 1, duration: 0.22 }, 1.09);
     window.__timelines = window.__timelines || {};
     window.__timelines["scene-08"] = tl;
     tl.seek(0);
   </script>
-</template>
+</body></html>
