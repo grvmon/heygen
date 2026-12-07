@@ -34,7 +34,7 @@
   .chk-box.no { background: #AE5032; color: #FFFFFF; border: 1.5px solid #FAFAFA; }
   </style>
   <div data-hf-id="hf-n60g" id="root" data-composition-id="scene-04" data-start="0" data-duration="7.16" data-width="1080" data-height="1920">
-    <img data-hf-id="hf-pgbl" class="bg-layer" src="assets/bg/bg_02_cadastre.jpg" alt="Background" />
+    <img data-hf-id="hf-pgbl" class="bg-layer" src="assets/bg/bg_02_cadastre_clean.jpg" alt="Background" />
 
     <div data-hf-id="hf-0yyp" id="s4-hdr" class="clip ed-hdr" data-start="0" data-duration="7.16" data-track-index="1">
       <div data-hf-id="hf-1nu1" class="ed-titles">
@@ -58,7 +58,7 @@
   </div>
   <script>
     const tl = gsap.timeline({ defaults: { ease: "steps(3)", overwrite: "auto" }, paused: true });
-    gsap.set("#s4-hdr", { opacity: 0, y: -12 });
+    gsap.set("#s4-hdr", { opacity: 1, scale: 1.07, y: -6 });
     gsap.set("#s4-stage", { opacity: 0, y: 18, scale: 0.94 });
     gsap.set("#s4-chk", { opacity: 0, y: 16 });
     gsap.set("#s4-tag", { opacity: 0, scale: 1.4 });
@@ -66,7 +66,7 @@
     gsap.set("#s4-c2", { opacity: 0, y: 10, scale: 0.96 });
     gsap.set("#s4-keys", { opacity: 0, scale: 1.25 });
 
-    tl.to("#s4-hdr", { opacity: 1, y: 0, duration: 0.20 }, 0.00);
+    tl.to("#s4-hdr", { opacity: 1, scale: 1, y: 0, duration: 0.22 }, 0.00);
     tl.to("#s4-stage", { opacity: 1, y: 0, scale: 1, duration: 0.22 }, 0.08);
     tl.to("#s4-chk", { opacity: 1, y: 0, duration: 0.22 }, 0.22);
     tl.to("#s4-img", { rotation: 0.6, y: -3, duration: 0.45, ease: "steps(2)", repeat: 13, yoyo: true }, 0.30);
