@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "verified_at_utc": "2026-12-07T20:55:43Z",
+  "score": 10.0,
+  "gates_passed": "8/8",
+  "duration_s": 29.933,
+  "mp4": "/Users/gauravmongia/Desktop/day5_budget_reality.mp4",
+  "mp4_sha256": "dde86a84a7608b87c6dd72a0e099afd49b92d83f096eb5ea6340ac4bd7fc038d",
+  "proof_strip": "/Users/gauravmongia/Desktop/Instagram Series/day5-budget-reality/renders/guardrail_proof.jpg",
+  "files_sha256": {
+    "index.html": "053e9f1266554a64465304f1ee87c9592d99eeab8032ba89a97a18e0bbe988fa",
+    "compositions/scene-01.html": "f3c99795007a55af4ac1b7d44b44c0df217be1615f42306ce6b844c40f6344e4",
+    "compositions/scene-02.html": "15d1673c3a72f59cb8e1b42b2b336785d7a3661b39ad92bdbab372d9578ecbf4",
+    "compositions/scene-03.html": "1f4ff43cb58e8d71d0f21abaa62379751567ec874c5e978f501b28e4cc3bec25",
+    "compositions/scene-04.html": "4fb6804ca2319cba0c7916b90f7b7cdc079a0d66e611acb216958ad9daf570ea",
+    "compositions/scene-05.html": "2203889f08b428a3e00a4ca85109b2c4d29820ae9ff751c12907273d4d7ec7ed"
+  }
+}

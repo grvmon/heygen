@@ -420,6 +420,11 @@ def cmd_cutout(a):
 # ================================================================= voice + timing
 
 def cmd_say(a):
+    if not getattr(a, 'user_requested_tts', False):
+        raise SystemExit(
+            'BLOCKED: Never generate or synthesize VO automatically. Ask the user for their written VO script '
+            'and recorded VO audio file first; only pass --user-requested-tts when the user explicitly requests TTS.'
+        )
     p = proj(a.project); sb = load_jsonc(p / 'storyboard.json')
     text = ' '.join(b['line'] for b in sb['beats'])
     if not which('say'): raise SystemExit('no OS text-to-speech found; generate the voiceover with a TTS tool instead')
@@ -644,6 +649,16 @@ def cmd_render(a):
     if not (ENGINE / 'node_modules').exists(): raise SystemExit('engine not installed - run: vox.py setup')
     scene = json.loads((p / 'scene.json').read_text())
     sb = load_jsonc(p / 'storyboard.json')
+    cut = json.loads((p / 'cutouts.json').read_text()) if (p / 'cutouts.json').exists() else {}
+    pre_errs, pre_warns = qc_scene(p, scene, sb, cut)
+    if not a.draft:
+        for k, m in cut.items():
+            if m.get('scale', 1.0) > 1.4:
+                pre_errs.append(f'strict HD gate: cutout "{k}" upscaled {m["scale"]:.2f}x (> 1.4x)')
+    for w in pre_warns: print('warning:', w)
+    if pre_errs:
+        for e in pre_errs: print('ERROR:', e)
+        raise SystemExit(f'BLOCKED before render: {len(pre_errs)} QC error(s) fixed first')
     raw = p / 'out' / ('draft_raw.mp4' if a.draft else 'raw.mp4')
     cmd = ['npx', 'remotion', 'render', 'src/index.ts', 'Main', raw, f'--props={p / "scene.json"}', f'--public-dir={p / "public"}',
            f'--concurrency={max(2, (os.cpu_count() or 4) - 2)}', '--log=error']
@@ -659,6 +674,12 @@ def cmd_render(a):
     for b in scene['beats']:
         frames += [b['start'] + int((b['end'] - b['start']) * 0.45), b['end'] - 4]
     contact(final, sorted(set(min(f, scene['duration'] - 1) for f in frames)), p / 'out' / 'contact.jpg')
+    if not a.draft:
+        fe, fw, _ = qc_frames(p, scene, final)
+        for w in fw: print('warning:', w)
+        if fe:
+            for e in fe: print('ERROR:', e)
+            raise SystemExit(f'BLOCKED post-render: {len(fe)} 7AAA contrast error(s)')
     print('\nvideo:', final, '\ncontact sheet:', p / 'out' / 'contact.jpg')
 
 
@@ -676,20 +697,31 @@ def cmd_sheet(a):
     contact(vids[-1], [int(f) for f in a.frames], p / 'out' / 'frames.jpg'); print(p / 'out' / 'frames.jpg')
 
 
+def _tokens_cfg():
+    """Load references/tokens.json safely with hardened defaults."""
+    tok_p = SKILL / 'references' / 'tokens.json'
+    if tok_p.exists():
+        try:
+            return json.loads(tok_p.read_text())
+        except Exception:
+            pass
+    return {}
+
+
 def _banned_jargon():
     """Return compiled plain-English jargon blocklist patterns from tokens.json."""
     default = [
         'ALL-IN COST', 'ALL-IN', 'COST AUDIT', 'BASE VS HANDOVER', 'HANDOVER',
         'FINANCED', 'UNDER-CONSTRUCTION', 'REGISTRATION', 'AMENITIES',
         'FLOOR RISE', 'LIQUIDITY', 'ADVISORY', 'VETTING', 'VENEER',
+        'AMORTIZATION', 'SUBVENTION', 'DISBURSEMENT', 'CORPUS',
+        'CARPET AREA', 'SUPER BUILT-UP', 'LOADING FACTOR', 'COLLATERAL',
+        'APPRECIATION', 'CAGR', 'ESCROW', 'INDEMNITY', 'MODALITY',
+        'CONCESSION', 'EQUITY DILUTION', 'POSSESSION DELAY', 'DELVE INTO',
+        'DELVE', 'TESTAMENT', 'TAPESTRY', 'PIVOTAL', 'FURTHERMORE',
+        'SEAMLESSLY', 'REVOLUTIONIZE', 'CRUCIAL ROLE', "IN TODAY'S WORLD",
     ]
-    tok_p = SKILL / 'references' / 'tokens.json'
-    words = default
-    if tok_p.exists():
-        try:
-            words = json.loads(tok_p.read_text()).get('banned_jargon') or default
-        except Exception:
-            words = default
+    words = _tokens_cfg().get('banned_jargon') or default
     return [(w, re.compile(r'(?<![A-Z0-9])' + re.escape(w.upper()) + r'(?![A-Z0-9])')) for w in words]
 
 
@@ -1032,8 +1064,13 @@ def _hidden_logo_time(idx_src):
 
 def _qc_hf_dir(proj_dir, mp4_path=None, max_duration=30.0):
     """Audit a HyperFrames 9:16 HTML reel directory + optional rendered MP4 -> (errs, warns, info)."""
+    import html as html_lib, tempfile
+    import cv2, numpy as np
     p = Path(proj_dir).resolve()
-    errs, warns, info = [], [], {'checks_passed': 0, 'checks_total': 7}
+    tok = _tokens_cfg()
+    allowed_hex = {h.upper() for h in (tok.get('allowed_hex') or [])}
+    caps = tok.get('copy_caps') or {'tag_max_words': 5, 'eyebrow_max_words': 6, 'headline_max_words': 8, 'min_font_px_9x16': 16}
+    errs, warns, info = [], [], {'checks_passed': 0, 'checks_total': 8}
     idx_p = p / 'index.html'
     if not idx_p.exists():
         return [f'missing index.html in {p}'], warns, info
@@ -1042,25 +1079,32 @@ def _qc_hf_dir(proj_dir, mp4_path=None, max_duration=30.0):
     if not scenes:
         errs.append('no compositions/scene-*.html files found')
 
-    # Map scene composition-id -> global start time
     scene_starts = {}
     for hm in re.finditer(r'data-composition-src=["\'][^"\']*?(scene-\d+\.html)["\'][^>]*data-start=["\']([\d.]+)["\']', idx_src):
         scene_starts[hm.group(1)] = float(hm.group(2))
     logo_hide_t = _hidden_logo_time(idx_src)
 
-    # 1. Persistent logo presence & series #AE5032 terracotta check
+    # 1. Persistent logo presence, series #AE5032 lock, & approved hex allowlist
     has_ak_logo = 'id="ak-logo"' in idx_src or "id='ak-logo'" in idx_src
     all_css_src = idx_src + '\n' + '\n'.join(sp.read_text(encoding='utf-8') for sp in scenes)
     pal_ok = True
     if has_ak_logo and '#AE5032' not in all_css_src.upper():
         errs.append('9:16 series missing locked Matte Terracotta (#AE5032)')
         pal_ok = False
+    if allowed_hex and has_ak_logo:
+        for sp in [idx_p] + scenes:
+            src_sp = sp.read_text(encoding='utf-8')
+            style_chunks = re.findall(r'<style[^>]*>(.*?)</style>', src_sp, flags=re.S | re.I) + re.findall(r'style\s*=\s*["\']([^"\']+)["\']', src_sp, flags=re.I)
+            bad_hex = sorted({hx.upper() for chunk in style_chunks for hx in re.findall(r'#[0-9a-fA-F]{6}\b', chunk) if hx.upper() not in allowed_hex})
+            if bad_hex:
+                errs.append(f'{sp.name}: unapproved off-palette hex {bad_hex}')
+                pal_ok = False
     if pal_ok:
         info['checks_passed'] += 1
 
-    # 2. Scene readability, Frame-0 opacity, CSS pin ban, safe margins, media existence, and logo-zone BG check
-    import cv2
+    # 2. Scene readability, copy density caps, min font floor, Frame-0 opacity, fake CSS pin ban, safe margins, asset paths, logo BG check
     read_ok = hook_ok = prop_ok = logo_ok = True
+    min_fpx = caps.get('min_font_px_9x16', 16)
     for sp in scenes:
         sc_src = sp.read_text(encoding='utf-8')
         vis_txt = _strip_visible_text(sc_src)
@@ -1068,12 +1112,27 @@ def _qc_hf_dir(proj_dir, mp4_path=None, max_duration=30.0):
         if bad_j:
             errs.append(f'{sp.name}: jargon breaks 13yo readability ({", ".join(bad_j)})')
             read_ok = False
+        # Copy density limits on eyebrows, headlines, and tags/chips
+        for cls_name, limit_k in (('ed-eyebrow', 'eyebrow_max_words'), ('ed-title-box', 'headline_max_words'), ('pin-tag', 'tag_max_words'), ('chip', 'tag_max_words'), ('paper-tag', 'tag_max_words'), ('stamp-tag', 'tag_max_words'), ('keys-tag', 'tag_max_words')):
+            max_w = caps.get(limit_k, 8)
+            for cm in re.finditer(rf'class=["\'][^"\']*\b{re.escape(cls_name)}\b[^"\']*["\'][^>]*>(.*?)</div>', sc_src, flags=re.S):
+                plain = re.sub(r'<[^>]+>', ' ', cm.group(1))
+                plain = re.sub(r'^[→+\-✗✓]+\s*', '', html_lib.unescape(plain)).strip()
+                wc = len([w for w in plain.split() if re.search(r'[A-Za-z0-9]', w)])
+                if wc > max_w:
+                    warns.append(f'{sp.name}: .{cls_name} "{plain[:28]}" has {wc} words (> {max_w} target)')
+        # Minimum font-size floor
+        for fm in re.finditer(r'font-size\s*:\s*(\d+)px', sc_src, flags=re.I):
+            if int(fm.group(1)) < min_fpx:
+                errs.append(f'{sp.name}: font-size {fm.group(1)}px < {min_fpx}px minimum')
+                read_ok = False
         if re.search(r'\.(?:pin|pushpin|cardboard)[^{]*\{[^}]*radial-gradient', sc_src, flags=re.I | re.S):
             errs.append(f'{sp.name}: fake CSS radial-gradient pin/cardboard detected (use masking tape or halftone cutout)')
             prop_ok = False
         if has_ak_logo:
-            for cls_m in re.finditer(r'\.(?:ed-hdr|stage|sub-strip|audit-card|abc-grid|total-strip|check-card)\s*\{([^}]+)\}', sc_src):
-                blk = cls_m.group(1)
+            blocks = [m.group(1) for m in re.finditer(r'\.(?:ed-hdr|stage|sub-strip|audit-card|abc-grid|total-strip|check-card)\s*\{([^}]+)\}', sc_src)]
+            blocks += [m.group(1) for m in re.finditer(r'class=["\'][^"\']*\bclip\b[^"\']*["\'][^>]*style=["\']([^"\']+)["\']', sc_src)]
+            for blk in blocks:
                 lm = re.search(r'(?<![-\w])left\s*:\s*(\d+)px', blk)
                 rm = re.search(r'(?<![-\w])right\s*:\s*(\d+)px', blk)
                 tm = re.search(r'(?<![-\w])top\s*:\s*(\d+)px', blk)
@@ -1116,8 +1175,8 @@ def _qc_hf_dir(proj_dir, mp4_path=None, max_duration=30.0):
     if prop_ok: info['checks_passed'] += 1
     if logo_ok: info['checks_passed'] += 1
 
-    # 3. Audio existence, 0.00s opener hook, & track separation check
-    tracks, has_0s_sfx, audio_ok = {}, False, True
+    # 3. Audio existence (incl. recorded VO), 0.00s opener hook, & track separation check
+    tracks, has_0s_sfx, audio_ok, has_vo = {}, False, True, False
     for m in re.finditer(r'<audio\b([^>]+)>', idx_src, flags=re.I):
         attrs = dict(re.findall(r'([\w-]+)\s*=\s*"([^"]*)"', m.group(1)))
         src_rel = attrs.get('src', '')
@@ -1128,9 +1187,13 @@ def _qc_hf_dir(proj_dir, mp4_path=None, max_duration=30.0):
         st = float(attrs.get('data-start', 0.0))
         dur = float(attrs.get('data-duration', 0.0))
         aid = attrs.get('id', '?')
-        if st <= 0.02 and 'vo' not in aid.lower():
+        if 'vo' in aid.lower() or 'vo.mp3' in src_rel:
+            has_vo = True
+        elif st <= 0.02:
             has_0s_sfx = True
         tracks.setdefault(tid, []).append((st, st + dur, aid))
+    if scenes and not has_vo:
+        warns.append('no narration #vo-main clip registered in index.html')
     if not has_0s_sfx and scenes:
         warns.append('no 0.00s opening SFX hook found (recommended: sfx_shutter_snap at 0.00s)')
     if hook_ok: info['checks_passed'] += 1
@@ -1142,15 +1205,15 @@ def _qc_hf_dir(proj_dir, mp4_path=None, max_duration=30.0):
                 audio_ok = False
     if audio_ok: info['checks_passed'] += 1
 
-    # 4. MP4 ffprobe check (< max_duration, 1080x1920, 30fps, h264 + aac)
+    # 4. MP4 ffprobe + rendered Frame-0 non-blank pixel check + volumedetect loudness gate
     cand_mp4 = Path(mp4_path) if mp4_path else next(iter(sorted((p / 'renders').glob('*.mp4'))), None)
-    mp4_ok = True
+    mp4_ok = pixel_audio_ok = True
     if cand_mp4 and cand_mp4.exists():
         pr = run(['ffprobe', '-v', 'error', '-show_entries', 'stream=codec_name,width,height,r_frame_rate',
                   '-show_entries', 'format=duration,size', '-of', 'json', cand_mp4], check=False, quiet=True)
         if pr.returncode != 0:
             errs.append(f'ffprobe failed on {cand_mp4.name}')
-            mp4_ok = False
+            mp4_ok = pixel_audio_ok = False
         else:
             meta = json.loads(pr.stdout or '{}')
             vstreams = [s for s in meta.get('streams', []) if s.get('width')]
@@ -1165,16 +1228,35 @@ def _qc_hf_dir(proj_dir, mp4_path=None, max_duration=30.0):
                 warns.append(f'{cand_mp4.name}: codec {vstreams[0].get("codec_name")} != h264')
             if not astreams or astreams[0].get('codec_name') != 'aac':
                 errs.append(f'{cand_mp4.name}: missing aac audio stream')
-                mp4_ok = False
+                mp4_ok = pixel_audio_ok = False
             if dur_s <= 0 or dur_s >= max_duration:
                 errs.append(f'{cand_mp4.name}: duration {dur_s:.2f}s violates strict < {max_duration:.1f}s Reels limit')
                 mp4_ok = False
+            # Rendered Frame-0 non-blank check + rendered volumedetect
+            with tempfile.TemporaryDirectory() as td:
+                f0 = Path(td) / 'f0.png'
+                run(['ffmpeg', '-v', 'error', '-y', '-i', cand_mp4, '-frames:v', '1', f0], check=False, quiet=True)
+                if f0.exists():
+                    im0 = cv2.imread(str(f0))
+                    if im0 is None or float(np.std(im0)) < 10.0:
+                        errs.append(f'{cand_mp4.name}: rendered Frame 0 is blank/flat (std < 10.0)')
+                        pixel_audio_ok = False
+            vd = subprocess.run(['ffmpeg', '-v', 'info', '-i', str(cand_mp4), '-af', 'volumedetect', '-f', 'null', '-'], capture_output=True, text=True)
+            m_mean = re.search(r'mean_volume:\s*([-\d.]+)\s*dB', vd.stderr or '')
+            m_max = re.search(r'max_volume:\s*([-\d.]+)\s*dB', vd.stderr or '')
+            if m_mean and float(m_mean.group(1)) < -45.0:
+                errs.append(f'{cand_mp4.name}: rendered audio near-silent (mean_volume {m_mean.group(1)} dB)')
+                pixel_audio_ok = False
+            if m_max and float(m_max.group(1)) > 0.0:
+                errs.append(f'{cand_mp4.name}: rendered audio clipping (max_volume {m_max.group(1)} dB)')
+                pixel_audio_ok = False
     elif mp4_path:
         errs.append(f'specified mp4 not found: {mp4_path}')
-        mp4_ok = False
+        mp4_ok = pixel_audio_ok = False
     else:
-        mp4_ok = False
+        mp4_ok = pixel_audio_ok = False
     if mp4_ok: info['checks_passed'] += 1
+    if pixel_audio_ok: info['checks_passed'] += 1
     info['score'] = round(max(0.0, 10.0 * (info['checks_passed'] / info['checks_total']) - 0.5 * len(warns)), 2)
     return errs, warns, info
 
@@ -1185,8 +1267,78 @@ def cmd_qc_hf(a):
     for w in warns: print('warning:', w)
     for e in errs: print('ERROR:', e)
     if info.get('mp4'): print('mp4:', info['mp4'], f'({info.get("duration", 0):.2f}s)')
-    print(f'qc-hf summary: {len(errs)} errors, {len(warns)} warnings | score: {info.get("score", 0):.1f}/10 ({info.get("checks_passed", 0)}/{info.get("checks_total", 7)} gates)')
+    print(f'qc-hf summary: {len(errs)} errors, {len(warns)} warnings | score: {info.get("score", 0):.1f}/10 ({info.get("checks_passed", 0)}/{info.get("checks_total", 8)} gates)')
     if errs: raise SystemExit(1)
+
+
+def _sha256_file(path):
+    h = hashlib.sha256()
+    with open(path, 'rb') as fp:
+        for blk in iter(lambda: fp.read(65536), b''):
+            h.update(blk)
+    return h.hexdigest()
+
+
+def cmd_gate(a):
+    """Fail-closed publish gate: hyperframes lint + check + VOX qc-hf + proof strip + GUARDRAIL_RECEIPT.json."""
+    import time
+    p = Path(a.dir).resolve()
+    mp4_p = Path(a.mp4).resolve() if a.mp4 else next(iter(sorted((p / 'renders').glob('*.mp4'))), None)
+    if not mp4_p or not mp4_p.exists():
+        raise SystemExit(f'BLOCKED [gate]: missing rendered MP4 ({mp4_p})')
+    # 1. HyperFrames lint
+    lr = subprocess.run(['npx', 'hyperframes', 'lint'], cwd=p, capture_output=True, text=True)
+    if lr.returncode != 0:
+        print(lr.stdout); print(lr.stderr)
+        raise SystemExit('BLOCKED [gate]: npx hyperframes lint failed')
+    # 2. HyperFrames check --json
+    cr = subprocess.run(['npx', 'hyperframes', 'check', '--json'], cwd=p, capture_output=True, text=True)
+    if cr.returncode != 0:
+        print(cr.stderr)
+        raise SystemExit('BLOCKED [gate]: npx hyperframes check failed')
+    chk = json.loads(cr.stdout)
+    if not chk.get('ok', False):
+        raise SystemExit(f'BLOCKED [gate]: hyperframes check ok=False')
+    if chk.get('runtimeErrors') or chk.get('audioErrors'):
+        raise SystemExit(f'BLOCKED [gate]: runtimeErrors={len(chk.get("runtimeErrors", []))} audioErrors={len(chk.get("audioErrors", []))}')
+    for f in chk.get('frames', []):
+        for el in f.get('elements', []):
+            r = el.get('rect', {})
+            if r and (r.get('left', 999) < 60 or r.get('right', 0) > 960 or r.get('top', 999) < 250 or r.get('bottom', 0) > 1470):
+                if el.get('id') not in ('root',) and 'bg-layer' not in el.get('className', ''):
+                    raise SystemExit(f'BLOCKED [gate]: Instagram guardrail breach at t={f.get("time")} ({el.get("id")}: {r})')
+    # 3. VOX qc-hf
+    errs, warns, info = _qc_hf_dir(p, mp4_p, getattr(a, 'max_duration', 30.0))
+    for w in warns: print('warning:', w)
+    for e in errs: print('ERROR:', e)
+    if errs or warns or info.get('score', 0) < 9.5:
+        raise SystemExit(f'BLOCKED [gate]: qc-hf failed (errors={len(errs)}, warnings={len(warns)}, score={info.get("score", 0)}/10 < 9.5)')
+    # 4. Timestamped 6-frame guardrail proof strip
+    proof_p = p / 'renders' / 'guardrail_proof.jpg'
+    proof_p.parent.mkdir(parents=True, exist_ok=True)
+    dur_s = info['duration']
+    stamps = [0.0, 0.12, round(dur_s * 0.22, 2), round(dur_s * 0.45, 2), round(dur_s * 0.72, 2), round(max(0.5, dur_s - 0.8), 2)]
+    sel = '+'.join(f'lt(prev_pts*TB,{t})*gte(pts*TB,{t})' if t > 0 else 'eq(n\\,0)' for t in stamps)
+    run(['ffmpeg', '-v', 'error', '-y', '-i', mp4_p, '-vf', f"select='{sel}',scale=300:534,tile=6x1", '-frames:v', '1', '-q:v', '3', proof_p])
+    # 5. Cryptographic guardrail receipt
+    receipt = {
+        'status': 'PASS',
+        'verified_at_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+        'score': info['score'],
+        'gates_passed': f'{info["checks_passed"]}/{info["checks_total"]}',
+        'duration_s': round(dur_s, 3),
+        'mp4': str(mp4_p),
+        'mp4_sha256': _sha256_file(mp4_p),
+        'proof_strip': str(proof_p),
+        'files_sha256': {
+            rel: _sha256_file(p / rel)
+            for rel in ['index.html'] + [f'compositions/{sp.name}' for sp in sorted((p / 'compositions').glob('scene-*.html'))]
+            if (p / rel).exists()
+        },
+    }
+    rec_p = p / 'GUARDRAIL_RECEIPT.json'
+    rec_p.write_text(json.dumps(receipt, indent=2) + '\n')
+    print(f'GATE PASS: score={receipt["score"]}/10 | receipt={rec_p} | proof={proof_p}')
 
 
 def cmd_make(a):
@@ -1291,6 +1443,10 @@ def cmd_selftest(a):
     j_errs, _ = qc_scene(SKILL, j_scene, j_sb, {})
     if not any('jargon breaks 13yo readability' in e for e in j_errs):
         errs.append('selftest readability guardrail missed: ALL-IN COST')
+    # 7. Zero unsolicited VO lock check
+    say_test = subprocess.run([sys.executable, __file__, 'say', 'dummy'], capture_output=True, text=True)
+    if say_test.returncode == 0 or 'BLOCKED' not in (say_test.stderr + say_test.stdout):
+        errs.append('selftest VO intake lock failed: cmd_say allowed without --user-requested-tts')
     import tempfile
     with tempfile.TemporaryDirectory() as td:
         tp = Path(td); (tp / 'compositions').mkdir()
@@ -1300,12 +1456,12 @@ def cmd_selftest(a):
             '<audio id="a2" data-start="0.50" data-duration="0.50" data-track-index="3"></audio>'
         )
         (tp / 'compositions/scene-01.html').write_text(
-            '<style>.pin{background:radial-gradient(#fff,#000)}.ed-hdr{left:12px;}.x{color:#D07A5B}</style>'
-            '<div>COST AUDIT · FINANCED</div>'
+            '<style>.pin{background:radial-gradient(#fff,#000)}.ed-hdr{left:12px;font-size:11px;}.x{color:#FF00FF}</style>'
+            '<div>AMORTIZATION · FINANCED</div>'
             '<script>gsap.set("#s1-hdr", { opacity: 0 });</script>'
         )
         hf_errs, _, _ = _qc_hf_dir(tp)
-        for exp in ('missing locked Matte Terracotta (#AE5032)', 'jargon breaks 13yo readability', 'radial-gradient', 'container left 12px', 'Frame-0 header or hero mat', 'audio track 3 overlap'):
+        for exp in ('missing locked Matte Terracotta (#AE5032)', 'unapproved off-palette hex', 'jargon breaks 13yo readability', 'font-size 11px', 'radial-gradient', 'container left 12px', 'Frame-0 header or hero mat', 'audio track 3 overlap'):
             if not any(exp in e for e in hf_errs):
                 errs.append(f'selftest qc-hf missed: {exp}')
     for e in errs: print('ERROR:', e)
@@ -1333,7 +1489,7 @@ def main():
     s.add_argument('--min-frac', type=float, default=0.002, help='minimum component area fraction (default 0.002)')
     s.add_argument('--edge', type=int, help='sticker border width in px (default 7 photo, 6 engraving, 5 props)')
     s.add_argument('--shadow-lift', type=float, default=0.0, help='lift deep shadows 0..0.15 to preserve dark wood/metal detail')
-    s = sp.add_parser('say'); s.add_argument('project'); s.add_argument('--voice', default='Daniel'); s.add_argument('--rate', type=int, default=175)
+    s = sp.add_parser('say'); s.add_argument('project'); s.add_argument('--voice', default='Daniel'); s.add_argument('--rate', type=int, default=175); s.add_argument('--user-requested-tts', action='store_true')
     s = sp.add_parser('join'); s.add_argument('project'); s.add_argument('inputs', nargs='+')
     s.add_argument('--gaps', default='0.60', help='comma-separated gap seconds between clips, or single value (default 0.60)')
     s.add_argument('--trail', type=float, default=0.60, help='trailing silence seconds (default 0.60)')
@@ -1345,10 +1501,11 @@ def main():
         if n == 'make': s.add_argument('--retime', action='store_true')
         if n == 'qc': s.add_argument('--strict', action='store_true')
     s = sp.add_parser('qc-hf'); s.add_argument('dir'); s.add_argument('--mp4'); s.add_argument('--max-duration', type=float, default=30.0)
+    s = sp.add_parser('gate'); s.add_argument('dir'); s.add_argument('--mp4'); s.add_argument('--max-duration', type=float, default=30.0)
     s = sp.add_parser('sheet'); s.add_argument('project'); s.add_argument('frames', nargs='+')
     a = ap.parse_args()
     {'setup': cmd_setup, 'doctor': cmd_doctor, '_tex': lambda a: make_textures(HOME / 'tex'), 'selftest': cmd_selftest, 'new': cmd_new, 'grid': cmd_grid, 'cutout': cmd_cutout, 'say': cmd_say,
-     'join': cmd_join, 'timing': cmd_timing, 'build': cmd_build, 'brush': cmd_brush, 'render': cmd_render, 'make': cmd_make, 'sheet': cmd_sheet, 'qc': cmd_qc, 'qc-hf': cmd_qc_hf}[a.cmd](a)
+     'join': cmd_join, 'timing': cmd_timing, 'build': cmd_build, 'brush': cmd_brush, 'render': cmd_render, 'make': cmd_make, 'sheet': cmd_sheet, 'qc': cmd_qc, 'qc-hf': cmd_qc_hf, 'gate': cmd_gate}[a.cmd](a)
 
 
 if __name__ == '__main__':

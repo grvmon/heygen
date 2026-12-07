@@ -5,7 +5,14 @@ description: Turn any topic into a short Vox-style animated explainer video, end
 
 # Vox-style collage explainer
 
-The user gives a topic. You deliver a finished MP4 (1920x1080, H.264/AAC, default ~10 s) in the house collage style, plus the script and sources. The user should not have to do anything else: install, research, write, generate and render yourself, and only stop to ask when something genuinely needs their decision (for example, approving a download from a website, or spending a lot of credits).
+The user gives a topic or says **"New Video"**. Every build follows a fail-closed guardrail pipeline—bad colors, jargon, blank frames, clipping audio, or missing gates block rendering and delivery automatically.
+
+## 0. Mandatory Intake Lock: `"New Video"` & Zero Unsolicited VO (NON-NEGOTIABLE)
+
+- **Trigger (`"New Video"`):** Whenever the user types **"New Video"** (or starts any new reel/explainer), **STOP before researching, writing copy, generating assets, or touching audio**, and ask the user for BOTH:
+  1. **Written VO** (exact spoken script text), AND
+  2. **Recorded VO** (the user's recorded audio file).
+- **Never Create Any VO Unasked:** You MUST **NOT** generate, synthesize, or create any TTS voiceover (`VOX say`, `flow_narrate`, Gemini TTS, ElevenLabs TTS) unless the user **explicitly asks you to create/generate VO**. `vox.py say` is code-locked behind `--user-requested-tts` and aborts otherwise.
 
 ## The look (why it works)
 
@@ -69,12 +76,11 @@ Create the project with `VOX new <project> --title "<title>"`, then write `<proj
 
 Each beat's `line` must be exactly its sentence of the script, in order, because timings come from matching those words. Cues like `"cue": "cerebellum"` fire when that word is spoken. Images are listed per beat and generated next.
 
-### 5. Voiceover
+### 5. Voiceover (User Recording First — Zero Auto-TTS)
 
-Generate the voiceover with any available TTS tool (`flow_narrate`, Gemini TTS, ElevenLabs `creative_generate_speech` with `eleven_v4`, or as a last resort `VOX say <project>`). Save to `<project>/public/audio/vo.mp3`.
-
-- Keep spoken words identical to the storyboard lines (`...` or stage directions shouldn't alter words).
-- **Recommended for crisp beat timing (especially without `whisper-cli`):** generate **one short audio clip per beat** (so pacing inside each beat can breathe naturally), then stitch them with explicit `>= 0.50s` inter-beat gaps via `VOX join <project> clip1.mp3 clip2.mp3 ... --gaps 0.60 --trail 0.60`. If generating one continuous file, leave `>= 0.50s` silence between beat sentences (`silencedetect` splits on the `N-1` longest pauses, so long internal commas can otherwise steal a beat boundary).
+- **Default:** Use the **user-supplied recorded VO** (`<project>/public/audio/vo.mp3` or `assets/vo.mp3`) and match storyboard/scene lines word-for-word to their **written VO**.
+- **Explicit Override Only:** Never run `VOX say`, `flow_narrate`, Gemini TTS, or ElevenLabs TTS unless the user **explicitly asks** you to generate VO (`VOX say` requires `--user-requested-tts` and errors out otherwise).
+- **Beat Alignment (`VOX join` / `VOX timing`):** When stitching user clips, keep `>= 0.50s` inter-beat gaps via `VOX join <project> clip1.mp3 clip2.mp3 ... --gaps 0.60 --trail 0.60`.
 
 ### 6. Images
 
@@ -93,9 +99,11 @@ For each image:
 ### 7. Render and check
 
 1. Run `VOX make <project> --draft` first (timing + layout + brush cache + half-res preview) and **inspect `<project>/out/contact.jpg`**: check for overlaps, cut-off hands/tags, stray cutout background, and beat sync.
-2. Fix points/cues/pan/push in `storyboard.json` and run full `VOX make <project>`.
+2. Fix points/cues/pan/push in `storyboard.json` and run full `VOX make <project>`. (`VOX render` automatically runs pre-render `qc_scene()` + strict `<= 1.4×` HD gating + post-render `qc_frames()` 7AAA validation and blocks bad renders.)
     - Inspect **all 5 seam frames** around every scene cut (`review-seam-NN.jpg`) and full-resolution cutout PNGs before finalizing.
-3. **Run `VOX qc <project>`** for storyboard/Remotion builds, or **`VOX qc-hf <project-dir> [--mp4 <path>]`** for HyperFrames HTML reels (plus `npx hyperframes lint` and `npx hyperframes check --json`) to audit 13yo readability/jargon, `#AE5032` palette discipline, blank Frame-0 prevention, logo-zone clutter, safe areas, non-overlapping audio tracks, and final `ffprobe` bounds (`< 30.0s`, `1080×1920`, `30 fps`, `h264`/`aac`). Inspect contact sheets via `read_file` before delivering.
+3. **Mandatory Fail-Closed Release Gate (`VOX gate` / `VOX qc`):**
+    - For **HyperFrames 9:16 reels**, run **`VOX gate <project-dir> [--mp4 <path>]`** before any delivery or `git push`. It aborts non-zero unless ALL 5 layers pass (`npx hyperframes lint`, `npx hyperframes check --json` with 0 guardrail breaches, `VOX qc-hf` >= `9.5/10` with `#AE5032` + `allowed_hex` palette lock, 40-term jargon blocklist, word-count caps, rendered Frame-0 non-blank pixel check, and audio `volumedetect` gate), generates `renders/guardrail_proof.jpg`, and writes `GUARDRAIL_RECEIPT.json`.
+    - Visually inspect `renders/guardrail_proof.jpg` (or `out/contact.jpg`) via `read_file` before delivering.
 
 ### 8. Deliver
 
