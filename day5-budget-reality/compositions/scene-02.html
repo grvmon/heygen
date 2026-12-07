@@ -14,8 +14,7 @@
   #root { width: 1080px; height: 1920px; position: relative; overflow: hidden; background: transparent; font-family: 'Josefin Sans', sans-serif; pointer-events: none; }
   .bg-layer { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 0; transform: scaleX(-1); }
 
-  .ed-hdr { position: absolute; top: 382px; left: 72px; right: 128px; z-index: 28; display: flex; align-items: flex-start; gap: 16px; }
-  .ed-num { background: #AE5032; color: #FFFFFF; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 40px; width: 72px; height: 72px; display: flex; align-items: center; justify-content: center; box-shadow: 4px 5px 0 rgba(43,45,49,0.22); flex-shrink: 0; margin-top: 8px; }
+  .ed-hdr { position: absolute; top: 382px; left: 72px; right: 128px; z-index: 28; display: flex; align-items: flex-start; }
   .ed-titles { display: flex; flex-direction: column; align-items: flex-start; }
   .ed-eyebrow { background: #2B2D31; color: #FAFAFA; font-size: 22px; font-weight: 600; letter-spacing: 3px; padding: 7px 18px 5px; margin-bottom: -4px; z-index: 2; }
   .ed-title-box { position: relative; background-color: #FAFAFA; background-image: linear-gradient(to right, rgba(43,45,49,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(43,45,49,0.06) 1px, transparent 1px); background-size: 22px 22px; color: #2B2D31; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 56px; line-height: 1.05; padding: 14px 28px 16px; box-shadow: 6px 8px 0 rgba(43,45,49,0.16); transform: rotate(-0.7deg); }
@@ -26,28 +25,27 @@
   .tape-bar { position: absolute; top: -14px; right: 64px; width: 120px; height: 28px; background: rgba(235, 224, 198, 0.85); box-shadow: 0 2px 5px rgba(0,0,0,0.12); transform: rotate(-1.5deg); }
   .audit-top { display: flex; justify-content: space-between; font-size: 22px; font-weight: 600; letter-spacing: 2.5px; margin-bottom: 18px; }
   .audit-top .left { color: #2B2D31; }
-  .audit-top .right { color: #AE5032; }
+  .audit-top .right { color: #84361C; }
   .bar-row { display: flex; align-items: center; gap: 18px; margin-bottom: 14px; }
   .bar-row:last-child { margin-bottom: 0; }
   .bar-lbl { width: 190px; font-size: 22px; font-weight: 600; letter-spacing: 1.5px; color: #2B2D31; }
   .bar-track { flex: 1; height: 28px; background: #ECEAE4; position: relative; overflow: hidden; display: flex; }
   .bar-fill-dark { width: 76%; height: 100%; background: #2B2D31; transform-origin: left center; }
-  .bar-fill-copper { width: 76%; height: 100%; background: #AE5032; transform-origin: left center; }
-  .bar-fill-stripe { width: 22%; height: 100%; background: repeating-linear-gradient(-45deg, #2B2D31, #2B2D31 8px, #AE5032 8px, #AE5032 16px); transform-origin: left center; }
+  .bar-fill-copper { width: 76%; height: 100%; background: #84361C; transform-origin: left center; }
+  .bar-fill-stripe { width: 22%; height: 100%; background: repeating-linear-gradient(-45deg, #2B2D31, #2B2D31 8px, #84361C 8px, #84361C 16px); transform-origin: left center; }
   .bar-val { width: 140px; text-align: right; font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700; font-size: 32px; color: #2B2D31; }
-  .bar-val.red { color: #AE5032; }
+  .bar-val.red { color: #84361C; }
 
   /* Halftone Dot Stage + Cutout */
   .cutout-zone { position: absolute; top: 835px; left: 72px; right: 128px; height: 470px; display: flex; justify-content: center; align-items: center; z-index: 24; }
-  .halftone-mat { position: relative; width: 740px; height: 430px; background-image: radial-gradient(rgba(174, 80, 50, 0.34) 2.5px, transparent 2.5px); background-size: 18px 18px; display: flex; justify-content: center; align-items: center; }
+  .halftone-mat { position: relative; width: 740px; height: 430px; background-image: radial-gradient(rgba(132, 54, 28, 0.30) 2.5px, transparent 2.5px); background-size: 18px 18px; display: flex; justify-content: center; align-items: center; }
   .cutout-img { max-height: 92%; max-width: 90%; object-fit: contain; filter: drop-shadow(10px 14px 20px rgba(43,45,49,0.28)); transform: rotate(-6deg); }
-  .paper-tag { position: absolute; bottom: 26px; right: 34px; background: #AE5032; color: #FFFFFF; font-size: 23px; font-weight: 600; letter-spacing: 2.5px; padding: 10px 22px 8px; border: 2px solid #2B2D31; transform: rotate(-2.5deg); box-shadow: 4px 6px 0 rgba(43,45,49,0.24); }
+  .paper-tag { position: absolute; bottom: 26px; right: 34px; background: #84361C; color: #FFFFFF; font-size: 23px; font-weight: 600; letter-spacing: 2.5px; padding: 10px 22px 8px; border: 2px solid #2B2D31; transform: rotate(-2.5deg); box-shadow: 4px 6px 0 rgba(43,45,49,0.24); }
   </style>
   <div data-hf-id="hf-7e14" id="root" data-composition-id="scene-02" data-start="0" data-duration="3.90" data-width="1080" data-height="1920">
     <img data-hf-id="hf-grst" class="bg-layer" src="assets/bg/bg_04_drafting.jpg" alt="Background" />
 
     <div data-hf-id="hf-as6d" id="s2-hdr" class="clip ed-hdr" data-start="0" data-duration="3.90" data-track-index="1">
-      <div data-hf-id="hf-y63u" class="ed-num">02</div>
       <div data-hf-id="hf-1nu1" class="ed-titles">
         <div data-hf-id="hf-nwh7" class="ed-eyebrow">TRUE ALL-IN COST</div>
         <div data-hf-id="hf-epgs" class="ed-title-box"><div data-hf-id="hf-bftd" class="tape-sm"></div>Actually Costs ₹1.75 Cr.</div>
