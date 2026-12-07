@@ -1,6 +1,4 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8">
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<!DOCTYPE html><html><head><meta charset="utf-8">
 <style>
   @font-face {
     font-family: 'Cormorant Garamond';
@@ -13,84 +11,64 @@
     font-weight: 600; font-style: normal; font-display: swap;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
-  .scene-bg { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 0; }
-  .stage {
-    position: absolute; left: 122px; width: 656px; top: 340px; height: 1060px;
-    z-index: 10; pointer-events: none; display: flex; flex-direction: column; justify-content: center;
-  }
-  .v2-kicker {
-    display: inline-block; align-self: flex-start;
-    background: #2B2D31; color: #FFFFFF;
-    font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 28px;
-    letter-spacing: 2.5px; text-transform: uppercase;
-    padding: 9px 20px 7px; border: 1.5px solid #8F361C; margin-bottom: 14px;
-  }
-  .v2-box {
-    display: inline-block; align-self: flex-start; position: relative;
-    padding: 12px 26px 14px; margin-bottom: 12px;
-    filter: drop-shadow(0 8px 16px rgba(43,45,49,0.18));
-    font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
-    font-size: 62px; line-height: 1.04; letter-spacing: -0.4px;
-  }
-  .v2-box-bg { position: absolute; inset: 0; filter: url(#torn-paper-edge); z-index: 0; }
-  .v2-box span { position: relative; z-index: 2; }
-  .v2-grid { color: #2B2D31; }
-  .v2-grid .v2-box-bg {
-    background-color: #FAFAFA;
-    background-image: linear-gradient(to right, rgba(43,45,49,0.06) 1px, transparent 1px),
-                      linear-gradient(to bottom, rgba(43,45,49,0.06) 1px, transparent 1px);
-    background-size: 24px 24px;
-  }
-  .v2-copper { color: #FFFFFF; margin-left: 18px; }
-  .v2-copper .v2-box-bg { background: #8F361C; }
-  .stat-num {
-    font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
-    font-variant-numeric: lining-nums tabular-nums; letter-spacing: -1.5px; line-height: 1.0;
-  }
-  .sub-line {
-    font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 28px;
-    color: #2B2D31; letter-spacing: 0.6px;
-  }
-  .cutout-shadow { filter: drop-shadow(0 22px 32px rgba(43,45,49,0.34)) drop-shadow(0 6px 10px rgba(143,54,28,0.16)); transform-style: preserve-3d; will-change: transform; }
+  #root { width: 1080px; height: 1920px; position: relative; overflow: hidden; background: transparent; font-family: 'Josefin Sans', sans-serif; pointer-events: none; }
+  .bg-layer { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 0; }
+  .city-row { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: nowrap; }
+  .city-pill { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 36px; font-weight: 700; padding: 11px 22px; box-shadow: 5px 7px 0 rgba(43,45,49,0.22); white-space: nowrap; }
+  .city-pill.copper { background: #8F361C; color: #FFFFFF; transform: rotate(0.7deg); }
+  .city-pill.dark { background: #2B2D31; color: #FFFFFF; border: 1.5px solid #8F361C; transform: rotate(-0.7deg); }
 </style></head>
 <body>
   <div id="root" data-composition-id="scene-10" data-start="0" data-duration="8.32" data-width="1080" data-height="1920">
-    <svg width="0" height="0" style="position:absolute;">
-      <defs>
-        <filter id="torn-paper-edge">
-          <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise" seed="7"/>
-          <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G"/>
-        </filter>
-      </defs>
-    </svg>
-    <img class="scene-bg" src="../assets/bgs/bg_10_monocle_frame.png">
-    <div id="s10-a" class="stage">
-      <div class="v2-kicker">DAY 04 OF 30</div>
-      <div class="v2-box v2-grid" style="margin-bottom:28px;"><div class="v2-box-bg"></div><span>Bengaluru<br>Home-Buying Series</span></div>
-      <div style="display:flex;gap:14px;align-items:center;">
-        <div style="width:52px;height:52px;border:1.5px solid #2B2D31;background:#FAFAFA;display:flex;align-items:center;justify-content:center;font-family:'Josefin Sans',sans-serif;font-size:28px;color:#2B2D31;">01</div>
-        <div style="width:52px;height:52px;border:1.5px solid #2B2D31;background:#FAFAFA;display:flex;align-items:center;justify-content:center;font-family:'Josefin Sans',sans-serif;font-size:28px;color:#2B2D31;">02</div>
-        <div style="width:52px;height:52px;border:1.5px solid #2B2D31;background:#FAFAFA;display:flex;align-items:center;justify-content:center;font-family:'Josefin Sans',sans-serif;font-size:28px;color:#2B2D31;">03</div>
-        <div style="width:64px;height:64px;background:#8F361C;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:32px;box-shadow:0 6px 14px rgba(143,54,28,0.30);">04</div>
-        <div style="font-family:'Josefin Sans',sans-serif;font-size:28px;color:#2B2D31;letter-spacing:4px;">&middot;&middot;&middot; 30</div>
+    <img class="bg-layer" src="../assets/bgs/bg_10_skyline.png" alt="Bengaluru Skyline Finale" />
+    <div id="s10-center" style="position:absolute;left:72px;right:128px;top:460px;z-index:28;display:flex;flex-direction:column;align-items:center;text-align:center;">
+      <div style="background:#2B2D31;color:#FFFFFF;font-size:48px;font-weight:600;letter-spacing:5px;padding:18px 44px 16px;border:2px solid #8F361C;box-shadow:6px 8px 0 rgba(43,45,49,0.22);margin-bottom:26px;">acre&amp;key</div>
+      <div style="background:#2B2D31;color:#FFFFFF;font-family:'Josefin Sans',sans-serif;font-size:28px;font-weight:600;letter-spacing:3.5px;padding:10px 26px 8px;margin-bottom:34px;">DAY 04 | BENGALURU SERIES</div>
+      <div style="display:flex;flex-direction:column;align-items:center;margin-bottom:32px;">
+        <div id="s10-b1" style="background-color:#FAFAFA;background-image:linear-gradient(to right, rgba(43,45,49,0.06) 1px, transparent 1px),linear-gradient(to bottom, rgba(43,45,49,0.06) 1px, transparent 1px);background-size:20px 20px;color:#2B2D31;font-family:'Cormorant Garamond',Georgia,serif;font-size:52px;font-weight:700;padding:12px 34px;box-shadow:5px 7px 0 rgba(43,45,49,0.18);transform:rotate(-1deg);margin-bottom:16px;">Buy Smarter.</div>
+        <div class="city-row">
+          <div id="s10-c1" class="city-pill dark">01</div>
+          <div id="s10-c2" class="city-pill dark">02</div>
+          <div id="s10-c3" class="city-pill dark">03</div>
+          <div id="s10-c4" class="city-pill copper">04</div>
+        </div>
       </div>
-    </div>
-    <div id="s10-b" class="stage" style="align-items:flex-start;opacity:0;">
-      <div style="background:#2B2D31;color:#FFFFFF;font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:52px;letter-spacing:5px;padding:20px 42px 17px;border:2px solid #8F361C;margin-bottom:24px;">acre&amp;key</div>
-      <div class="v2-box v2-grid" style="font-size:80px;margin-bottom:22px;"><div class="v2-box-bg"></div><span>Buy Smarter.</span></div>
-      <div style="background:#8F361C;color:#FFFFFF;font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:32px;letter-spacing:2px;padding:18px 40px;box-shadow:0 8px 20px rgba(143,54,28,0.28);margin-bottom:26px;">Follow Acre&amp;Key</div>
-      <img src="../assets/cutouts/day4_new_ownership_key.png" class="cutout-shadow" style="width:320px;height:auto;object-fit:contain;align-self:flex-end;margin-right:20px;">
+      <svg width="48" height="64" viewBox="0 0 48 64" fill="none" style="margin-bottom:22px;">
+        <path d="M22 4 C28 18, 28 36, 22 54" stroke="#2B2D31" stroke-width="3.5" stroke-dasharray="6 6" stroke-linecap="round"/>
+        <path d="M13 46 L22 57 L32 47" stroke="#2B2D31" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div style="position:relative;display:inline-flex;align-items:center;gap:22px;background:#FAFAFA;border:2px solid #2B2D31;box-shadow:6px 8px 0 rgba(43,45,49,0.20);border-radius:18px;padding:14px 22px;">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:46px;height:46px;border-radius:50%;background:#2B2D31;border:2px solid #8F361C;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-family:'Josefin Sans',sans-serif;font-weight:700;font-size:18px;letter-spacing:0.5px;">a&amp;k</div>
+          <div style="text-align:left;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+            <div style="font-size:28px;font-weight:700;color:#262626;line-height:1.15;">@acrenkey</div>
+            <div style="font-size:28px;font-weight:500;color:#4B4B4B;line-height:1.2;">Bengaluru Advisory</div>
+          </div>
+        </div>
+        <div style="position:relative;display:inline-flex;align-items:center;justify-content:center;">
+          <div id="s10-cta" style="background:#00569C;color:#FFFFFF;border-radius:12px;padding:14px 36px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:28px;font-weight:700;letter-spacing:0.3px;box-shadow:0 6px 16px rgba(0,86,156,0.26);min-width:176px;text-align:center;">
+            <span id="s10-cta-follow">Follow</span>
+            <span id="s10-cta-following" style="display:none;">Following</span>
+          </div>
+          <svg id="s10-cursor" width="40" height="46" viewBox="0 0 24 28" fill="none" style="position:absolute;right:-16px;bottom:-22px;filter:drop-shadow(2px 4px 4px rgba(0,0,0,0.28));z-index:30;">
+            <path d="M4 2 L4 22 L9.5 17 L13.5 25 L16.5 23.5 L12.5 15.5 L19.5 15.5 Z" fill="#FFFFFF" stroke="#2B2D31" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
     </div>
   </div>
   <script>
-    const tl = gsap.timeline({ defaults: { ease: "steps(4)", overwrite: "auto" }, paused: true });
-    tl.to("#s10-a > div:nth-of-type(3) > div:nth-of-type(4)", { scale: 1.08, duration: 0.16, yoyo: true, repeat: 1 }, 1.70);
-    tl.set("#s10-a", { opacity: 0 }, 3.98);
-    tl.set("#s10-b", { opacity: 1 }, 3.98);
-    tl.fromTo("#s10-b > div:nth-of-type(3)", { y: 4 }, { y: 0, duration: 0.20, ease: "power2.out" }, 4.38);
-    tl.to("#s10-b > div:nth-of-type(3)", { scale: 1.05, duration: 0.16, yoyo: true, repeat: 1 }, 6.46);
-    tl.fromTo("#s10-b img", { rotateY: -8, rotateX: 3, y: 6 }, { rotateY: 8, rotateX: -3, y: -8, duration: 1.35, ease: "sine.inOut", yoyo: true, repeat: 2 }, 4.25);
+    const tl = gsap.timeline({ defaults: { ease: "steps(3)", overwrite: "auto" }, paused: true });
+    tl.fromTo("#s10-b1", { x: -16 }, { x: 0, duration: 0.24 }, 0.00);
+    tl.to("#s10-c4", { scale: 1.12, duration: 0.18, yoyo: true, repeat: 1 }, 1.70);
+    tl.fromTo("#s10-cursor", { x: 110, y: 90, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 0.55, ease: "power2.out" }, 3.40);
+    tl.to("#s10-cursor", { scale: 0.84, duration: 0.10, ease: "power1.in" }, 4.25);
+    tl.to("#s10-cta", { scale: 0.93, duration: 0.10, ease: "power1.in" }, 4.25);
+    tl.to("#s10-cursor", { scale: 1, duration: 0.12, ease: "power1.out" }, 4.38);
+    tl.to("#s10-cta", { scale: 1, backgroundColor: "#EFEFEF", color: "#262626", boxShadow: "0 4px 12px rgba(0,0,0,0.10)", duration: 0.14, ease: "power1.out" }, 4.38);
+    tl.set("#s10-cta-follow", { display: "none" }, 4.40);
+    tl.set("#s10-cta-following", { display: "inline" }, 4.40);
+    tl.to("#s10-cta", { scale: 1.05, duration: 0.16, yoyo: true, repeat: 1 }, 6.46);
     window.__timelines = window.__timelines || {};
     window.__timelines["scene-10"] = tl;
     tl.seek(0);
