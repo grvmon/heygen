@@ -142,7 +142,7 @@ Follow these non-negotiable rules learned from production runs:
 8. **Keep global edits clean:** Prefer `storyboard.json` or prompt fixes for one-off tweaks. Only edit `engine/` for reusable bugs, and run `VOX setup` afterward to sync `~/.vox-collage-explainer/engine/`.
 9. **Platform Safe Areas (Hard `VOX qc` Error Gate):**
    - **16:9 (`1920×1080` YouTube / Desktop):** `safe = { left: 60, right: 60, top: 80, bottom: 120 }` → all text (`typed`, `tag`, `hand`, `clipping`, `num`) must stay inside `x ∈ [60, 1860]`, `y ∈ [80, 960]` to clear player bars and `vox-ank` captions.
-   - **9:16 (`1080×1920` Meta Ads / Instagram Reels / TikTok / YouTube Shorts):** Set `"format": "9:16"` in `storyboard.json`; **Cross-Platform Safe Guardrail** → keep all text, chips, badges, and captions inside **`left >= 120px`, `right >= 285px`** (or `x ∈ [120, 795]`, accounting for animation `scale`/`x` overshoot at transition boundaries!) and `y ∈ [269, 1248]` (leaving persistent logo outside only when explicitly marked `data-layout-allow-safe-zone`). When captions are enabled, `y ∈ [1175, 1248]` is reserved exclusively for `Captions` (split wide 3-word caption phrases into 2-word chunks so no word spills into TikTok's right rail), and beat visuals stay above `y <= 1165` (`~135–175px` above captions, matched symmetrically below captions before bottom artwork/skyline).
+   - **9:16 (`1080×1920` Meta Ads / Instagram Reels / Stories / TikTok / YouTube Shorts):** Enforce **`references/instagram-safe-zone-guardrails.md`**: mandatory Acre&Key Instagram margins **`top >= 250px`, `bottom >= 320px` (`>= 450px` when high captions sit below content), `left >= 60px`, `right >= 120px`**, `#ak-logo` completely inside `top >= 250px` and `right >= 120px`, zero aspect distortion (`16:9`/`4:5`/`1:1`/`9:16` recomposed per format, never stretched/cropped blindly), and **zero gold/flashy luxury colors** (`#C5A059`, `#D4AF37`, `#FFD700` banned). Keep cross-platform captions centered above the bottom rail (`y <= 1470` / `y <= 1248` for TikTok), and check animations at transitions.
    - **Check animation transitions (`--at-transitions`):** Validate safe-zone clearance at both rest AND entrance/exit tween bounds (`scale`/`x` overshoot + exit slides must stay inside horizontal safe bounds).
 10. **Desktop & Mobile Minimum Font Sizes (Hard `VOX qc` Error Gate):**
    - **Titles / Headlines (`serif`):** `>= 48px` (`54–96px` typical; use Cormorant Garamond Bold 700, including `#FAFAFA` pill-backed `stat` numbers and `closer` cards instead of `Ransom` cutouts).
@@ -182,7 +182,9 @@ Follow these non-negotiable rules learned from production runs:
 
 - `scripts/vox.py`: the CLI for everything above (`VOX -h`, incl. `bgs`, `bakeoff`, `qc-hf`, `gate`, `selftest`).
 - `scripts/collage_styles.py`: ported `vox-director` `STYLE_LIBRARY` (`newsprint-editorial`, `acrekey-series`, `hybrid-3d-collage`, `gilded-deco`) + `compose_collage_prompt()` + Gemini Nano Banana bake-off runner.
+- `scripts/bg_studio.py`: procedural light-cream VOX background generator (`bengaluru-cadastre`, `drafting-halftone`, `blueprint-radial`, `torn-newsprint`) locked to `#FAF6EE`/`#AE5032` and validated by `_check_bg_color_family()`.
 - `references/bg_catalog.json`: curated 17-item owner-approved background catalog (`BG-01`..`BG-30` filtered).
+- `references/instagram-safe-zone-guardrails.md`: mandatory Acre&Key 4-format Instagram Creative Safe-Zone Guardrails (`9:16`, `4:5`, `1:1`, `16:9`) & 10-point Pre-Export Quality Checklist.
 - `scripts/layout.py`: beat layouts, mapping storyboard to scene.
 - `scripts/render_brush.mjs`: p5.brush layer renderer.
 - `engine/`: the Remotion project that draws scenes.

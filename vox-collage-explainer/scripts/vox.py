@@ -774,12 +774,25 @@ def _text_box(el, beat_dur):
     return None
 
 
+def _ig_default_safe(W, H, sb=None):
+    """Return canonical Instagram / platform safe-zone exclusions for (W, H)."""
+    if (W, H) == (1080, 1920) or H > W:
+        return {'left': 60, 'right': 120, 'top': 250, 'bottom': 320}
+    if (W, H) == (1080, 1350) or (W, H) == (1080, 1080):
+        return {'left': 50, 'right': 50, 'top': 50, 'bottom': 50}
+    if isinstance(sb, dict) and sb.get('platform') == 'instagram':
+        return {'left': 100, 'right': 100, 'top': 60, 'bottom': 60}
+    return {'left': 60, 'right': 60, 'top': 80, 'bottom': 120}
+
+
 def qc_scene(p, scene, sb, cut):
     """Validate scene.json geometry, assets, overlaps, safe area, and font floors -> (errors, warnings)."""
     errs, warns = [], []
     W, H = scene.get('width', 1920), scene.get('height', 1080)
+    if (W, H) not in ((1080, 1920), (1080, 1350), (1080, 1080), (1920, 1080)):
+        warns.append(f'non-standard Instagram/video dimensions {W}x{H}')
     portrait = H > W
-    default_safe = {'left': round(0.06 * W), 'right': max(140, round(0.06 * W)), 'top': round(0.14 * H), 'bottom': round(0.35 * H)} if portrait else {'left': 60, 'right': 60, 'top': 80, 'bottom': 120}
+    default_safe = _ig_default_safe(W, H, sb)
     safe = scene.get('safe') or default_safe
     sx0, sy0 = safe.get('left', default_safe['left']), safe.get('top', default_safe['top'])
     sx1, sy1 = W - safe.get('right', default_safe['right']), H - safe.get('bottom', default_safe['bottom'])
@@ -1110,8 +1123,24 @@ def _qc_hf_dir(proj_dir, mp4_path=None, max_duration=30.0):
         scene_starts[hm.group(1)] = float(hm.group(2))
     logo_hide_t = _hidden_logo_time(idx_src)
 
-    # 1. Persistent logo presence, series #AE5032 lock, & approved hex allowlist
+    # 1. Persistent logo presence, IG safe-zone logo box, canvas dims, series #AE5032 lock, approved hex, & no-gold check
     has_ak_logo = 'id="ak-logo"' in idx_src or "id='ak-logo'" in idx_src
+    banned_gold = {h.upper() for h in (tok.get('banned_gold_hex') or ['#C5A059', '#D4AF37', '#FFD700', '#E6BE8A', '#F4C430'])}
+    dw_m = re.search(r'data-width=["\'](\d+)["\']', idx_src)
+    dh_m = re.search(r'data-height=["\'](\d+)["\']', idx_src)
+    if dw_m and dh_m and (int(dw_m.group(1)), int(dh_m.group(1))) not in ((1080, 1920), (1080, 1350), (1080, 1080), (1920, 1080)):
+        errs.append(f'index.html: unsupported canvas {dw_m.group(1)}x{dh_m.group(1)} (must be 9:16/4:5/1:1/16:9)')
+    if has_ak_logo:
+        for logo_blk in re.findall(r'#ak-logo\s*\{([^}]+)\}', idx_src):
+            lt_m = re.search(r'(?<![-\w])top\s*:\s*(\d+)px', logo_blk)
+            lr_m = re.search(r'(?<![-\w])right\s*:\s*(\d+)px', logo_blk)
+            ll_m = re.search(r'(?<![-\w])left\s*:\s*(\d+)px', logo_blk)
+            if lt_m and int(lt_m.group(1)) < 250:
+                errs.append(f'index.html: #ak-logo top {lt_m.group(1)}px < 250px Instagram top safe-zone')
+            if lr_m and int(lr_m.group(1)) < 120:
+                errs.append(f'index.html: #ak-logo right {lr_m.group(1)}px < 120px Instagram action-rail safe-zone')
+            if ll_m and int(ll_m.group(1)) < 60:
+                errs.append(f'index.html: #ak-logo left {ll_m.group(1)}px < 60px Instagram left safe-zone')
     all_css_src = idx_src + '\n' + '\n'.join(sp.read_text(encoding='utf-8') for sp in scenes)
     pal_ok = True
     if has_ak_logo and '#AE5032' not in all_css_src.upper():
@@ -1121,7 +1150,12 @@ def _qc_hf_dir(proj_dir, mp4_path=None, max_duration=30.0):
         for sp in [idx_p] + scenes:
             src_sp = sp.read_text(encoding='utf-8')
             style_chunks = re.findall(r'<style[^>]*>(.*?)</style>', src_sp, flags=re.S | re.I) + re.findall(r'style\s*=\s*["\']([^"\']+)["\']', src_sp, flags=re.I)
-            bad_hex = sorted({hx.upper() for chunk in style_chunks for hx in re.findall(r'#[0-9a-fA-F]{6}\b', chunk) if hx.upper() not in allowed_hex})
+            found_hex = {hx.upper() for chunk in style_chunks for hx in re.findall(r'#[0-9a-fA-F]{6}\b', chunk)}
+            gold_hits = sorted(found_hex & banned_gold)
+            if gold_hits:
+                errs.append(f'{sp.name}: banned gold/flashy hex {gold_hits} (IG Safe-Zone Guardrail Section 6)')
+                pal_ok = False
+            bad_hex = sorted(found_hex - allowed_hex - banned_gold)
             if bad_hex:
                 errs.append(f'{sp.name}: unapproved off-palette hex {bad_hex}')
                 pal_ok = False
@@ -1338,7 +1372,7 @@ def cmd_gate(a):
     for f in chk.get('frames', []):
         for el in f.get('elements', []):
             r = el.get('rect', {})
-            if r and (r.get('left', 999) < 60 or r.get('right', 0) > 960 or r.get('top', 999) < 250 or r.get('bottom', 0) > 1470):
+            if r and (r.get('left', 999) < 60 or r.get('right', 0) > 960 or r.get('top', 999) < 250 or r.get('bottom', 0) > 1600):
                 if el.get('id') not in ('root',) and 'bg-layer' not in el.get('className', ''):
                     raise SystemExit(f'BLOCKED [gate]: Instagram guardrail breach at t={f.get("time")} ({el.get("id")}: {r})')
     # 3. VOX qc-hf
@@ -1411,6 +1445,44 @@ def cmd_bakeoff(a):
         aspect=a.aspect, bg=a.bg, resolution=a.res, model=a.model, dry_run=a.dry_run,
     )
     print(f'bakeoff prompts saved -> {out_dir / "bakeoff_prompts.json"} ({len(res["prompts"])} themes, {len(res["files"])} images)')
+
+
+def cmd_gen_bg(a):
+    """Generate procedural light-cream VOX backgrounds from consolidated skill recipes and run color-family QC."""
+    sys.path.insert(0, str(SKILL / 'scripts'))
+    import bg_studio
+    from PIL import Image, ImageDraw
+    dims = {'9:16': (1080, 1920), '4:5': (1080, 1350), '1:1': (1080, 1080), '16:9': (1920, 1080)}
+    W, H = dims[a.aspect]
+    out_dir = Path(a.dir).resolve()
+    out_dir.mkdir(parents=True, exist_ok=True)
+    presets = bg_studio.PRESETS if a.preset == 'all' else (a.preset,)
+    paths = []
+    for i, pr in enumerate(presets):
+        dest = out_dir / f'bg_{pr}_{a.aspect.replace(":", "x")}.png'
+        bg_studio.generate_bg(pr, dest, width=W, height=H, seed=42 + i * 11)
+        fe, mt = _check_bg_color_family(dest)
+        print(f'generated {dest.name} | Lum={mt.get("lum", 0):.2f} Pink={mt.get("pink_ratio", 0):.2f}' + (f' [FAIL: {fe}]' if fe else ' [FAMILY PASS]'))
+        if fe:
+            raise SystemExit(f'gen-bg failed color-family QC: {fe}')
+        paths.append((pr, dest))
+    if len(paths) >= 2:
+        cw, ch, pad, hdr_h = 300, int(300 * H / W) + 52, 18, 44
+        sheet = Image.new('RGB', (len(paths) * cw + (len(paths) + 1) * pad, hdr_h + ch + pad * 2), (28, 30, 34))
+        d = ImageDraw.Draw(sheet)
+        d.rectangle([0, 0, sheet.width, hdr_h], fill=(43, 45, 49))
+        d.text((pad, 14), f'Generated Light-Cream VOX BGs ({a.aspect} {W}x{H}) — Preview for Approval', fill=(250, 250, 250))
+        th = ch - 52
+        for idx, (pr, p_img) in enumerate(paths):
+            x0 = pad + idx * (cw + pad)
+            y0 = hdr_h + pad
+            d.rectangle([x0, y0, x0 + cw, y0 + ch], fill=(43, 45, 49), outline=(174, 80, 50), width=2)
+            with Image.open(p_img) as im:
+                sheet.paste(im.convert('RGB').resize((cw - 8, th), Image.Resampling.LANCZOS), (x0 + 4, y0 + 4))
+            d.text((x0 + 10, y0 + th + 14), pr, fill=(250, 250, 250))
+        sp = out_dir / f'gen_bg_preview_{a.aspect.replace(":", "x")}.jpg'
+        sheet.save(sp, quality=92)
+        print('preview sheet:', sp)
 
 
 def cmd_make(a):
@@ -1573,6 +1645,33 @@ def cmd_selftest(a):
             errs.append('selftest color-family missed pink hue drift')
         if ce:
             errs.append(f'selftest color-family false-failed clean warm cream: {ce}')
+        # 10. IG Safe-Zone 4-format, logo box, no-gold, & bg_studio generator check
+        for fw, fh, exp_top in ((1080, 1350, 50), (1080, 1080, 50), (1080, 1920, 250)):
+            bad_ig_scene = {'width': fw, 'height': fh, 'safe': {'left': 10, 'right': 10, 'top': 10, 'bottom': 10}, 'layers': [], 'beats': []}
+            ie, _ = qc_scene(SKILL, bad_ig_scene, {'voice': 'audio/vo.mp3'}, {})
+            if not any('narrower than platform minimum' in x for x in ie):
+                errs.append(f'selftest IG safe-zone missed narrow margins for {fw}x{fh}')
+        gold_dir = Path(bd) / 'gold_logo_test'
+        (gold_dir / 'compositions').mkdir(parents=True)
+        (gold_dir / 'index.html').write_text(
+            '<style>#ak-logo { top: 180px; right: 40px; }</style>'
+            '<div id="ak-logo">acre&amp;key</div>'
+        )
+        (gold_dir / 'compositions/scene-01.html').write_text(
+            '<style>.g{color:#C5A059}</style><div>CLEAN TEXT</div>'
+        )
+        ge, _, _ = _qc_hf_dir(gold_dir)
+        for exp in ('#ak-logo top 180px < 250px', '#ak-logo right 40px < 120px', 'banned gold/flashy hex'):
+            if not any(exp in x for x in ge):
+                errs.append(f'selftest IG guardrail missed: {exp}')
+        sys.path.insert(0, str(SKILL / 'scripts'))
+        import bg_studio
+        for pr in bg_studio.PRESETS:
+            gp = Path(bd) / f'{pr}.png'
+            bg_studio.generate_bg(pr, gp, width=1080, height=1920)
+            gfe, _ = _check_bg_color_family(gp)
+            if gfe:
+                errs.append(f'bg_studio preset {pr} failed color-family QC: {gfe}')
     for e in errs: print('ERROR:', e)
     print(f'selftest: {"PASS (0 errors)" if not errs else f"FAIL ({len(errs)} errors)"}')
     if errs: raise SystemExit(1)
@@ -1612,11 +1711,12 @@ def main():
     s = sp.add_parser('qc-hf'); s.add_argument('dir'); s.add_argument('--mp4'); s.add_argument('--max-duration', type=float, default=30.0)
     s = sp.add_parser('gate'); s.add_argument('dir'); s.add_argument('--mp4'); s.add_argument('--max-duration', type=float, default=30.0)
     s = sp.add_parser('bgs'); s.add_argument('--json', action='store_true'); s.add_argument('--qc', action='store_true')
+    s = sp.add_parser('gen-bg'); s.add_argument('dir'); s.add_argument('--preset', default='all', choices=['all', 'bengaluru-cadastre', 'drafting-halftone', 'blueprint-radial', 'torn-newsprint']); s.add_argument('--aspect', default='9:16', choices=['9:16', '4:5', '1:1', '16:9'])
     s = sp.add_parser('bakeoff'); s.add_argument('dir'); s.add_argument('--scene', required=True); s.add_argument('--title', default=''); s.add_argument('--themes', default='newsprint-editorial,acrekey-series,hybrid-3d-collage'); s.add_argument('--aspect', default='9:16'); s.add_argument('--bg', default='warm cream paper'); s.add_argument('--res', default='2K'); s.add_argument('--model', default='gemini-nano-banana-2.1'); s.add_argument('--dry-run', action='store_true')
     s = sp.add_parser('sheet'); s.add_argument('project'); s.add_argument('frames', nargs='+')
     a = ap.parse_args()
     {'setup': cmd_setup, 'doctor': cmd_doctor, '_tex': lambda a: make_textures(HOME / 'tex'), 'selftest': cmd_selftest, 'new': cmd_new, 'grid': cmd_grid, 'cutout': cmd_cutout, 'say': cmd_say,
-     'join': cmd_join, 'timing': cmd_timing, 'build': cmd_build, 'brush': cmd_brush, 'render': cmd_render, 'make': cmd_make, 'sheet': cmd_sheet, 'qc': cmd_qc, 'qc-hf': cmd_qc_hf, 'gate': cmd_gate, 'bgs': cmd_bgs, 'bakeoff': cmd_bakeoff}[a.cmd](a)
+     'join': cmd_join, 'timing': cmd_timing, 'build': cmd_build, 'brush': cmd_brush, 'render': cmd_render, 'make': cmd_make, 'sheet': cmd_sheet, 'qc': cmd_qc, 'qc-hf': cmd_qc_hf, 'gate': cmd_gate, 'bgs': cmd_bgs, 'gen-bg': cmd_gen_bg, 'bakeoff': cmd_bakeoff}[a.cmd](a)
 
 
 if __name__ == '__main__':
