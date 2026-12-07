@@ -16,45 +16,69 @@
   html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
   .scene-bg { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 0; }
   .stage {
-    position: absolute; left: 122px; width: 656px; top: 360px; height: 1020px;
+    position: absolute; left: 122px; width: 656px; top: 340px; height: 1060px;
     z-index: 10; pointer-events: none; display: flex; flex-direction: column; justify-content: center;
   }
-  .eyebrow {
+  .v2-kicker {
+    display: inline-block; align-self: flex-start;
+    background: #2B2D31; color: #FFFFFF;
     font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 28px;
-    letter-spacing: 3.2px; text-transform: uppercase; color: #AE5032;
-    display: flex; align-items: center; gap: 12px; margin-bottom: 14px;
+    letter-spacing: 2.5px; text-transform: uppercase;
+    padding: 9px 20px 7px; border: 1.5px solid #8F361C; margin-bottom: 14px;
   }
-  .eyebrow::before { content: ""; display: inline-block; width: 26px; height: 2.5px; background: #AE5032; }
-  .headline {
+  .v2-box {
+    display: inline-block; align-self: flex-start; position: relative;
+    padding: 12px 26px 14px; margin-bottom: 12px;
+    filter: drop-shadow(0 8px 16px rgba(43,45,49,0.18));
     font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
-    font-size: 64px; line-height: 1.03; color: #2B2D31; letter-spacing: -0.5px;
+    font-size: 62px; line-height: 1.04; letter-spacing: -0.4px;
   }
+  .v2-box-bg { position: absolute; inset: 0; filter: url(#torn-paper-edge); z-index: 0; }
+  .v2-box span { position: relative; z-index: 2; }
+  .v2-grid { color: #2B2D31; }
+  .v2-grid .v2-box-bg {
+    background-color: #FAFAFA;
+    background-image: linear-gradient(to right, rgba(43,45,49,0.06) 1px, transparent 1px),
+                      linear-gradient(to bottom, rgba(43,45,49,0.06) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .v2-copper { color: #FFFFFF; margin-left: 18px; }
+  .v2-copper .v2-box-bg { background: #8F361C; }
   .stat-num {
     font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
     font-variant-numeric: lining-nums tabular-nums; letter-spacing: -1.5px; line-height: 1.0;
   }
   .sub-line {
     font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 28px;
-    color: #5A5752; letter-spacing: 0.8px;
+    color: #2B2D31; letter-spacing: 0.6px;
   }
-  .cutout-shadow { filter: drop-shadow(0 12px 22px rgba(43,45,49,0.20)); }
+  .cutout-shadow { filter: drop-shadow(0 14px 24px rgba(43,45,49,0.24)); }
 </style></head>
 <body>
   <div id="root" data-composition-id="scene-09" data-start="0" data-duration="3.82" data-width="1080" data-height="1920">
+    <svg width="0" height="0" style="position:absolute;">
+      <defs>
+        <filter id="torn-paper-edge">
+          <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise" seed="7"/>
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+      </defs>
+    </svg>
     <img class="scene-bg" src="../assets/bgs/bg_09_terracotta_bloom.png">
     <div class="stage">
-      <div class="eyebrow">EVERY PAYMENT COUNTS</div>
-      <div class="headline" style="margin-bottom:26px;">Closer to <span style="color:#AE5032;">Owning</span><br>Your Home</div>
-      <div id="s9-art" style="width:656px;height:460px;display:flex;justify-content:center;align-items:center;">
-        <img src="../assets/cutouts/day4_new_ownership_key.png" class="cutout-shadow" style="max-width:520px;max-height:450px;object-fit:contain;">
+      <div class="v2-kicker">EVERY PAYMENT COUNTS</div>
+      <div class="v2-box v2-grid" style="margin-bottom:10px;"><div class="v2-box-bg"></div><span>Closer to Owning</span></div>
+      <div class="v2-box v2-copper" style="margin-bottom:20px;"><div class="v2-box-bg"></div><span>Your Home</span></div>
+      <div id="s9-art" style="width:656px;height:450px;display:flex;justify-content:center;align-items:center;">
+        <img src="../assets/cutouts/day4_new_ownership_key.png" class="cutout-shadow" style="max-width:540px;max-height:440px;object-fit:contain;">
       </div>
-      <div style="margin-top:22px;">
-        <div style="width:656px;height:6px;background:rgba(43,45,49,0.16);position:relative;">
-          <div id="s9-prog" style="height:6px;width:45%;background:#AE5032;"></div>
+      <div style="margin-top:18px;">
+        <div style="width:656px;height:7px;background:rgba(43,45,49,0.22);position:relative;">
+          <div id="s9-prog" style="height:7px;width:45%;background:#8F361C;"></div>
         </div>
         <div style="display:flex;justify-content:space-between;margin-top:14px;">
           <span class="sub-line">Monthly Payment</span>
-          <span class="sub-line" style="color:#AE5032;">Owning Your Home</span>
+          <span class="sub-line">Owning Your Home</span>
         </div>
       </div>
     </div>

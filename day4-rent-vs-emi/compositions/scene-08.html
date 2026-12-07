@@ -16,46 +16,69 @@
   html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
   .scene-bg { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 0; }
   .stage {
-    position: absolute; left: 122px; width: 656px; top: 360px; height: 1020px;
+    position: absolute; left: 122px; width: 656px; top: 340px; height: 1060px;
     z-index: 10; pointer-events: none; display: flex; flex-direction: column; justify-content: center;
   }
-  .eyebrow {
+  .v2-kicker {
+    display: inline-block; align-self: flex-start;
+    background: #2B2D31; color: #FFFFFF;
     font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 28px;
-    letter-spacing: 3.2px; text-transform: uppercase; color: #AE5032;
-    display: flex; align-items: center; gap: 12px; margin-bottom: 14px;
+    letter-spacing: 2.5px; text-transform: uppercase;
+    padding: 9px 20px 7px; border: 1.5px solid #8F361C; margin-bottom: 14px;
   }
-  .eyebrow::before { content: ""; display: inline-block; width: 26px; height: 2.5px; background: #AE5032; }
-  .headline {
+  .v2-box {
+    display: inline-block; align-self: flex-start; position: relative;
+    padding: 12px 26px 14px; margin-bottom: 12px;
+    filter: drop-shadow(0 8px 16px rgba(43,45,49,0.18));
     font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
-    font-size: 64px; line-height: 1.03; color: #2B2D31; letter-spacing: -0.5px;
+    font-size: 62px; line-height: 1.04; letter-spacing: -0.4px;
   }
+  .v2-box-bg { position: absolute; inset: 0; filter: url(#torn-paper-edge); z-index: 0; }
+  .v2-box span { position: relative; z-index: 2; }
+  .v2-grid { color: #2B2D31; }
+  .v2-grid .v2-box-bg {
+    background-color: #FAFAFA;
+    background-image: linear-gradient(to right, rgba(43,45,49,0.06) 1px, transparent 1px),
+                      linear-gradient(to bottom, rgba(43,45,49,0.06) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .v2-copper { color: #FFFFFF; margin-left: 18px; }
+  .v2-copper .v2-box-bg { background: #8F361C; }
   .stat-num {
     font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
     font-variant-numeric: lining-nums tabular-nums; letter-spacing: -1.5px; line-height: 1.0;
   }
   .sub-line {
     font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 28px;
-    color: #5A5752; letter-spacing: 0.8px;
+    color: #2B2D31; letter-spacing: 0.6px;
   }
-  .cutout-shadow { filter: drop-shadow(0 12px 22px rgba(43,45,49,0.20)); }
+  .cutout-shadow { filter: drop-shadow(0 14px 24px rgba(43,45,49,0.24)); }
 </style></head>
 <body>
   <div id="root" data-composition-id="scene-08" data-start="0" data-duration="4.15" data-width="1080" data-height="1920">
+    <svg width="0" height="0" style="position:absolute;">
+      <defs>
+        <filter id="torn-paper-edge">
+          <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise" seed="7"/>
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+      </defs>
+    </svg>
     <img class="scene-bg" src="../assets/bgs/bg_08_compass_sand.png">
     <div class="stage">
-      <div class="eyebrow">AFTER 10 YEARS</div>
-      <div class="headline" style="margin-bottom:44px;">What You Still Owe</div>
-      <div style="background:#FDFBF7;border:1px solid rgba(43,45,49,0.20);padding:46px 34px;box-shadow:0 8px 20px rgba(43,45,49,0.06);">
+      <div class="v2-kicker">AFTER 10 YEARS</div>
+      <div class="v2-box v2-grid" style="margin-bottom:32px;"><div class="v2-box-bg"></div><span>What You Still Owe</span></div>
+      <div style="background:#FAFAFA;border:1.5px solid #2B2D31;padding:44px 34px;box-shadow:0 10px 22px rgba(43,45,49,0.10);">
         <div style="display:flex;justify-content:space-between;margin-bottom:20px;">
-          <span class="sub-line" style="color:#2B2D31;">Home Value</span>
+          <span class="sub-line">Home Value</span>
           <span class="stat-num" style="font-size:46px;color:#2B2D31;">&#8377;2.69 Cr</span>
         </div>
         <div style="width:100%;height:78px;background:#EFE7DA;border:2px solid #2B2D31;position:relative;overflow:hidden;">
-          <div id="s8-loan" style="position:absolute;right:0;top:0;height:100%;width:0%;background:#AE5032;"></div>
+          <div id="s8-loan" style="position:absolute;right:0;top:0;height:100%;width:0%;background:#8F361C;"></div>
         </div>
-        <div id="s8-note" style="display:flex;justify-content:space-between;align-items:baseline;margin-top:28px;opacity:0.25;">
-          <span class="sub-line" style="color:#AE5032;">Still Owed on Loan</span>
-          <span class="stat-num" style="font-size:58px;color:#AE5032;">&#8377;79 Lakh</span>
+        <div id="s8-note" style="display:flex;justify-content:space-between;align-items:baseline;margin-top:28px;">
+          <span class="sub-line">Still Owed on Loan</span>
+          <span class="stat-num" style="font-size:58px;color:#2B2D31;">&#8377;79 Lakh</span>
         </div>
       </div>
     </div>
@@ -63,7 +86,7 @@
   <script>
     const tl = gsap.timeline({ defaults: { ease: "steps(4)", overwrite: "auto" }, paused: true });
     tl.to("#s8-loan", { width: "29.4%", duration: 0.85, ease: "power2.out" }, 0.35);
-    tl.to("#s8-note", { opacity: 1, duration: 0.22 }, 1.09);
+    tl.to("#s8-note", { scale: 1.03, transformOrigin: "right center", duration: 0.22 }, 1.09);
     window.__timelines = window.__timelines || {};
     window.__timelines["scene-08"] = tl;
     tl.seek(0);

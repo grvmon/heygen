@@ -16,61 +16,84 @@
   html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
   .scene-bg { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 0; }
   .stage {
-    position: absolute; left: 122px; width: 656px; top: 360px; height: 1020px;
+    position: absolute; left: 122px; width: 656px; top: 340px; height: 1060px;
     z-index: 10; pointer-events: none; display: flex; flex-direction: column; justify-content: center;
   }
-  .eyebrow {
+  .v2-kicker {
+    display: inline-block; align-self: flex-start;
+    background: #2B2D31; color: #FFFFFF;
     font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 28px;
-    letter-spacing: 3.2px; text-transform: uppercase; color: #AE5032;
-    display: flex; align-items: center; gap: 12px; margin-bottom: 14px;
+    letter-spacing: 2.5px; text-transform: uppercase;
+    padding: 9px 20px 7px; border: 1.5px solid #8F361C; margin-bottom: 14px;
   }
-  .eyebrow::before { content: ""; display: inline-block; width: 26px; height: 2.5px; background: #AE5032; }
-  .headline {
+  .v2-box {
+    display: inline-block; align-self: flex-start; position: relative;
+    padding: 12px 26px 14px; margin-bottom: 12px;
+    filter: drop-shadow(0 8px 16px rgba(43,45,49,0.18));
     font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
-    font-size: 64px; line-height: 1.03; color: #2B2D31; letter-spacing: -0.5px;
+    font-size: 62px; line-height: 1.04; letter-spacing: -0.4px;
   }
+  .v2-box-bg { position: absolute; inset: 0; filter: url(#torn-paper-edge); z-index: 0; }
+  .v2-box span { position: relative; z-index: 2; }
+  .v2-grid { color: #2B2D31; }
+  .v2-grid .v2-box-bg {
+    background-color: #FAFAFA;
+    background-image: linear-gradient(to right, rgba(43,45,49,0.06) 1px, transparent 1px),
+                      linear-gradient(to bottom, rgba(43,45,49,0.06) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .v2-copper { color: #FFFFFF; margin-left: 18px; }
+  .v2-copper .v2-box-bg { background: #8F361C; }
   .stat-num {
     font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
     font-variant-numeric: lining-nums tabular-nums; letter-spacing: -1.5px; line-height: 1.0;
   }
   .sub-line {
     font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 28px;
-    color: #5A5752; letter-spacing: 0.8px;
+    color: #2B2D31; letter-spacing: 0.6px;
   }
-  .cutout-shadow { filter: drop-shadow(0 12px 22px rgba(43,45,49,0.20)); }
+  .cutout-shadow { filter: drop-shadow(0 14px 24px rgba(43,45,49,0.24)); }
 </style></head>
 <body>
   <div id="root" data-composition-id="scene-04" data-start="0" data-duration="8.34" data-width="1080" data-height="1920">
+    <svg width="0" height="0" style="position:absolute;">
+      <defs>
+        <filter id="torn-paper-edge">
+          <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise" seed="7"/>
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+      </defs>
+    </svg>
     <img class="scene-bg" src="../assets/bgs/bg_04_ft_ledger.png">
     <div class="stage">
-      <div class="eyebrow">LOAN BREAKDOWN</div>
-      <div class="headline" style="margin-bottom:36px;">The Buying Math</div>
-      <div style="background:#FDFBF7;border:1px solid rgba(43,45,49,0.20);padding:28px 34px;box-shadow:0 8px 20px rgba(43,45,49,0.06);">
-        <div id="s4-r1" style="display:flex;justify-content:space-between;align-items:baseline;padding:22px 0;border-bottom:1px solid rgba(43,45,49,0.16);opacity:0.32;">
-          <span class="sub-line" style="color:#2B2D31;">Paid Upfront</span>
+      <div class="v2-kicker">LOAN BREAKDOWN</div>
+      <div class="v2-box v2-grid" style="margin-bottom:28px;"><div class="v2-box-bg"></div><span>The Buying Math</span></div>
+      <div style="background:#FAFAFA;border:1.5px solid #2B2D31;padding:24px 32px;box-shadow:0 10px 22px rgba(43,45,49,0.10);">
+        <div id="s4-r1" style="display:flex;justify-content:space-between;align-items:baseline;padding:20px 0;border-bottom:1px solid rgba(43,45,49,0.20);">
+          <span class="sub-line">Paid Upfront</span>
           <span class="stat-num" style="font-size:54px;color:#2B2D31;">25%</span>
         </div>
-        <div id="s4-r2" style="display:flex;justify-content:space-between;align-items:baseline;padding:22px 0;border-bottom:1px solid rgba(43,45,49,0.16);opacity:0.32;">
-          <span class="sub-line" style="color:#2B2D31;">Loan Tenure</span>
+        <div id="s4-r2" style="display:flex;justify-content:space-between;align-items:baseline;padding:20px 0;border-bottom:1px solid rgba(43,45,49,0.20);">
+          <span class="sub-line">Loan Tenure</span>
           <span class="stat-num" style="font-size:54px;color:#2B2D31;">20 Years</span>
         </div>
-        <div id="s4-r3" style="display:flex;justify-content:space-between;align-items:baseline;padding:22px 0;opacity:0.32;">
-          <span class="sub-line" style="color:#2B2D31;">Interest</span>
+        <div id="s4-r3" style="display:flex;justify-content:space-between;align-items:baseline;padding:20px 0;">
+          <span class="sub-line">Interest</span>
           <span class="stat-num" style="font-size:54px;color:#2B2D31;">8.5%</span>
         </div>
       </div>
-      <div id="s4-emi" style="margin-top:36px;padding:26px 32px;background:#2B2D31;border-left:6px solid #AE5032;display:flex;justify-content:space-between;align-items:baseline;opacity:0.20;">
-        <span style="font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:28px;color:#FAF7F2;letter-spacing:1.2px;">MONTHLY PAYMENT</span>
-        <span class="stat-num" style="font-size:74px;color:#FAF7F2;">~&#8377;98,000</span>
+      <div id="s4-emi" style="margin-top:28px;padding:24px 32px;background:#2B2D31;border-left:6px solid #8F361C;display:flex;justify-content:space-between;align-items:baseline;">
+        <span style="font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:28px;color:#FFFFFF;letter-spacing:1.2px;">MONTHLY PAYMENT</span>
+        <span class="stat-num" style="font-size:74px;color:#FFFFFF;">~&#8377;98,000</span>
       </div>
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ defaults: { ease: "steps(4)", overwrite: "auto" }, paused: true });
-    tl.to("#s4-r1", { opacity: 1, duration: 0.18 }, 0.23);
-    tl.to("#s4-r2", { opacity: 1, duration: 0.18 }, 1.58);
-    tl.to("#s4-r3", { opacity: 1, duration: 0.18 }, 3.20);
-    tl.to("#s4-emi", { opacity: 1, y: -4, duration: 0.22 }, 4.85);
+    tl.to("#s4-r1", { backgroundColor: "#F5EBDD", duration: 0.18 }, 0.23);
+    tl.to("#s4-r2", { backgroundColor: "#F5EBDD", duration: 0.18 }, 1.58);
+    tl.to("#s4-r3", { backgroundColor: "#F5EBDD", duration: 0.18 }, 3.20);
+    tl.to("#s4-emi", { backgroundColor: "#8F361C", duration: 0.22 }, 4.85);
     window.__timelines = window.__timelines || {};
     window.__timelines["scene-04"] = tl;
     tl.seek(0);

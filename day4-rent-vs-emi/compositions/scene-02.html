@@ -16,53 +16,78 @@
   html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
   .scene-bg { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 0; }
   .stage {
-    position: absolute; left: 122px; width: 656px; top: 360px; height: 1020px;
+    position: absolute; left: 122px; width: 656px; top: 340px; height: 1060px;
     z-index: 10; pointer-events: none; display: flex; flex-direction: column; justify-content: center;
   }
-  .eyebrow {
+  .v2-kicker {
+    display: inline-block; align-self: flex-start;
+    background: #2B2D31; color: #FFFFFF;
     font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 28px;
-    letter-spacing: 3.2px; text-transform: uppercase; color: #AE5032;
-    display: flex; align-items: center; gap: 12px; margin-bottom: 14px;
+    letter-spacing: 2.5px; text-transform: uppercase;
+    padding: 9px 20px 7px; border: 1.5px solid #8F361C; margin-bottom: 14px;
   }
-  .eyebrow::before { content: ""; display: inline-block; width: 26px; height: 2.5px; background: #AE5032; }
-  .headline {
+  .v2-box {
+    display: inline-block; align-self: flex-start; position: relative;
+    padding: 12px 26px 14px; margin-bottom: 12px;
+    filter: drop-shadow(0 8px 16px rgba(43,45,49,0.18));
     font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
-    font-size: 64px; line-height: 1.03; color: #2B2D31; letter-spacing: -0.5px;
+    font-size: 62px; line-height: 1.04; letter-spacing: -0.4px;
   }
+  .v2-box-bg { position: absolute; inset: 0; filter: url(#torn-paper-edge); z-index: 0; }
+  .v2-box span { position: relative; z-index: 2; }
+  .v2-grid { color: #2B2D31; }
+  .v2-grid .v2-box-bg {
+    background-color: #FAFAFA;
+    background-image: linear-gradient(to right, rgba(43,45,49,0.06) 1px, transparent 1px),
+                      linear-gradient(to bottom, rgba(43,45,49,0.06) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .v2-copper { color: #FFFFFF; margin-left: 18px; }
+  .v2-copper .v2-box-bg { background: #8F361C; }
   .stat-num {
     font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 700;
     font-variant-numeric: lining-nums tabular-nums; letter-spacing: -1.5px; line-height: 1.0;
   }
   .sub-line {
     font-family: 'Josefin Sans', sans-serif; font-weight: 600; font-size: 28px;
-    color: #5A5752; letter-spacing: 0.8px;
+    color: #2B2D31; letter-spacing: 0.6px;
   }
-  .cutout-shadow { filter: drop-shadow(0 12px 22px rgba(43,45,49,0.20)); }
+  .cutout-shadow { filter: drop-shadow(0 14px 24px rgba(43,45,49,0.24)); }
 </style></head>
 <body>
   <div id="root" data-composition-id="scene-02" data-start="0" data-duration="3.93" data-width="1080" data-height="1920">
+    <svg width="0" height="0" style="position:absolute;">
+      <defs>
+        <filter id="torn-paper-edge">
+          <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" result="noise" seed="7"/>
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+      </defs>
+    </svg>
     <img class="scene-bg" src="../assets/bgs/bg_02_graph_vellum.png">
     <div class="stage">
-      <div class="eyebrow">THE HIDDEN CATCH</div>
-      <div class="headline" style="margin-bottom:36px;">Rent Keeps Rising.</div>
-      <div style="background:#FDFBF7;border:1px solid rgba(43,45,49,0.18);padding:36px 30px 30px;box-shadow:0 8px 20px rgba(43,45,49,0.08);">
-        <svg viewBox="0 0 596 340" width="596" height="340" style="overflow:visible;">
-          <line x1="20" y1="285" x2="570" y2="285" stroke="#2B2D31" stroke-width="2.5"/>
-          <path id="s2-line" d="M 40 250 L 170 250 L 170 198 L 300 198 L 300 138 L 430 138 L 430 72 L 545 72" fill="none" stroke="#AE5032" stroke-width="6" stroke-linecap="square" stroke-dasharray="900" stroke-dashoffset="900"/>
-          <polygon id="s2-arrow" points="540,56 572,72 540,88" fill="#AE5032" opacity="0"/>
-          <text x="32" y="324" fill="#5A5752" font-family="Josefin Sans, sans-serif" font-weight="600" font-size="28">Year 1</text>
-          <text x="260" y="324" fill="#5A5752" font-family="Josefin Sans, sans-serif" font-weight="600" font-size="28">Year 5</text>
-          <text x="480" y="324" fill="#AE5032" font-family="Josefin Sans, sans-serif" font-weight="600" font-size="28">Year 10</text>
+      <div class="v2-kicker">THE HIDDEN CATCH</div>
+      <div class="v2-box v2-grid" style="margin-bottom:28px;"><div class="v2-box-bg"></div><span>Rent Keeps Rising.</span></div>
+      <div style="background:#FAFAFA;border:1.5px solid #2B2D31;padding:34px 30px 28px;box-shadow:0 10px 22px rgba(43,45,49,0.12);">
+        <svg viewBox="0 0 596 330" width="596" height="330" style="overflow:visible;">
+          <line x1="20" y1="275" x2="570" y2="275" stroke="#2B2D31" stroke-width="3"/>
+          <path id="s2-line" d="M 40 240 L 170 240 L 170 190 L 300 190 L 300 132 L 430 132 L 430 68 L 545 68" fill="none" stroke="#8F361C" stroke-width="7" stroke-linecap="square" stroke-dasharray="900" stroke-dashoffset="900"/>
+          <polygon id="s2-arrow" points="540,52 572,68 540,84" fill="#8F361C" opacity="0"/>
+          <text x="32" y="315" fill="#2B2D31" font-family="Josefin Sans, sans-serif" font-weight="600" font-size="28">Year 1</text>
+          <text x="260" y="315" fill="#2B2D31" font-family="Josefin Sans, sans-serif" font-weight="600" font-size="28">Year 5</text>
+          <text x="480" y="315" fill="#2B2D31" font-family="Josefin Sans, sans-serif" font-weight="600" font-size="28">Year 10</text>
         </svg>
       </div>
-      <div id="s2-stamp" style="margin-top:36px;align-self:flex-start;background:#2B2D31;color:#FAF7F2;padding:16px 32px;font-family:'Josefin Sans',sans-serif;font-weight:600;font-size:32px;letter-spacing:1.5px;border-left:5px solid #AE5032;opacity:0.22;">Never Becomes Yours</div>
+      <div id="s2-stamp" class="v2-box v2-copper" style="margin-top:28px;margin-left:0;font-size:34px;font-family:'Josefin Sans',sans-serif;letter-spacing:1.2px;padding:14px 28px;">
+        <div class="v2-box-bg"></div><span>Never Becomes Yours</span>
+      </div>
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ defaults: { ease: "steps(4)", overwrite: "auto" }, paused: true });
     tl.to("#s2-line", { strokeDashoffset: 0, duration: 1.10, ease: "power2.out" }, 0.15);
     tl.to("#s2-arrow", { opacity: 1, duration: 0.15 }, 1.22);
-    tl.to("#s2-stamp", { opacity: 1, y: -4, duration: 0.20 }, 1.95);
+    tl.to("#s2-stamp", { scale: 1.03, transformOrigin: "left center", duration: 0.20 }, 1.95);
     window.__timelines = window.__timelines || {};
     window.__timelines["scene-02"] = tl;
     tl.seek(0);
