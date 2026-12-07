@@ -1341,6 +1341,34 @@ def cmd_gate(a):
     print(f'GATE PASS: score={receipt["score"]}/10 | receipt={rec_p} | proof={proof_p}')
 
 
+def cmd_bgs(a):
+    """List the curated 17-item owner-approved VOX background catalog."""
+    cat_p = SKILL / 'references' / 'bg_catalog.json'
+    if not cat_p.exists():
+        raise SystemExit(f'missing bg catalog: {cat_p}')
+    cat = json.loads(cat_p.read_text())
+    if getattr(a, 'json', False):
+        print(json.dumps(cat, indent=2))
+        return
+    print(f'Approved VOX Backgrounds ({len(cat.get("backgrounds", []))}):')
+    for bg in cat.get('backgrounds', []):
+        ok = 'OK' if Path(bg['path']).exists() else 'MISSING'
+        print(f"  {bg['id']:6s} | {bg['size']:9s} | {bg['name']:32s} | {bg['best_for']} [{ok}]")
+
+
+def cmd_bakeoff(a):
+    """Generate style-bakeoff prompts and (if GEMINI_API_KEY set) Nano Banana poster variations."""
+    sys.path.insert(0, str(SKILL / 'scripts'))
+    import collage_styles
+    out_dir = Path(a.dir).resolve() / 'style-bakeoff'
+    themes = tuple(t.strip() for t in a.themes.split(',') if t.strip())
+    res = collage_styles.run_bakeoff(
+        out_dir, scene=a.scene, title_en=a.title or '', themes=themes,
+        aspect=a.aspect, bg=a.bg, resolution=a.res, model=a.model, dry_run=a.dry_run,
+    )
+    print(f'bakeoff prompts saved -> {out_dir / "bakeoff_prompts.json"} ({len(res["prompts"])} themes, {len(res["files"])} images)')
+
+
 def cmd_make(a):
     p = proj(a.project)
     sb = p / 'storyboard.json'; tm = p / 'timing.json'
@@ -1464,6 +1492,26 @@ def cmd_selftest(a):
         for exp in ('missing locked Matte Terracotta (#AE5032)', 'unapproved off-palette hex', 'jargon breaks 13yo readability', 'font-size 11px', 'radial-gradient', 'container left 12px', 'Frame-0 header or hero mat', 'audio track 3 overlap'):
             if not any(exp in e for e in hf_errs):
                 errs.append(f'selftest qc-hf missed: {exp}')
+    # 8. Curated 17-BG catalog & ported style-bakeoff engine verification
+    cat_p = SKILL / 'references' / 'bg_catalog.json'
+    if not cat_p.exists():
+        errs.append('missing references/bg_catalog.json')
+    else:
+        bgs = json.loads(cat_p.read_text()).get('backgrounds', [])
+        if len(bgs) != 17:
+            errs.append(f'expected 17 curated backgrounds in bg_catalog.json, got {len(bgs)}')
+        for bg in bgs:
+            if not Path(bg['path']).exists():
+                errs.append(f'curated BG file missing on disk: {bg["id"]} -> {bg["path"]}')
+    sys.path.insert(0, str(SKILL / 'scripts'))
+    import collage_styles
+    p_test = collage_styles.compose_collage_prompt('Apartment facade + price sticker', title_en='HIDDEN FEES', style='newsprint-editorial')
+    if 'HIDDEN FEES' not in p_test or 'halftone' not in p_test.lower():
+        errs.append('collage_styles compose_collage_prompt check failed')
+    with tempfile.TemporaryDirectory() as bd:
+        b_res = collage_styles.run_bakeoff(Path(bd), 'Bengaluru home audit', dry_run=True)
+        if not (Path(bd) / 'bakeoff_prompts.json').exists() or len(b_res['prompts']) < 3:
+            errs.append('collage_styles run_bakeoff dry_run check failed')
     for e in errs: print('ERROR:', e)
     print(f'selftest: {"PASS (0 errors)" if not errs else f"FAIL ({len(errs)} errors)"}')
     if errs: raise SystemExit(1)
@@ -1502,10 +1550,12 @@ def main():
         if n == 'qc': s.add_argument('--strict', action='store_true')
     s = sp.add_parser('qc-hf'); s.add_argument('dir'); s.add_argument('--mp4'); s.add_argument('--max-duration', type=float, default=30.0)
     s = sp.add_parser('gate'); s.add_argument('dir'); s.add_argument('--mp4'); s.add_argument('--max-duration', type=float, default=30.0)
+    s = sp.add_parser('bgs'); s.add_argument('--json', action='store_true')
+    s = sp.add_parser('bakeoff'); s.add_argument('dir'); s.add_argument('--scene', required=True); s.add_argument('--title', default=''); s.add_argument('--themes', default='newsprint-editorial,acrekey-series,hybrid-3d-collage'); s.add_argument('--aspect', default='9:16'); s.add_argument('--bg', default='warm cream paper'); s.add_argument('--res', default='2K'); s.add_argument('--model', default='gemini-nano-banana-2.1'); s.add_argument('--dry-run', action='store_true')
     s = sp.add_parser('sheet'); s.add_argument('project'); s.add_argument('frames', nargs='+')
     a = ap.parse_args()
     {'setup': cmd_setup, 'doctor': cmd_doctor, '_tex': lambda a: make_textures(HOME / 'tex'), 'selftest': cmd_selftest, 'new': cmd_new, 'grid': cmd_grid, 'cutout': cmd_cutout, 'say': cmd_say,
-     'join': cmd_join, 'timing': cmd_timing, 'build': cmd_build, 'brush': cmd_brush, 'render': cmd_render, 'make': cmd_make, 'sheet': cmd_sheet, 'qc': cmd_qc, 'qc-hf': cmd_qc_hf, 'gate': cmd_gate}[a.cmd](a)
+     'join': cmd_join, 'timing': cmd_timing, 'build': cmd_build, 'brush': cmd_brush, 'render': cmd_render, 'make': cmd_make, 'sheet': cmd_sheet, 'qc': cmd_qc, 'qc-hf': cmd_qc_hf, 'gate': cmd_gate, 'bgs': cmd_bgs, 'bakeoff': cmd_bakeoff}[a.cmd](a)
 
 
 if __name__ == '__main__':

@@ -7,12 +7,13 @@ description: Turn any topic into a short Vox-style animated explainer video, end
 
 The user gives a topic or says **"New Video"**. Every build follows a fail-closed guardrail pipeline—bad colors, jargon, blank frames, clipping audio, or missing gates block rendering and delivery automatically.
 
-## 0. Mandatory Intake Lock: `"New Video"` & Zero Unsolicited VO (NON-NEGOTIABLE)
+## 0. Mandatory Intake Lock: `"New Video"`, Recorded VO & Per-Scene BG Picker (NON-NEGOTIABLE)
 
 - **Trigger (`"New Video"`):** Whenever the user types **"New Video"** (or starts any new reel/explainer), **STOP before researching, writing copy, generating assets, or touching audio**, and ask the user for BOTH:
   1. **Written VO** (exact spoken script text), AND
   2. **Recorded VO** (the user's recorded audio file).
 - **Never Create Any VO Unasked:** You MUST **NOT** generate, synthesize, or create any TTS voiceover (`VOX say`, `flow_narrate`, Gemini TTS, ElevenLabs TTS) unless the user **explicitly asks you to create/generate VO**. `vox.py say` is code-locked behind `--user-requested-tts` and aborts otherwise.
+- **Per-Scene Background Selection Gate:** After receiving the VO and splitting into scenes, run **`VOX bgs`** (and show the retained 17-item visual library from `references/bg_catalog.json` or run a **`VOX bakeoff`** style pass using ported `vox-director` templates) and **explicitly ask the user which background to use for EACH scene** before building scenes or rendering. Never auto-assign backgrounds silently or pull deleted/excluded BGs.
 
 ## The look (why it works)
 
@@ -82,9 +83,9 @@ Each beat's `line` must be exactly its sentence of the script, in order, because
 - **Explicit Override Only:** Never run `VOX say`, `flow_narrate`, Gemini TTS, or ElevenLabs TTS unless the user **explicitly asks** you to generate VO (`VOX say` requires `--user-requested-tts` and errors out otherwise).
 - **Beat Alignment (`VOX join` / `VOX timing`):** When stitching user clips, keep `>= 0.50s` inter-beat gaps via `VOX join <project> clip1.mp3 clip2.mp3 ... --gaps 0.60 --trail 0.60`.
 
-### 6. Images
+### 6. Images & Ported Style Bake-Off (`vox-director` Collage Engine)
 
-Read `references/image-prompts.md` for prompt templates that cut out cleanly. Typically you need 1–2 **photos** (`--kind photo`), 1 **engraving** (`--kind engraving`) and 1 **props** sheet (`--kind props`). Generate bespoke 16:9 images (`>= 1280×720`) per beat using `image-generator`, `flow_generate`, ElevenLabs `creative_generate_image`, or (after asking the user) public-domain archival images. Save each to `<project>/work/src/<name>.png`.
+Read `references/image-prompts.md` for prompt templates that cut out cleanly, or run **`VOX bakeoff <project> --scene "..." [--themes newsprint-editorial,acrekey-series,hybrid-3d-collage]`** to generate full-poster or editorial collage variations using the ported `vox-director` `collage_styles.py` engine (`gemini-nano-banana-2.1`). Typically you need 1–2 **photos** (`--kind photo`), 1 **engraving** (`--kind engraving`) and 1 **props** sheet (`--kind props`). Save cutouts to `<project>/work/src/<name>.png`.
 
 For each image:
 1. Run `VOX grid <image>` and **look at the `_grid.jpg`** to read source-pixel coordinates of key points (`face`, `hands`, diagram parts, arrow endpoints).
@@ -179,7 +180,9 @@ Follow these non-negotiable rules learned from production runs:
 
 ## Files
 
-- `scripts/vox.py`: the CLI for everything above (`VOX -h`).
+- `scripts/vox.py`: the CLI for everything above (`VOX -h`, incl. `bgs`, `bakeoff`, `qc-hf`, `gate`, `selftest`).
+- `scripts/collage_styles.py`: ported `vox-director` `STYLE_LIBRARY` (`newsprint-editorial`, `acrekey-series`, `hybrid-3d-collage`, `gilded-deco`) + `compose_collage_prompt()` + Gemini Nano Banana bake-off runner.
+- `references/bg_catalog.json`: curated 17-item owner-approved background catalog (`BG-01`..`BG-30` filtered).
 - `scripts/layout.py`: beat layouts, mapping storyboard to scene.
 - `scripts/render_brush.mjs`: p5.brush layer renderer.
 - `engine/`: the Remotion project that draws scenes.

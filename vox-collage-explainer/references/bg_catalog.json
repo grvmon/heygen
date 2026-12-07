@@ -1,0 +1,177 @@
+{
+  "version": "1.0",
+  "curated_at": "2026-12-08",
+  "note": "Approved 17-background reusable catalog after 1-by-1 owner review (BG-04..06, 11, 14, 15, 17, 18, 20, 22, 24, 27, 28 excluded).",
+  "backgrounds": [
+    {
+      "id": "BG-01",
+      "name": "Skyline Master",
+      "file": "bg_05_skyline.png",
+      "path": "/Users/gauravmongia/Desktop/Instagram Series/day5-budget-reality/assets/bg/bg_05_skyline.png",
+      "size": "1080x1920",
+      "logo_safe": true,
+      "style": "Warm cream paper, top-left terracotta tear, Vidhana Soudha & Namma Metro skyline",
+      "best_for": "Scene 1 Hook & Scene 5 Outro"
+    },
+    {
+      "id": "BG-02",
+      "name": "Clean No-Borders Collage",
+      "file": "clean_bg_noborders_1080x1920.png",
+      "path": "/Users/gauravmongia/Desktop/Instagram Series/Clean_BG_No_Borders/clean_bg_noborders_1080x1920.png",
+      "size": "1080x1920",
+      "logo_safe": true,
+      "style": "Full-bleed cotton paper, mid-left apartment illustration, halftone dots, CAD plan, Bengaluru skyline",
+      "best_for": "Hero overview & intro beats"
+    },
+    {
+      "id": "BG-03",
+      "name": "Announcement Clean BG",
+      "file": "clean_bg.png",
+      "path": "/Users/gauravmongia/Desktop/Instagram Series/announcement-acrekey/assets/clean_bg.png",
+      "size": "1080x1920",
+      "logo_safe": true,
+      "style": "Top-left terracotta tear, olive circle & apartment left, floorplan corner, Bengaluru horizon",
+      "best_for": "Series intros & property deep dives"
+    },
+    {
+      "id": "BG-07",
+      "name": "Grid + Kraft Pushpin",
+      "file": "bg_01_evidence.jpg",
+      "path": "/Users/gauravmongia/Desktop/Instagram Series/day5-budget-reality/assets/bg/bg_01_evidence.jpg",
+      "size": "768x1376",
+      "logo_safe": true,
+      "style": "Warm ledger grid with kraft paper tear & red pushpin top-left",
+      "best_for": "Archive/evidence callouts (watch header spacing near top-left)"
+    },
+    {
+      "id": "BG-08",
+      "name": "Cadastre Tear",
+      "file": "bg_02_cadastre.jpg",
+      "path": "/Users/gauravmongia/Desktop/Instagram Series/day5-budget-reality/assets/bg/bg_02_cadastre.jpg",
+      "size": "768x1376",
+      "logo_safe": true,
+      "style": "Architectural cadastre grid with top-left terracotta tear",
+      "best_for": "Plot, land, & statutory scenes"
+    },
+    {
+      "id": "BG-09",
+      "name": "Cadastre CLEAN (Logo-Safe)",
+      "file": "bg_02_cadastre_clean.jpg",
+      "path": "/Users/gauravmongia/Desktop/Instagram Series/day5-budget-reality/assets/bg/bg_02_cadastre_clean.jpg",
+      "size": "768x1376",
+      "logo_safe": true,
+      "style": "Clean pushed-back cadastre grid with zero corner tears",
+      "best_for": "Busy charts, stamp scenes, & persistent #ak-logo clearance"
+    },
+    {
+      "id": "BG-10",
+      "name": "Cream Newsprint Paper",
+      "file": "bg_03_newsprint.jpg",
+      "path": "/Users/gauravmongia/Desktop/Instagram Series/day5-budget-reality/assets/bg/bg_03_newsprint.jpg",
+      "size": "768x1376",
+      "logo_safe": true,
+      "style": "Editorial newsprint frame with small kraft tears top-left & bottom-right",
+      "best_for": "Multi-card breakdowns (A/B/C) & comparisons"
+    },
+    {
+      "id": "BG-12",
+      "name": "Drafting Grid CLEAN (Logo-Safe)",
+      "file": "bg_04_drafting_clean.jpg",
+      "path": "/Users/gauravmongia/Desktop/Instagram Series/day5-budget-reality/assets/bg/bg_04_drafting_clean.jpg",
+      "size": "768x1376",
+      "logo_safe": true,
+      "style": "Clean architectural scale ruler & drafting grid, zero corner tears",
+      "best_for": "Cost audits, bar charts, & logo-safe explainers"
+    },
+    {
+      "id": "BG-13",
+      "name": "HNI Warm Vellum Paper",
+      "file": "bg_hni_vellum.jpg",
+      "path": "/Users/gauravmongia/Desktop/Instagram Series/day5-budget-reality/assets/bg/bg_hni_vellum.jpg",
+      "size": "768x1376",
+      "logo_safe": true,
+      "style": "Minimalist matte cream vellum with gentle outer vignette",
+      "best_for": "Quiet luxury highlights & clean typographic stats"
+    },
+    {
+      "id": "BG-16",
+      "name": "Graph Vellum",
+      "file": "bg_02_graph_vellum.png",
+      "path": "/tmp/heygen-upload/day4-rent-vs-emi/assets/bgs/bg_02_graph_vellum.png",
+      "size": "1080x1920",
+      "logo_safe": true,
+      "style": "Upper faint graph grid fading smoothly into warm cream cotton paper",
+      "best_for": "Top-header reveals with lower cutouts"
+    },
+    {
+      "id": "BG-19",
+      "name": "FT Salmon Ruled Ledger",
+      "file": "bg_04_ft_ledger.png",
+      "path": "/tmp/heygen-upload/day4-rent-vs-emi/assets/bgs/bg_04_ft_ledger.png",
+      "size": "1080x1920",
+      "logo_safe": true,
+      "style": "Financial Times–inspired pale salmon ruled ledger lines",
+      "best_for": "Money, EMI, tax, & math comparisons"
+    },
+    {
+      "id": "BG-21",
+      "name": "Luxury Split Matte",
+      "file": "bg_05_luxury_split.png",
+      "path": "/tmp/heygen-upload/day4-rent-vs-emi/assets/bgs/bg_05_luxury_split.png",
+      "size": "1080x1920",
+      "logo_safe": true,
+      "style": "Museum-framed warm vellum with thin horizontal drafting hairlines",
+      "best_for": "Split comparisons & minimalist cards"
+    },
+    {
+      "id": "BG-23",
+      "name": "Warm Linen Cotton",
+      "file": "bg_07_warm_linen.png",
+      "path": "/tmp/heygen-upload/day4-rent-vs-emi/assets/bgs/bg_07_warm_linen.png",
+      "size": "1080x1920",
+      "logo_safe": true,
+      "style": "Clean woven light-cream linen texture, zero lines",
+      "best_for": "High-density text scenes & clean cutout silhouettes"
+    },
+    {
+      "id": "BG-25",
+      "name": "Terracotta Bloom",
+      "file": "bg_09_terracotta_bloom.png",
+      "path": "/tmp/heygen-upload/day4-rent-vs-emi/assets/bgs/bg_09_terracotta_bloom.png",
+      "size": "1080x1920",
+      "logo_safe": true,
+      "style": "Off-white cotton paper with soft central terracotta watercolor blush",
+      "best_for": "Single central hero cutouts"
+    },
+    {
+      "id": "BG-26",
+      "name": "Monocle Frame + Sepia Skyline",
+      "file": "bg_10_monocle_frame.png",
+      "path": "/tmp/heygen-upload/day4-rent-vs-emi/assets/bgs/bg_10_monocle_frame.png",
+      "size": "1080x1920",
+      "logo_safe": true,
+      "style": "Double hairline editorial border, tiny top-left terracotta triangle, sepia Bengaluru bottom skyline",
+      "best_for": "Closing scenes & Monocle-style take-aways"
+    },
+    {
+      "id": "BG-29",
+      "name": "Raw Cotton Rag Paper",
+      "file": "ref_cotton_rag_paper.jpg",
+      "path": "/tmp/heygen-upload/day4-rent-vs-emi/assets/raw/ref_cotton_rag_paper.jpg",
+      "size": "682x1024",
+      "logo_safe": true,
+      "style": "Coarse tactile cotton-rag paper surface",
+      "best_for": "Texture overlays or matte paper slabs"
+    },
+    {
+      "id": "BG-30",
+      "name": "Raw Weathered Grid Texture",
+      "file": "ref_weathered_grid_texture.jpg",
+      "path": "/tmp/heygen-upload/day4-rent-vs-emi/assets/raw/ref_weathered_grid_texture.jpg",
+      "size": "1024x576",
+      "logo_safe": true,
+      "style": "Aged pale graph paper texture (16:9 landscape)",
+      "best_for": "16:9 explainers & horizontal mat backing"
+    }
+  ]
+}
