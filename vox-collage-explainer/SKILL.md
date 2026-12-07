@@ -61,6 +61,13 @@ Every video layers tactile analog audio so the collage feels physically assemble
 - **Paper Transitions (`sfx_sheet`, `sfx_slide`, `sfx_whoosh_paper`):** Cotton paper sliding friction triggers when sheets enter or wipe between scenes.
 - **Pitched Stamp Triad (`sfx_stamp_low` → `sfx_stamp_mid` → `sfx_stamp_high`):** Escalating pitch stamps for A/B/C multi-card reveals, numeric chips, and tags (`sfx_slap` for photos).
 - **Silence-Drop Tension Release (`sfx_reverse_rise` → Dead Stop):** Duck `bed-act13` cleanly into `sfx_reverse_rise.mp3` right before the key twist/catch scene so the hero statement lands in dead silence, then accent with real-world cues (`sfx_lock_deny`, `sfx_key_clink`, `sfx_cash_ding`, `sfx_ui_click`) and an ascending `sfx_chime_c` → `sfx_chime_e` → `sfx_chime_g` finale triad.
+- **Second-by-Second Engagement Audio Playbook (10 Dedicated Retention Clips):**
+  - `0.00s–0.40s` **Scroll-Stop Opener:** Anchor Frame 0 with `sfx_shutter_snap.mp3` (`0.00s`) + `sfx_press_thock.mp3` (tactile headline stamp `0.15–0.35s`) + `sfx_sub_drop_soft.mp3` (warm `<100Hz` phone-speaker hook anchor).
+  - **Mid-Reel Pattern Interrupts (`every 2.0s–3.5s`):** Use `sfx_paper_tear.mp3` on big myth-bust transitions, `sfx_counter_tick_fast.mp3` during animated rupee/crore roll-ups, `sfx_ink_plip.mp3` for chart dots & map pins, `sfx_tension_pulse.mp3` under dilemma/cost reveals, and `sfx_red_cross.mp3` (crisp low-end thud — never harsh buzzers) on myth strikeouts.
+  - **Reward & Loop Close (`last 2.5s`):** Land checkmarks/verdicts with C-major-tuned `sfx_confirm_pop.mp3` & `sfx_glint_bell.mp3`, then end with `sfx_loop_whoosh.mp3` in the final `0.30s` to bridge cleanly back into Scene 1 (`0.00s`) for re-watches.
+- **Engagement Mix Lock & Anti-Fatigue Guardrails (`qc-hf` enforced):**
+  - **VO-First Volume Hierarchy:** `#vo-main >= 0.85` (target `1.0`), music bed `<= 0.18` (target `0.10–0.12`), SFX strictly `0.14–0.78`.
+  - **Anti-Fatigue & Anti-Boredom:** Never stack `>= 3` SFX inside `0.20s`, and never leave `> 3.60s` between consecutive non-bed SFX beats during active scenes.
 - **1-to-1 SFX ↔ Visual Motion Sync (Mandatory):** Every single SFX cue (`sfx-01` → `sfx-N`) MUST have a matching, timestamp-aligned on-screen micro-motion (scale pop `1.04 → 1.0`, `clipPath` wipe, row highlight `#F5EBDD`, stamp slam `y: -6 → 0`, bar fill, or cursor click) at that exact local timestamp so sight and sound hit together. Never place an unmotivated SFX cue over a static frame.
 
 ### 4. Storyboard

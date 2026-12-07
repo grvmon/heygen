@@ -1,7 +1,7 @@
 {
-  "version": "1.0",
+  "version": "1.1",
   "curated_at": "2026-12-08",
-  "note": "Approved 17-background reusable catalog after 1-by-1 owner review (BG-04..06, 11, 14, 15, 17, 18, 20, 22, 24, 27, 28 excluded).",
+  "note": "Approved 20-background curated catalog: 17 audited library plates + 3 procedural light-cream BGs from bg_studio.py (BG-31..33).",
   "backgrounds": [
     {
       "id": "BG-01",
@@ -172,6 +172,36 @@
       "logo_safe": true,
       "style": "Aged pale graph paper texture (16:9 landscape)",
       "best_for": "16:9 explainers & horizontal mat backing"
+    },
+    {
+      "id": "BG-31",
+      "name": "Bengaluru Cadastre (Procedural)",
+      "file": "bg_bengaluru-cadastre_9x16.png",
+      "path": "/Users/gauravmongia/.gemini/config/skills/vox-collage-explainer/assets/bg/bg_bengaluru-cadastre_9x16.png",
+      "size": "1080x1920",
+      "logo_safe": true,
+      "style": "Warm frost paper, fine cadastre parcel lines bottom-left, clean top-right corner (ported from vox-ank)",
+      "best_for": "Bengaluru micro-market & plot explainers"
+    },
+    {
+      "id": "BG-32",
+      "name": "Drafting Halftone (Procedural)",
+      "file": "bg_drafting-halftone_9x16.png",
+      "path": "/Users/gauravmongia/.gemini/config/skills/vox-collage-explainer/assets/bg/bg_drafting-halftone_9x16.png",
+      "size": "1080x1920",
+      "logo_safe": true,
+      "style": "Cotton fiber cream, left drafting scale ruler, subtle terracotta top-left halftone (from acre-vox-video)",
+      "best_for": "Budget audits, bar charts, & checklists"
+    },
+    {
+      "id": "BG-33",
+      "name": "Blueprint Radial Grid (Procedural)",
+      "file": "bg_blueprint-radial_9x16.png",
+      "path": "/Users/gauravmongia/.gemini/config/skills/vox-collage-explainer/assets/bg/bg_blueprint-radial_9x16.png",
+      "size": "1080x1920",
+      "logo_safe": true,
+      "style": "28px architectural blueprint grid fading softly outward + subtle terracotta stage arc (from pinterest-video)",
+      "best_for": "Clean cutout hero reveals & floorplan explainers"
     }
   ]
 }

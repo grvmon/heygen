@@ -1243,8 +1243,8 @@ def _qc_hf_dir(proj_dir, mp4_path=None, max_duration=30.0):
     if prop_ok: info['checks_passed'] += 1
     if logo_ok: info['checks_passed'] += 1
 
-    # 3. Audio existence (incl. recorded VO), 0.00s opener hook, & track separation check
-    tracks, has_0s_sfx, audio_ok, has_vo = {}, False, True, False
+    # 3. Audio existence (incl. recorded VO), 0.00s opener hook, VO-first mix lock, density/gap guardrails, & track separation
+    tracks, sfx_starts, has_0s_sfx, audio_ok, has_vo, vo_end = {}, [], False, True, False, 0.0
     for m in re.finditer(r'<audio\b([^>]+)>', idx_src, flags=re.I):
         attrs = dict(re.findall(r'([\w-]+)\s*=\s*"([^"]*)"', m.group(1)))
         src_rel = attrs.get('src', '')
@@ -1254,16 +1254,46 @@ def _qc_hf_dir(proj_dir, mp4_path=None, max_duration=30.0):
         tid = attrs.get('data-track-index', '0')
         st = float(attrs.get('data-start', 0.0))
         dur = float(attrs.get('data-duration', 0.0))
+        try:
+            vol = float(attrs.get('data-volume', 1.0))
+        except ValueError:
+            vol = 1.0
         aid = attrs.get('id', '?')
-        if 'vo' in aid.lower() or 'vo.mp3' in src_rel:
+        is_vo = ('vo' in aid.lower() or 'vo.mp3' in src_rel)
+        is_bed = ('bed' in aid.lower() or aid.startswith('music'))
+        is_sfx = (not is_vo and not is_bed)
+        if is_vo:
             has_vo = True
-        elif st <= 0.02:
-            has_0s_sfx = True
+            vo_end = max(vo_end, st + dur)
+            if vol < 0.85:
+                errs.append(f'VO track {aid} volume {vol:.2f} < 0.85 (VO-first mix lock)')
+                audio_ok = False
+        elif is_bed:
+            if vol > 0.18:
+                errs.append(f'music bed {aid} volume {vol:.2f} > 0.18 (drowns VO)')
+                audio_ok = False
+        else:
+            sfx_starts.append((st, aid))
+            if st <= 0.02:
+                has_0s_sfx = True
+            if vol < 0.14 or vol > 0.78:
+                errs.append(f'SFX {aid} volume {vol:.2f} outside [0.14, 0.78] ceiling')
+                audio_ok = False
         tracks.setdefault(tid, []).append((st, st + dur, aid))
     if scenes and not has_vo:
         warns.append('no narration #vo-main clip registered in index.html')
     if not has_0s_sfx and scenes:
         warns.append('no 0.00s opening SFX hook found (recommended: sfx_shutter_snap at 0.00s)')
+    sfx_starts.sort()
+    for i in range(len(sfx_starts) - 2):
+        if sfx_starts[i + 2][0] - sfx_starts[i][0] <= 0.20:
+            warns.append(f'audio fatigue risk: >=3 SFX within 200ms near {sfx_starts[i][0]:.2f}s ({sfx_starts[i][1]}, {sfx_starts[i + 1][1]}, {sfx_starts[i + 2][1]})')
+            break
+    for (t0, id0), (t1, id1) in zip(sfx_starts, sfx_starts[1:]):
+        if t1 - t0 > 3.60:
+            warns.append(f'attention drop risk: {t1 - t0:.2f}s (>3.60s) without SFX cue between {id0} ({t0:.2f}s) and {id1} ({t1:.2f}s)')
+    if len(sfx_starts) >= 2 and vo_end > 0 and (vo_end - sfx_starts[-1][0]) > 3.60:
+        warns.append(f'attention drop risk: {vo_end - sfx_starts[-1][0]:.2f}s (>3.60s) tail without closing SFX after {sfx_starts[-1][1]}')
     if hook_ok: info['checks_passed'] += 1
     for tid, segs in tracks.items():
         segs.sort()
@@ -1516,6 +1546,10 @@ def cmd_selftest(a):
         'sfx_key_clink.mp3', 'sfx_chime_c.mp3', 'sfx_chime_e.mp3', 'sfx_chime_g.mp3',
         'sfx_marker.mp3', 'sfx_scribble.mp3', 'sfx_sheet.mp3', 'sfx_slap.mp3',
         'sfx_slide.mp3', 'sfx_tape.mp3', 'sfx_type.mp3',
+        'sfx_press_thock.mp3', 'sfx_sub_drop_soft.mp3', 'sfx_ink_plip.mp3',
+        'sfx_confirm_pop.mp3', 'sfx_glint_bell.mp3', 'sfx_counter_tick_fast.mp3',
+        'sfx_paper_tear.mp3', 'sfx_tension_pulse.mp3', 'sfx_red_cross.mp3',
+        'sfx_loop_whoosh.mp3',
     )
     for req in required_sfx:
         if not (sfx_dir / req).exists():
@@ -1608,14 +1642,14 @@ def cmd_selftest(a):
         for exp in ('missing locked Matte Terracotta (#AE5032)', 'unapproved off-palette hex', 'jargon breaks 13yo readability', 'font-size 11px', 'radial-gradient', 'container left 12px', 'Frame-0 header or hero mat', 'audio track 3 overlap'):
             if not any(exp in e for e in hf_errs):
                 errs.append(f'selftest qc-hf missed: {exp}')
-    # 8. Curated 17-BG catalog & ported style-bakeoff engine verification
+    # 8. Curated 20-BG catalog & ported style-bakeoff engine verification
     cat_p = SKILL / 'references' / 'bg_catalog.json'
     if not cat_p.exists():
         errs.append('missing references/bg_catalog.json')
     else:
         bgs = json.loads(cat_p.read_text()).get('backgrounds', [])
-        if len(bgs) != 17:
-            errs.append(f'expected 17 curated backgrounds in bg_catalog.json, got {len(bgs)}')
+        if len(bgs) != 20:
+            errs.append(f'expected 20 curated backgrounds in bg_catalog.json, got {len(bgs)}')
         for bg in bgs:
             if not Path(bg['path']).exists():
                 errs.append(f'curated BG file missing on disk: {bg["id"]} -> {bg["path"]}')
@@ -1672,6 +1706,25 @@ def cmd_selftest(a):
             gfe, _ = _check_bg_color_family(gp)
             if gfe:
                 errs.append(f'bg_studio preset {pr} failed color-family QC: {gfe}')
+        # 11. Engagement Audio Mix Lock, Anti-Fatigue Density Cap, & Attention-Gap Check
+        audio_dir = Path(bd) / 'audio_mix_test'
+        (audio_dir / 'compositions').mkdir(parents=True)
+        (audio_dir / 'compositions/scene-01.html').write_text('<div>HOOK TEXT</div>')
+        (audio_dir / 'index.html').write_text(
+            '<audio id="vo-main" data-track-index="0" data-start="0.00" data-duration="5.00" data-volume="1.0"></audio>'
+            '<audio id="bed-loud" data-track-index="1" data-start="0.00" data-duration="5.00" data-volume="0.35"></audio>'
+            '<audio id="sfx-1" data-track-index="2" data-start="0.00" data-duration="0.20" data-volume="0.50"></audio>'
+            '<audio id="sfx-2" data-track-index="3" data-start="0.08" data-duration="0.20" data-volume="0.50"></audio>'
+            '<audio id="sfx-3" data-track-index="4" data-start="0.15" data-duration="0.20" data-volume="0.50"></audio>'
+            '<audio id="sfx-4" data-track-index="5" data-start="4.20" data-duration="0.20" data-volume="0.50"></audio>'
+        )
+        ae, aw, _ = _qc_hf_dir(audio_dir)
+        if not any('drowns VO' in x for x in ae):
+            errs.append('selftest audio lock missed overloaded music bed > 0.18')
+        if not any('audio fatigue risk' in x for x in aw):
+            errs.append('selftest audio guardrail missed >=3 SFX within 200ms')
+        if not any('attention drop risk' in x for x in aw):
+            errs.append('selftest audio guardrail missed >3.60s gap without SFX')
     for e in errs: print('ERROR:', e)
     print(f'selftest: {"PASS (0 errors)" if not errs else f"FAIL ({len(errs)} errors)"}')
     if errs: raise SystemExit(1)
