@@ -69,10 +69,11 @@ TRANSITION_SPECS = {
         "cadence": "12fps steps(4)",
         "prelap_s": 0.0,
         "sfx": [("sfx_ink_plip.mp3", 0.00, 0.20, 0.50), ("sfx_confirm_pop.mp3", 0.12, 0.22, 0.58)],
-        "best_for": "Locked-card A vs B comparison (zero ghost crossfade)",
+        "best_for": "Locked-card A vs B comparison (zero ghost crossfade or redaction bars)",
         "gs_class": "card-mat",
         "gsap_snippet": (
-            'gsap.fromTo(hdrInkWipe, { scaleX: 0, transformOrigin: "left" }, { scaleX: 1, duration: 0.13, yoyo: true, repeat: 1, ease: "steps(3)" }, cutT);\n'
+            'gsap.fromTo(hdrA, { y: 0 }, { y: -18, duration: 0.10, ease: "steps(2)" }, cutT);\n'
+            'gsap.fromTo(hdrB, { y: 18 }, { y: 0, duration: 0.14, ease: "steps(2)" }, cutT + 0.12);\n'
             'gsap.fromTo(stickerB, { y: -48, scale: 1.12 }, { y: 0, scale: 1.0, duration: 0.20, ease: "steps(4)" }, cutT + 0.10);'
         ),
     },
@@ -388,7 +389,7 @@ def render_transition_frame_html(
             body = f'<div class="stage">{_scene_b(bg_b, cut_b, f"transform:scale({sc_b:.3f});")}{"".join(strips)}</div>'
 
     elif tid == "t4-sticker-slam":
-        # True VOX Match-Frame Sticker Slam: locked card; tight per-line terracotta swipe (no blocky slab or ghost cutout); sticker drops at 12fps
+        # Clean VOX Match-Frame Sticker Slam: locked card + sharp headline snap (zero redaction blocks or ghost fades) + 12fps vertical sticker drop
         bg_show = bg_a if p < 0.50 else bg_b
         cut_a_tag = _media_tag(cut_a, SVG_APARTMENT_FALLBACK, "cutout-a")
         cut_b_tag = _media_tag(cut_b, SVG_KEY_FALLBACK, "cutout-b")
@@ -397,17 +398,17 @@ def render_transition_frame_html(
         elif p >= 1.0:
             body = f'<div class="stage">{_scene_b(bg_b, cut_b)}</div>'
         elif p < 0.50:
-            t_loc = round((p / 0.50) * 3.0) / 3.0
-            wipe_w = int(t_loc * 680)
-            sc_a = 1.0 - 0.12 * t_loc
+            t_loc = round((p / 0.50) * 2.0) / 2.0
+            snap_y = int(-16 * t_loc)
+            sc_a = 1.0 - 0.14 * t_loc
             body = f"""
             <div class="stage">
               <img class="bg-img bg-layer" src="file://{bg_show}" />
-              <div class="masthead"><span class="dot"></span>PRICE CHECK // 01</div>
-              <div class="headline">STAMP DUTY<br/>IS <em>NOT 5%</em></div>
-              <div style="position:absolute;top:358px;left:76px;width:{wipe_w}px;height:78px;background:#AE5032;z-index:22;"></div>
-              <div style="position:absolute;top:448px;left:76px;width:{int(wipe_w * 0.78)}px;height:78px;background:#2B2D31;z-index:22;"></div>
-              <div class="rule-terra"></div>
+              <div style="transform:translateY({snap_y}px);">
+                <div class="masthead"><span class="dot"></span>PRICE CHECK // 01</div>
+                <div class="headline">STAMP DUTY<br/>IS <em>NOT 5%</em></div>
+                <div class="rule-terra" style="width:{int(220 + 180 * t_loc)}px;"></div>
+              </div>
               <div class="card-mat" style="z-index:20;">
                 <div style="transform:scale({sc_a:.3f});">{cut_a_tag}</div>
               </div>
@@ -415,22 +416,17 @@ def render_transition_frame_html(
             </div>"""
         else:
             t_loc = round(((p - 0.50) / 0.50) * 3.0) / 3.0
-            drop_y = int(-48 * (1.0 - t_loc))
-            sc_b = 1.12 - 0.12 * t_loc
-            wipe_left = int(76 + t_loc * 700)
-            wipe_rem = max(0, 776 - wipe_left)
-            strips = (
-                f'<div style="position:absolute;top:358px;left:{wipe_left}px;width:{wipe_rem}px;height:78px;background:#AE5032;z-index:22;"></div>'
-                f'<div style="position:absolute;top:448px;left:{wipe_left}px;width:{int(wipe_rem * 0.8)}px;height:78px;background:#2B2D31;z-index:22;"></div>'
-                if wipe_rem > 14 else ""
-            )
+            drop_y = int(-54 * (1.0 - t_loc))
+            sc_b = 1.14 - 0.14 * t_loc
+            snap_y = int(14 * (1.0 - t_loc))
             body = f"""
             <div class="stage">
               <img class="bg-img bg-layer" src="file://{bg_show}" />
-              <div class="masthead"><span class="dot"></span>REAL BILL // 02</div>
-              <div class="headline">FINAL BILL<br/>HITS <em>₹1.63 Cr</em></div>
-              {strips}
-              <div class="rule-terra" style="width:340px;"></div>
+              <div style="transform:translateY({snap_y}px);">
+                <div class="masthead"><span class="dot"></span>REAL BILL // 02</div>
+                <div class="headline">FINAL BILL<br/>HITS <em>₹1.63 Cr</em></div>
+                <div class="rule-terra" style="width:340px;"></div>
+              </div>
               <div class="card-mat" style="z-index:20;background:#FAF6EE;">
                 <div style="transform:translateY({drop_y}px) scale({sc_b:.3f});z-index:10;filter:drop-shadow(0 18px 22px rgba(43,45,49,0.28));">{cut_b_tag}</div>
               </div>

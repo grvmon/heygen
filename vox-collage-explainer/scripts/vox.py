@@ -1638,6 +1638,20 @@ def cmd_transitions(a):
         print('VOX Transitions 3-Pass QC: PASS (0 errors across all 7 transitions)')
 
 
+def cmd_mounts(a):
+    """List or render the 5 approved VOX cutout mounts (01, 03, 07, 08, 12)."""
+    sys.path.insert(0, str(SKILL / 'scripts'))
+    import cutout_mounts
+    if getattr(a, 'list', False) or not getattr(a, 'preview', None):
+        print('Approved VOX Cutout Mounts (5):')
+        for mid, sp in sorted(cutout_mounts.MOUNT_SPECS.items()):
+            print(f"  {sp['num']} | {mid:20s} | {sp['name']:32s} | {sp['best_for']}")
+    if getattr(a, 'preview', None):
+        cut = Path(a.cutout).resolve() if getattr(a, 'cutout', None) else None
+        out_p = cutout_mounts.render_mounts_preview(Path(a.preview).resolve(), cutout_path=cut)
+        print(f'cutout mounts sheet -> {out_p}')
+
+
 def cmd_make(a):
     p = proj(a.project)
     sb = p / 'storyboard.json'; tm = p / 'timing.json'
@@ -1941,6 +1955,14 @@ def cmd_selftest(a):
             errs.append('selftest prep_tone photo-daylight warm channel balance failed')
         if mw.ndim != 3 or float(mw[:, :, 2].mean()) <= float(mw[:, :, 0].mean()):
             errs.append('selftest prep_tone mono-warm warm ivory balance failed')
+        # 16. 5 Approved Cutout Mounts code validation
+        import cutout_mounts
+        if len(cutout_mounts.MOUNT_SPECS) != 5:
+            errs.append(f'expected 5 MOUNT_SPECS, got {len(cutout_mounts.MOUNT_SPECS)}')
+        for mid in sorted(cutout_mounts.MOUNT_SPECS):
+            m_css, m_html = cutout_mounts.mount_html(mid, 'dummy.png')
+            if not m_css or '<img' not in m_html:
+                errs.append(f'cutout_mounts {mid} returned empty css/html')
     for e in errs: print('ERROR:', e)
     print(f'selftest: {"PASS (0 errors)" if not errs else f"FAIL ({len(errs)} errors)"}')
     if errs: raise SystemExit(1)
@@ -1985,10 +2007,11 @@ def main():
     s = sp.add_parser('bakeoff'); s.add_argument('dir'); s.add_argument('--scene', required=True); s.add_argument('--title', default=''); s.add_argument('--themes', default='newsprint-editorial,acrekey-series,hybrid-3d-collage'); s.add_argument('--aspect', default='9:16'); s.add_argument('--bg', default='warm cream paper'); s.add_argument('--res', default='2K'); s.add_argument('--model', default='gemini-nano-banana-2.1'); s.add_argument('--dry-run', action='store_true')
     s = sp.add_parser('hooks'); s.add_argument('--list', action='store_true'); s.add_argument('--preview'); s.add_argument('--hero', default='hero-01-shear'); s.add_argument('--render'); s.add_argument('--out')
     s = sp.add_parser('transitions'); s.add_argument('--list', action='store_true'); s.add_argument('--qc'); s.add_argument('--cutout-a'); s.add_argument('--cutout-b')
+    s = sp.add_parser('mounts'); s.add_argument('--list', action='store_true'); s.add_argument('--preview'); s.add_argument('--cutout')
     s = sp.add_parser('sheet'); s.add_argument('project'); s.add_argument('frames', nargs='+')
     a = ap.parse_args()
     {'setup': cmd_setup, 'doctor': cmd_doctor, '_tex': lambda a: make_textures(HOME / 'tex'), 'selftest': cmd_selftest, 'new': cmd_new, 'grid': cmd_grid, 'cutout': cmd_cutout, 'say': cmd_say,
-     'join': cmd_join, 'timing': cmd_timing, 'build': cmd_build, 'brush': cmd_brush, 'render': cmd_render, 'make': cmd_make, 'sheet': cmd_sheet, 'qc': cmd_qc, 'qc-hf': cmd_qc_hf, 'gate': cmd_gate, 'bgs': cmd_bgs, 'gen-bg': cmd_gen_bg, 'bakeoff': cmd_bakeoff, 'hooks': cmd_hooks, 'transitions': cmd_transitions}[a.cmd](a)
+     'join': cmd_join, 'timing': cmd_timing, 'build': cmd_build, 'brush': cmd_brush, 'render': cmd_render, 'make': cmd_make, 'sheet': cmd_sheet, 'qc': cmd_qc, 'qc-hf': cmd_qc_hf, 'gate': cmd_gate, 'bgs': cmd_bgs, 'gen-bg': cmd_gen_bg, 'bakeoff': cmd_bakeoff, 'hooks': cmd_hooks, 'transitions': cmd_transitions, 'mounts': cmd_mounts}[a.cmd](a)
 
 
 if __name__ == '__main__':

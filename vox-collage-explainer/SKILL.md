@@ -197,6 +197,7 @@ Follow these non-negotiable rules learned from production runs:
 
 - `scripts/vox.py`: the CLI for everything above (`VOX -h`, incl. `bgs`, `bakeoff`, `hooks`, `transitions`, `qc-hf`, `gate`, `selftest`).
 - `scripts/transition_kit.py` & `references/transitions.md`: 7 VOX-vetted physical screen transitions (`T1`–`T7`) + 3-pass anti-slop/pixel/safe-zone QC (`VOX transitions --qc`).
+- `scripts/cutout_mounts.py`: reusable HTML/CSS/SVG mount builders for the 5 approved mounts (`01`, `03`, `07`, `08`, `12`) via `VOX mounts --list/--preview`.
 - `scripts/collage_styles.py`: ported `vox-director` `STYLE_LIBRARY` (`acrekey-series`, `bengaluru-re`, `blueprint-radial`, `newsprint-editorial`, `hybrid-3d-collage`; zero banned gold/mustard) + `compose_collage_prompt()` + Gemini Nano Banana bake-off runner.
 - `scripts/bg_studio.py`: procedural light-cream VOX background generator (`bengaluru-cadastre`, `drafting-halftone`, `blueprint-radial`, `torn-newsprint`) locked to `#FAF6EE`/`#AE5032` and validated by `_check_bg_color_family()`.
 - `scripts/hook_templates.py` & `references/visual-hooks.md`: 15 high-retention (`0.00s–3.00s`) mute-safe IG 9:16 Visual Hooks (10 Classic + 5 bespoke Hero AV Hooks with photorealistic/human cutouts) + headless Chrome contact-sheet renderer (`VOX hooks --preview`).
