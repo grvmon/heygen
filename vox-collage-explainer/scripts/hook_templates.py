@@ -5,12 +5,15 @@ from __future__ import annotations
 
 import html as html_lib
 import json
+import math
 import os
 import subprocess
 import tempfile
 from pathlib import Path
 
 SKILL_DIR = Path(__file__).resolve().parent.parent
+BG_DIR = SKILL_DIR / "assets" / "bg"
+CUT_DIR = SKILL_DIR / "assets" / "cutouts"
 
 HOOK_SPECS = {
     "hook-01-redaction": {
@@ -355,14 +358,284 @@ HOOK_SPECS = {
         "gsap": """
           gsap.fromTo("#h10-rule", { scaleX: 0.15 }, { scaleX: 1, duration: 0.45 }, 0.35);""",
     },
+    "hero-01-shear": {
+        "num": "H1",
+        "name": "Hero: Architectural Shear",
+        "goal": "Slice photorealistic apartment 38% open on 0.25s exposing usable sq.ft reality.",
+        "eyebrow": "PAID 2,000 SQ.FT",
+        "headline": "GOT 1,240.",
+        "sub": "WHERE DID 760 SQ.FT GO? -> 0:08",
+        "step_badge": "[ 01 / 03 ]",
+        "sfx": [
+            ("sfx_shutter_snap.mp3", 0.00, 0.22, 0.68),
+            ("sfx_sub_drop_soft.mp3", 0.00, 0.35, 0.54),
+            ("sfx_paper_tear.mp3", 0.25, 0.42, 0.65),
+            ("sfx_red_cross.mp3", 1.10, 0.35, 0.58),
+            ("sfx_confirm_pop.mp3", 2.20, 0.24, 0.54),
+        ],
+        "custom_html": True,
+        "body_html": f"""
+          <img class="bg-img bg-layer" src="{(BG_DIR / 'bg-01_bg_05_skyline.jpg').as_posix()}" />
+          <div id="ak-logo">acre&amp;key</div>
+          <div class="crumb">[ 01 / 03 ]</div>
+          <div id="s1-hdr" class="clip hero-hdr" data-start="0" data-duration="{{dur}}" data-track-index="1">PAID 2,000 SQ.FT.<br/><em>GOT 1,240.</em></div>
+          <div class="clip geo-back" data-start="0" data-duration="{{dur}}" data-track-index="2"></div>
+          <div class="clip gap-reveal" id="h1s-gap" data-start="0.25" data-duration="{{dur}}" data-track-index="3">
+            <span>-38% MISSING AREA</span><span class="pill-r">1,240 REAL</span>
+          </div>
+          <div id="s1-stage" class="clip top-slice" data-start="0" data-duration="{{dur}}" data-track-index="4">
+            <img src="{(CUT_DIR / 'apartment_editorial.png').as_posix()}" class="apt-top" />
+          </div>
+          <div class="clip bot-slice" id="h1s-bot" data-start="0" data-duration="{{dur}}" data-track-index="5">
+            <img src="{(CUT_DIR / 'apartment_editorial.png').as_posix()}" class="apt-bot" />
+          </div>
+          <div class="clip br-tag" data-start="0" data-duration="{{dur}}" data-track-index="6">BROCHURE: 2,000 SQ.FT</div>
+          <div class="clip tease-box" id="h1s-tease" data-start="2.0" data-duration="{{dur}}" data-track-index="7">WHERE DID 760 SQ.FT GO? &rarr; 0:08</div>""",
+        "extra_css": """
+          .bg-img { position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover; }
+          .hero-hdr { position:absolute; top:342px; left:72px; right:128px; font-family:'Cormorant Garamond', Georgia, serif; font-weight:900; font-size:78px; line-height:0.96; color:#2B2D31; z-index:40; }
+          .hero-hdr em { font-style:normal; color:#AE5032; }
+          .geo-back { position:absolute; left:130px; top:605px; width:800px; height:760px; background:#AE5032; border-radius:12px; z-index:10; }
+          .gap-reveal { position:absolute; left:96px; top:882px; width:800px; height:190px; background:#2B2D31; border:4px solid #FAF6EE; display:flex; align-items:center; justify-content:space-between; padding:0 34px; color:#FAF6EE; font-family:'Cormorant Garamond', Georgia, serif; font-size:40px; font-weight:900; z-index:18; }
+          .pill-r { background:#AE5032; color:#FAF6EE; padding:10px 18px; font-family:'Josefin Sans', sans-serif; font-size:26px; font-weight:700; }
+          .top-slice { position:absolute; left:96px; top:578px; width:800px; height:296px; background:#FAF6EE; border:3px solid #2B2D31; overflow:hidden; z-index:20; }
+          .bot-slice { position:absolute; left:96px; top:874px; width:800px; height:310px; background:#FAF6EE; border:3px solid #2B2D31; border-top:8px dashed #AE5032; overflow:hidden; z-index:22; }
+          .apt-top { width:760px; height:610px; object-fit:contain; margin:8px 0 0 20px; }
+          .apt-bot { width:760px; height:610px; object-fit:contain; margin:-294px 0 0 20px; }
+          .br-tag { position:absolute; left:92px; top:518px; background:#FAF6EE; border:3px solid #2B2D31; padding:8px 22px; font-size:28px; font-weight:700; color:#2B2D31; z-index:30; }
+          .tease-box { position:absolute; left:72px; top:1400px; background:#2B2D31; color:#FAF6EE; padding:16px 26px; border:3px solid #FAF6EE; border-left:10px solid #AE5032; font-size:28px; font-weight:700; z-index:45; }""",
+        "gsap": """
+          gsap.to("#h1s-bot", { y: 220, rotation: -1.6, duration: 0.36, ease: "steps(4)" }, 0.25);""",
+    },
+    "hero-02-iceberg": {
+        "num": "H2",
+        "name": "Hero: Obsidian Cost Iceberg",
+        "goal": "High-contrast cream tip vs deep obsidian dossier vault capped safely above IG UI.",
+        "eyebrow": "PRICE TAG: ₹1.50 CR",
+        "headline": "WHAT IS BELOW?",
+        "sub": "REAL TOTAL: ₹1.89 CR",
+        "step_badge": "[ ICEBERG CHECK ]",
+        "sfx": [
+            ("sfx_shutter_snap.mp3", 0.00, 0.22, 0.64),
+            ("sfx_press_thock.mp3", 0.08, 0.22, 0.56),
+            ("sfx_sub_drop_soft.mp3", 0.45, 0.42, 0.62),
+            ("sfx_stamp_low.mp3", 1.15, 0.28, 0.56),
+            ("sfx_stamp_high.mp3", 2.20, 0.30, 0.62),
+        ],
+        "custom_html": True,
+        "body_html": f"""
+          <img class="bg-img bg-layer" src="{(BG_DIR / 'bg-01_bg_05_skyline.jpg').as_posix()}" />
+          <div id="ak-logo">acre&amp;key</div>
+          <div class="crumb">[ ICEBERG CHECK ]</div>
+          <div id="s1-hdr" class="clip ice-hdr" data-start="0" data-duration="{{dur}}" data-track-index="1">TAG SAYS <em>₹1.50 CR.</em><br/>WHAT IS BELOW?</div>
+          <div id="s1-stage" class="clip tip-wrap" data-start="0" data-duration="{{dur}}" data-track-index="2">
+            <img src="{(CUT_DIR / 'apartment_editorial.png').as_posix()}" class="tip-img" />
+          </div>
+          <div class="bg-layer t-mask ice-vault">
+            <div class="ice-sub">UNDER THE PRICE TAG — REAL CASH NEEDED</div>
+            <div class="clip ice-row hi" data-start="0" data-duration="{{dur}}" data-track-index="3"><span>01. STAMP + TAX PAPERS</span><b>+₹11.2L</b></div>
+            <div class="clip ice-row" data-start="0.45" data-duration="{{dur}}" data-track-index="4"><span>02. WOODWORK + APPLIANCES</span><b>+₹15.0L</b></div>
+            <div class="clip ice-row" data-start="1.15" data-duration="{{dur}}" data-track-index="5"><span>03. FLOOR + CLUB EXTRAS</span><b>+₹12.8L</b></div>
+            <div class="clip ice-row fin" id="h2-fin" data-start="1.85" data-duration="{{dur}}" data-track-index="6"><span>REAL TOTAL YOU PAY</span><b>₹1.89 CR</b></div>
+          </div>""",
+        "extra_css": """
+          .bg-img { position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover; }
+          .ice-hdr { position:absolute; top:342px; left:72px; width:540px; font-family:'Cormorant Garamond', Georgia, serif; font-weight:900; font-size:74px; line-height:0.96; color:#2B2D31; z-index:40; }
+          .ice-hdr em { font-style:normal; color:#AE5032; }
+          .tip-wrap { position:absolute; right:124px; top:375px; width:340px; height:340px; z-index:20; }
+          .tip-img { width:100%; height:100%; object-fit:contain; }
+          .ice-vault { position:absolute; left:0; right:0; top:735px; height:735px; background:#2B2D31; border-top:10px solid #AE5032; border-bottom:10px solid #AE5032; padding:34px 86px; display:flex; flex-direction:column; gap:18px; z-index:25; }
+          .ice-sub { color:#E88D67; font-size:22px; font-weight:700; letter-spacing:2px; }
+          .ice-row { width:860px; background:rgba(250,246,238,0.14); color:#FAF6EE; border:2px dashed rgba(232,141,103,0.45); padding:20px 28px; border-radius:8px; display:flex; justify-content:space-between; align-items:center; font-size:26px; font-weight:700; }
+          .ice-row.hi { background:#FAF6EE; color:#2B2D31; border:2px solid #FAF6EE; }
+          .ice-row.fin { background:#AE5032; color:#FFFFFF; border:2px solid #FAF6EE; }
+          .ice-row b { font-family:'Cormorant Garamond', Georgia, serif; font-size:36px; }""",
+        "gsap": """
+          gsap.fromTo("#h2-fin", { scale: 0.94 }, { scale: 1.0, duration: 0.25 }, 1.85);""",
+    },
+    "hero-03-asymmetric": {
+        "num": "H3",
+        "name": "Hero: Asymmetric 30/70 Fight",
+        "goal": "Unequal column contrast + vertical ₹56L caliper stops thumbs at 0.00s.",
+        "eyebrow": "SAME ₹1.50 CR",
+        "headline": "ONE WINNER.",
+        "sub": "NO 5-YEAR RENT BURN",
+        "step_badge": "[ A vs B ]",
+        "sfx": [
+            ("sfx_shutter_snap.mp3", 0.00, 0.22, 0.64),
+            ("sfx_ruler_tick.mp3", 0.30, 0.30, 0.58),
+            ("sfx_slap.mp3", 0.45, 0.22, 0.64),
+            ("sfx_cash_ding.mp3", 1.35, 0.32, 0.58),
+            ("sfx_tension_pulse.mp3", 2.00, 0.50, 0.48),
+        ],
+        "custom_html": True,
+        "body_html": f"""
+          <img class="bg-img bg-layer" src="{(BG_DIR / 'bg-21_bg_05_luxury_split.jpg').as_posix()}" />
+          <div id="ak-logo">acre&amp;key</div>
+          <div class="crumb">[ A vs B ]</div>
+          <div id="s1-hdr" class="clip asym-hdr" data-start="0" data-duration="{{dur}}" data-track-index="1">SAME ₹1.50 CR.<br/><em>ONE WINNER.</em></div>
+          <div class="clip ghost-drop" data-start="0" data-duration="{{dur}}" data-track-index="2">
+            <span>LOST VALUE</span><b>-₹56L</b><small>STUCK IN WAIT</small>
+          </div>
+          <div id="s1-stage" class="clip col-a" data-start="0" data-duration="{{dur}}" data-track-index="3">
+            <div><small>WAIT 5 YEARS</small><b>₹94L</b><p>REAL VALUE LEFT</p></div>
+            <div class="tag-a">RENT + DELAY HIT</div>
+          </div>
+          <div class="clip col-b" data-start="0" data-duration="{{dur}}" data-track-index="4">
+            <div class="badge-b">READY HOME OPTION</div>
+            <div class="img-box"><img src="{(CUT_DIR / 'apartment_editorial.png').as_posix()}" /></div>
+            <div class="win-b" id="h3s-win">+₹56L AHEAD</div>
+          </div>
+          <div class="clip caliper" id="h3s-cal" data-start="0.30" data-duration="{{dur}}" data-track-index="5">₹56 LAKH GAP</div>""",
+        "extra_css": """
+          .bg-img { position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover; }
+          .asym-hdr { position:absolute; top:342px; left:72px; right:128px; font-family:'Cormorant Garamond', Georgia, serif; font-weight:900; font-size:74px; line-height:0.96; color:#2B2D31; z-index:40; }
+          .asym-hdr em { font-style:normal; color:#AE5032; }
+          .ghost-drop { position:absolute; left:72px; top:565px; width:270px; height:355px; border:4px dashed #AE5032; background:rgba(174,80,50,0.08); border-radius:12px 12px 0 0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; z-index:18; }
+          .ghost-drop span { font-size:21px; font-weight:700; color:#AE5032; }
+          .ghost-drop b { font-size:44px; color:#AE5032; font-family:'Cormorant Garamond', Georgia, serif; margin:6px 0; }
+          .ghost-drop small { font-size:19px; color:#2B2D31; font-weight:700; }
+          .col-a { position:absolute; left:72px; top:920px; width:270px; height:500px; background:#E4DAC6; border:3px solid #2B2D31; border-radius:0 0 12px 12px; padding:24px; display:flex; flex-direction:column; justify-content:space-between; z-index:20; }
+          .col-a b { display:block; font-size:52px; color:#2B2D31; font-family:'Cormorant Garamond', Georgia, serif; margin-top:8px; }
+          .col-a small, .col-a p { font-size:20px; font-weight:700; color:#2B2D31; }
+          .tag-a { background:#2B2D31; color:#FAF6EE; padding:10px 12px; font-size:19px; font-weight:700; }
+          .col-b { position:absolute; left:436px; top:565px; width:516px; height:855px; background:#AE5032; border:4px solid #2B2D31; border-radius:14px; padding:28px; display:flex; flex-direction:column; justify-content:space-between; box-shadow:12px 14px 0 #2B2D31; z-index:25; }
+          .badge-b { display:inline-block; align-self:flex-start; background:#2B2D31; color:#FAF6EE; padding:8px 16px; font-size:21px; font-weight:700; }
+          .img-box { height:410px; background:#FAF6EE; border-radius:10px; display:flex; align-items:center; justify-content:center; border:3px solid #2B2D31; }
+          .img-box img { width:88%; height:88%; object-fit:contain; }
+          .win-b { background:#FAF6EE; color:#AE5032; padding:12px 22px; font-size:36px; font-weight:700; border-radius:8px; box-shadow:4px 6px 0 #2B2D31; }
+          .caliper { position:absolute; left:368px; top:562px; width:44px; height:860px; background:#2B2D31; border-right:10px solid #AE5032; writing-mode:vertical-rl; color:#FAF6EE; font-size:22px; font-weight:700; letter-spacing:2px; display:flex; align-items:center; justify-content:center; z-index:35; }""",
+        "gsap": """
+          gsap.fromTo("#h3s-cal", { scaleY: 0.15, transformOrigin: "top" }, { scaleY: 1.0, duration: 0.30 }, 0.30);
+          gsap.fromTo("#h3s-win", { scale: 1.12 }, { scale: 1.0, duration: 0.25 }, 1.35);""",
+    },
+    "hero-04-human-slash": {
+        "num": "H4",
+        "name": "Hero: Human Eye-Contact Slash",
+        "goal": "Warm sepia portrait cutout pointing straight between slashed claim & cash stamp.",
+        "eyebrow": "CLAUSE CHECK",
+        "headline": "STOP BEFORE YOU SIGN",
+        "sub": "3 LINES BUYERS MISS",
+        "step_badge": "[ CLAUSE CHECK ]",
+        "sfx": [
+            ("sfx_tape.mp3", 0.00, 0.22, 0.55),
+            ("sfx_shutter_snap.mp3", 0.02, 0.22, 0.64),
+            ("sfx_red_cross.mp3", 0.45, 0.35, 0.66),
+            ("sfx_stamp_high.mp3", 1.35, 0.30, 0.64),
+            ("sfx_confirm_pop.mp3", 2.20, 0.22, 0.54),
+        ],
+        "custom_html": True,
+        "body_html": f"""
+          <img class="bg-img bg-layer" src="{(BG_DIR / 'bg_bengaluru-cadastre_9x16.jpg').as_posix()}" />
+          <div id="ak-logo">acre&amp;key</div>
+          <div class="crumb">[ CLAUSE CHECK ]</div>
+          <div id="s1-hdr" class="clip hum-hdr" data-start="0" data-duration="{{dur}}" data-track-index="1">STOP BEFORE YOU<br/><em>SIGN</em> THAT PAPER</div>
+          <div id="s1-stage" class="clip quote-slip" data-start="0" data-duration="{{dur}}" data-track-index="2">
+            <div class="tape-strip"></div>
+            <div class="q-lbl">WHAT SALES TOLD YOU:</div>
+            <div class="q-txt">&ldquo;ZERO EXTRA COST.&rdquo;</div>
+          </div>
+          <svg class="clip slash-svg" id="h4s-x" width="450" height="220" viewBox="0 0 450 220" data-start="0.45" data-duration="{{dur}}" data-track-index="3">
+            <line x1="20" y1="195" x2="430" y2="25" stroke="#AE5032" stroke-width="18" stroke-linecap="round"/>
+            <line x1="24" y1="25" x2="426" y2="195" stroke="#AE5032" stroke-width="18" stroke-linecap="round"/>
+          </svg>
+          <img class="clip advisor-img" src="{(CUT_DIR / 'human_advisor.png').as_posix()}" data-start="0" data-duration="{{dur}}" data-track-index="4" />
+          <div class="clip stamp-ok" id="h4s-st" data-start="1.35" data-duration="{{dur}}" data-track-index="5">
+            <small>CHECK CLAUSE #4</small><b>+₹13.2L CASH</b>
+          </div>""",
+        "extra_css": """
+          .bg-img { position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover; }
+          .hum-hdr { position:absolute; top:342px; left:72px; right:128px; font-family:'Cormorant Garamond', Georgia, serif; font-weight:900; font-size:76px; line-height:0.96; color:#2B2D31; z-index:40; }
+          .hum-hdr em { font-style:normal; color:#AE5032; }
+          .quote-slip { position:absolute; left:72px; top:630px; width:450px; background:#FAF6EE; border:3.5px solid #2B2D31; padding:32px 26px; box-shadow:10px 12px 0 rgba(43,45,49,0.20); transform:rotate(-1.5deg); z-index:35; }
+          .tape-strip { position:absolute; top:-18px; left:150px; width:150px; height:36px; background:rgba(235,224,198,0.88); border:1px solid rgba(43,45,49,0.2); }
+          .q-lbl { font-size:20px; font-weight:700; color:#AE5032; letter-spacing:1.4px; }
+          .q-txt { font-family:'Cormorant Garamond', Georgia, serif; font-size:46px; font-weight:700; color:#2B2D31; margin-top:10px; line-height:1.02; }
+          .slash-svg { position:absolute; left:72px; top:625px; z-index:55; pointer-events:none; }
+          .advisor-img { position:absolute; right:124px; bottom:330px; width:540px; height:760px; object-fit:contain; filter:sepia(0.18) contrast(1.06); z-index:30; }
+          .stamp-ok { position:absolute; left:72px; top:1095px; width:390px; background:#2B2D31; color:#FAF6EE; padding:22px; border:4px solid #AE5032; box-shadow:10px 10px 0 #AE5032; transform:rotate(-2deg); z-index:58; }
+          .stamp-ok small { display:block; color:#E88D67; font-size:20px; font-weight:700; letter-spacing:1.6px; }
+          .stamp-ok b { display:block; font-family:'Cormorant Garamond', Georgia, serif; font-size:46px; margin-top:6px; }""",
+        "gsap": """
+          gsap.fromTo("#h4s-x", { scale: 1.25 }, { scale: 1.0, duration: 0.22 }, 0.45);
+          gsap.fromTo("#h4s-st", { scale: 1.18, y: -12 }, { scale: 1.0, y: 0, duration: 0.24 }, 1.35);""",
+    },
+    "hero-05-shrink": {
+        "num": "H5",
+        "name": "Hero: Shrinking Skyline Meter",
+        "goal": "Immediate Frame-0 conflict + shrinking apartment inside dashed paid footprint.",
+        "eyebrow": "SHRINK CHECK",
+        "headline": "PAID ₹1.50 CR. REAL VALUE: ??",
+        "sub": "SAVE ₹14L OF THIS NEXT ->",
+        "step_badge": "[ SHRINK CHECK ]",
+        "sfx": [
+            ("sfx_reverse_rise.mp3", 0.00, 0.35, 0.56),
+            ("sfx_counter_tick_fast.mp3", 0.35, 0.70, 0.58),
+            ("sfx_type.mp3", 0.50, 0.20, 0.48),
+            ("sfx_sub_drop_soft.mp3", 1.35, 0.45, 0.68),
+            ("sfx_glint_bell.mp3", 2.20, 0.30, 0.50),
+        ],
+        "custom_html": True,
+        "body_html": f"""
+          <img class="bg-img bg-layer" src="{(BG_DIR / 'bg-19_bg_04_ft_ledger.jpg').as_posix()}" />
+          <div id="ak-logo">acre&amp;key</div>
+          <div class="crumb">[ SHRINK CHECK ]</div>
+          <div id="s1-hdr" class="clip shr-hdr" data-start="0" data-duration="{{dur}}" data-track-index="1">PAID ₹1.50 CR.<br/>REAL VALUE: <em id="h5s-num">₹1.08 CR</em></div>
+          <div class="clip foot-box" data-start="0" data-duration="{{dur}}" data-track-index="2">
+            <div class="foot-tag">PAID FOR: ₹1.50 CR</div>
+            <div id="s1-stage" class="shr-apt" data-start="0" data-duration="{{dur}}" data-track-index="3">
+              <img src="{(CUT_DIR / 'apartment_editorial.png').as_posix()}" id="h5s-img" />
+            </div>
+            <div class="fee-tag f1" id="h5s-f1">-₹18L TAX &amp; STAMP</div>
+            <div class="fee-tag f2" id="h5s-f2">-₹15L INTERIORS</div>
+            <div class="fee-tag f3" id="h5s-f3">-₹9L CLUB &amp; PARK</div>
+          </div>
+          <div class="clip shr-tease" data-start="2.0" data-duration="{{dur}}" data-track-index="4">SAVE ₹14L OF THIS NEXT &rarr;</div>""",
+        "extra_css": """
+          .bg-img { position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover; }
+          .shr-hdr { position:absolute; top:342px; left:72px; right:128px; font-family:'Cormorant Garamond', Georgia, serif; font-weight:900; font-size:70px; line-height:0.96; color:#2B2D31; z-index:40; }
+          .shr-hdr em { font-style:normal; color:#AE5032; }
+          .foot-box { position:absolute; left:72px; top:585px; width:882px; height:780px; border:6px dashed #2B2D31; background:rgba(250,246,238,0.65); border-radius:14px; z-index:15; }
+          .foot-tag { position:absolute; top:-22px; left:28px; background:#2B2D31; color:#FAF6EE; padding:6px 18px; font-size:21px; font-weight:700; }
+          .shr-apt { position:absolute; left:24px; bottom:24px; width:720px; height:640px; transform-origin:bottom left; transform:scale(0.56); z-index:25; }
+          .shr-apt img { width:100%; height:100%; object-fit:contain; }
+          .fee-tag { position:absolute; right:34px; background:#AE5032; color:#FFFFFF; padding:16px 26px; font-size:30px; font-weight:700; border:3px solid #2B2D31; box-shadow:5px 6px 0 #2B2D31; z-index:35; }
+          .f1 { top:42px; } .f2 { top:165px; } .f3 { top:288px; }
+          .shr-tease { position:absolute; left:72px; top:1400px; background:#2B2D31; color:#FAF6EE; padding:16px 26px; font-size:28px; font-weight:700; border-left:10px solid #AE5032; z-index:50; }""",
+        "gsap": """
+          gsap.fromTo("#s1-stage", { scale: 0.92 }, { scale: 0.56, duration: 1.0, ease: "steps(4)" }, 0.35);
+          gsap.fromTo(["#h5s-f1", "#h5s-f2", "#h5s-f3"], { x: 40 }, { x: 0, duration: 0.24, stagger: 0.30 }, 0.40);""",
+    },
 }
 
 
 def render_hook_html(hook_id: str, duration: float = 3.0) -> str:
-    """Return a compliant IG 9:16 scene HTML string for one of the 10 Visual Hooks."""
+    """Return a compliant IG 9:16 scene HTML string for any of the 15 Visual Hooks (10 Classic + 5 Hero AV)."""
     if hook_id not in HOOK_SPECS:
         raise ValueError(f"Unknown hook_id {hook_id!r}; choose from {sorted(HOOK_SPECS)}")
     h = HOOK_SPECS[hook_id]
+    if h.get("custom_html"):
+        body_inner = h["body_html"].replace("{dur}", f"{duration:.2f}")
+        return f"""<template>
+  <style>
+  * {{ box-sizing: border-box; margin: 0; padding: 0; }}
+  #root {{ width: 1080px; height: 1920px; position: relative; overflow: hidden; background-color: #FAF6EE; font-family: 'Josefin Sans', sans-serif; }}
+  #ak-logo {{ position: absolute; top: 256px; right: 124px; background: #2B2D31; color: #FAFAFA; padding: 12px 24px 10px; font-size: 28px; letter-spacing: 2px; border-radius: 0; z-index: 50; }}
+  .crumb {{ position: absolute; top: 262px; left: 72px; background: #FAFAFA; border: 2px solid #2B2D31; color: #2B2D31; font-size: 19px; font-weight: 700; letter-spacing: 2.2px; padding: 8px 16px 6px; z-index: 50; }}
+  {h["extra_css"]}
+  </style>
+  <div id="root" data-composition-id="scene-01" data-hook-id="{hook_id}" data-start="0" data-duration="{duration:.2f}" data-width="1080" data-height="1920">
+    {body_inner}
+  </div>
+  <script>
+    const tl = gsap.timeline({{ defaults: {{ ease: "steps(2)", overwrite: "auto" }}, paused: true }});
+    gsap.set(["#s1-hdr", "#s1-stage"], {{ opacity: 1 }});
+    {h["gsap"]}
+    window.__timelines = window.__timelines || {{}};
+    window.__timelines["scene-01"] = tl;
+  </script>
+</template>
+"""
     eyebrow = html_lib.escape(h["eyebrow"])
     headline = html_lib.escape(h["headline"])
     sub = html_lib.escape(h["sub"])
@@ -415,8 +688,8 @@ def _find_chrome() -> str:
     raise FileNotFoundError("chrome-headless-shell not found; run vox.py setup")
 
 
-def render_hooks_sheet(out_dir: Path, hero_hook: str = "hook-01-redaction") -> tuple[Path, Path]:
-    """Render all 10 Visual Hooks in headless Chrome into a 5x2 visual proof sheet + 1 full-res sample."""
+def render_hooks_sheet(out_dir: Path, hero_hook: str = "hero-01-shear") -> tuple[Path, Path]:
+    """Render all 15 Visual Hooks (10 Classic + 5 Hero AV) in headless Chrome into a 5x3 visual proof sheet + 1 full-res sample."""
     from PIL import Image, ImageDraw
 
     out = Path(out_dir)
@@ -448,11 +721,11 @@ def render_hooks_sheet(out_dir: Path, hero_hook: str = "hook-01-redaction") -> t
             f"const require = createRequire('{puppeteer_path.as_posix()}/package.json');\n"
             f"const puppeteer = require('{puppeteer_path.as_posix()}');\n"
             f"const items = {json.dumps(items)};\n"
-            f"const browser = await puppeteer.launch({{ executablePath: {json.dumps(chrome)}, headless: 'shell', args: ['--no-first-run', '--no-sandbox'] }});\n"
+            f"const browser = await puppeteer.launch({{ executablePath: {json.dumps(chrome)}, headless: 'shell', args: ['--no-first-run', '--no-sandbox', '--allow-file-access-from-files'] }});\n"
             f"const page = await browser.newPage();\n"
             f"await page.setViewport({{ width: 1080, height: 1920, deviceScaleFactor: 1 }});\n"
             f"for (const [id, src, dst] of items) {{\n"
-            f"  await page.goto('file://' + src, {{ waitUntil: 'domcontentloaded' }});\n"
+            f"  await page.goto('file://' + src, {{ waitUntil: 'load' }});\n"
             f"  await page.evaluate(() => new Promise(r => setTimeout(r, 80)));\n"
             f"  await page.screenshot({{ path: dst }});\n"
             f"}}\n"
@@ -467,11 +740,13 @@ def render_hooks_sheet(out_dir: Path, hero_hook: str = "hook-01-redaction") -> t
         with Image.open(hero_src) as im:
             im.convert("RGB").save(hero_dst, quality=92, subsampling=0)
 
-        cols, rows, tw, th, pad, hdr_h = 5, 2, 270, 480, 18, 52
+        cols = 5
+        rows = (len(rendered) + cols - 1) // cols
+        tw, th, pad, hdr_h = 270, 480, 18, 52
         sheet = Image.new("RGB", (cols * tw + (cols + 1) * pad, hdr_h + rows * (th + 36) + (rows + 1) * pad), (32, 34, 38))
         d = ImageDraw.Draw(sheet)
         d.rectangle([0, 0, sheet.width, hdr_h], fill=(43, 45, 49))
-        d.text((pad, 18), "acre&key 10 High-Retention Visual Hooks (0.00s-3.00s) | IG 9:16 Safe-Zone Locked", fill=(250, 250, 250))
+        d.text((pad, 18), f"acre&key {len(rendered)} High-Retention Visual Hooks (10 Classic + 5 Hero AV) | IG 9:16 Safe-Zone Locked", fill=(250, 250, 250))
         for idx, (hid, png_p) in enumerate(rendered):
             r_i, c_i = divmod(idx, cols)
             x = pad + c_i * (tw + pad)
@@ -481,6 +756,6 @@ def render_hooks_sheet(out_dir: Path, hero_hook: str = "hook-01-redaction") -> t
             sheet.paste(thumb, (x, y))
             label = f"{HOOK_SPECS[hid]['num']}. {HOOK_SPECS[hid]['name']}".replace("₹", "Rs.")
             d.text((x, y + th + 10), label[:36], fill=(232, 224, 210))
-        sheet_dst = out / "visual_hooks_10_sheet.jpg"
+        sheet_dst = out / f"visual_hooks_{len(rendered)}_sheet.jpg"
         sheet.save(sheet_dst, quality=92, subsampling=0)
         return sheet_dst, hero_dst

@@ -295,18 +295,34 @@ def row_bg_mask(img, tol=14.0):
     return fill_holes(m)
 
 
-def prep_tone(resized, color=False, ht_mix=0.0, contrast=1.25, shadow_lift=0.0):
-    """BGR crop at final px -> float32 tone (H,W gray or H,W,3 BGR) in [0,1]."""
+def prep_tone(resized, color=False, ht_mix=0.0, contrast=1.25, shadow_lift=0.0, tone='none'):
+    """BGR crop at final px -> float32 tone (H,W gray or H,W,3 BGR) in [0,1]. Light paper-harmony presets only; never heavy cinema LUTs."""
     import numpy as np, cv2
     g = cv2.cvtColor(resized, cv2.COLOR_BGR2GRAY).astype(np.float32) / 255
     if shadow_lift > 0:
         g = np.clip(g + shadow_lift * (1.0 - g) ** 2, 0, 1)
     ht = halftone(g, contrast=contrast, mix=ht_mix) if ht_mix > 0 else g
-    if not color: return ht
+    if not color:
+        if tone == 'mono-warm':
+            # Warm sepia ivory ink harmony matching #FAF6EE rag paper
+            out = np.dstack([np.clip(ht * 0.90, 0, 1), np.clip(ht * 0.96, 0, 1), np.clip(ht * 1.02, 0, 1)])
+            return out.astype(np.float32)
+        return ht
     bgr = resized.astype(np.float32) / 255
     if shadow_lift > 0:
         bgr = np.clip(bgr + shadow_lift * (1.0 - bgr) ** 2, 0, 1)
-    return np.clip(bgr + (ht - g)[:, :, None], 0, 1) if ht_mix > 0 else bgr
+    res = np.clip(bgr + (ht - g)[:, :, None], 0, 1) if ht_mix > 0 else bgr
+    if tone in ('photo-daylight', 'editorial-ink'):
+        # Subtle warm-daylight + crisp #2B2D31 ink curve (R+3%, B-5%, slight micro-contrast)
+        c_gain = 1.05 if tone == 'photo-daylight' else 1.08
+        res = np.clip((res - 0.5) * c_gain + 0.5, 0, 1)
+        res[:, :, 0] = np.clip(res[:, :, 0] * 0.95, 0, 1)  # B
+        res[:, :, 2] = np.clip(res[:, :, 2] * 1.03, 0, 1)  # R
+    elif tone == 'mono-warm':
+        gray_3 = np.repeat(cv2.cvtColor((res * 255).astype(np.uint8), cv2.COLOR_BGR2GRAY).astype(np.float32)[:, :, None] / 255.0, 3, axis=2)
+        gray_3[:, :, 0] *= 0.90; gray_3[:, :, 1] *= 0.96; gray_3[:, :, 2] = np.clip(gray_3[:, :, 2] * 1.02, 0, 1)
+        res = np.clip(gray_3, 0, 1)
+    return res
 
 
 def make_cut(tone, mask, edge=7, min_frac=0.002):
@@ -361,7 +377,8 @@ def cmd_cutout(a):
         rs = cv2.resize(img, size, interpolation=cv2.INTER_CUBIC if S > 1 else cv2.INTER_AREA)
         ms = cv2.resize(m, size, interpolation=cv2.INTER_LINEAR)
         edge = a.edge if a.edge is not None else 7
-        rgba, (x0, y0, w, h) = make_cut(prep_tone(rs, a.color, a.halftone, shadow_lift=a.shadow_lift), ms, edge=edge, min_frac=a.min_frac)
+        tone_mode = getattr(a, 'tone', 'none')
+        rgba, (x0, y0, w, h) = make_cut(prep_tone(rs, a.color, a.halftone, shadow_lift=a.shadow_lift, tone=tone_mode), ms, edge=edge, min_frac=a.min_frac)
         entry = dict(scale=S, ox=x0, oy=y0, touches_bottom=bool(ys.max() >= H0 - 3))
         if a.wiggle:
             bx0, by0, bx1, by1 = [int(v) for v in a.wiggle.split(',')]
@@ -377,7 +394,7 @@ def cmd_cutout(a):
                 print('note: no Vision tool - the wiggle piece is the subject inside the box')
                 sub[by0:by1, bx0:bx1] = m[by0:by1, bx0:bx1]
             subs = cv2.resize(sub, size, interpolation=cv2.INTER_LINEAR)
-            wr, (wx, wy, ww, wh) = make_cut(prep_tone(rs, a.color, a.halftone, contrast=1.32, shadow_lift=a.shadow_lift), subs, edge=max(1, edge - 1), min_frac=a.min_frac)
+            wr, (wx, wy, ww, wh) = make_cut(prep_tone(rs, a.color, a.halftone, contrast=1.32, shadow_lift=a.shadow_lift, tone=tone_mode), subs, edge=max(1, edge - 1), min_frac=a.min_frac)
             cv2.imwrite(str(p / 'public/img' / f'{a.name}_wiggle.png'), wr)
             entry['wiggle'] = dict(file=f'{a.name}_wiggle.png', x=wx - x0, y=wy - y0, w=ww, h=wh, pivot=[px * S - x0, py * S - y0])
         save(a.name, rgba, entry)
@@ -418,7 +435,7 @@ def cmd_cutout(a):
             if S > 1.4: print(f'warning: upscaling "{name}" by {S:.2f}x (> 1.4x) may look soft at 1080p')
             size = (round(W0 * S), round(H0 * S))
             rs = cv2.resize(img, size, interpolation=cv2.INTER_AREA if S < 1 else cv2.INTER_CUBIC)
-            rgba, (x0, y0, w, h) = make_cut(prep_tone(rs, a.color, min(a.halftone, 0.25), shadow_lift=a.shadow_lift), cv2.resize(mk, size), edge=a.edge if a.edge is not None else 5, min_frac=a.min_frac)
+            rgba, (x0, y0, w, h) = make_cut(prep_tone(rs, a.color, min(a.halftone, 0.25), shadow_lift=a.shadow_lift, tone=getattr(a, 'tone', 'none')), cv2.resize(mk, size), edge=a.edge if a.edge is not None else 5, min_frac=a.min_frac)
             save(name, rgba, dict(scale=S, ox=x0, oy=y0, touches_bottom=False))
     meta_path.write_text(json.dumps(meta, indent=1))
 
@@ -1604,8 +1621,8 @@ def cmd_transitions(a):
         for tid, spec in transition_kit.TRANSITION_SPECS.items():
             print(f"  {spec['id']} | {tid:18s} | {spec['duration_s']:.2f}s ({spec['cadence']:15s}) | {spec['name']} -> {spec['best_for']}")
     if getattr(a, 'qc', None):
-        ca = Path(a.cutout_a).resolve() if getattr(a, 'cutout_a', None) else None
-        cb = Path(a.cutout_b).resolve() if getattr(a, 'cutout_b', None) else None
+        ca = Path(a.cutout_a).resolve() if getattr(a, 'cutout_a', None) else transition_kit.DEFAULT_CUT_A
+        cb = Path(a.cutout_b).resolve() if getattr(a, 'cutout_b', None) else transition_kit.DEFAULT_CUT_B
         strips, master_p, rep = transition_kit.render_transitions_qc_sheets(Path(a.qc).resolve(), cut_a=ca, cut_b=cb)
         print(f'rendered {len(strips)} strips + master -> {master_p}')
         print(f"QC Pass 1 (Specs/Anti-Slop): {len(rep['pass1_spec_errors'])} errors")
@@ -1867,10 +1884,10 @@ def cmd_selftest(a):
             errs.append('selftest audio guardrail missed >=3 SFX within 200ms')
         if not any('attention drop risk' in x for x in aw):
             errs.append('selftest audio guardrail missed >3.60s gap without SFX')
-        # 12. 10 High-Retention Visual Hooks validation + 0-3s single-SFX opener detection
+        # 12. 15 High-Retention Visual Hooks (10 Classic + 5 Hero AV) validation + 0-3s single-SFX opener detection
         import hook_templates
-        if len(hook_templates.HOOK_SPECS) != 10:
-            errs.append(f'expected 10 HOOK_SPECS, got {len(hook_templates.HOOK_SPECS)}')
+        if len(hook_templates.HOOK_SPECS) != 15:
+            errs.append(f'expected 15 HOOK_SPECS (10 classic + 5 hero AV), got {len(hook_templates.HOOK_SPECS)}')
         for hid in sorted(hook_templates.HOOK_SPECS):
             hdir = Path(bd) / f'hook_chk_{hid}'
             (hdir / 'compositions').mkdir(parents=True)
@@ -1878,7 +1895,7 @@ def cmd_selftest(a):
             (hdir / 'compositions/scene-01.html').write_text(hook_templates.render_hook_html(hid))
             he, hw, _ = _qc_hf_dir(hdir)
             for h_err in he:
-                if 'missing matte terracotta' in h_err.lower() or 'off-palette' in h_err.lower() or 'jargon' in h_err.lower() or 'gold' in h_err.lower():
+                if 'missing matte terracotta' in h_err.lower() or 'off-palette' in h_err.lower() or 'jargon' in h_err.lower() or 'gold' in h_err.lower() or 'blank hook' in h_err.lower():
                     errs.append(f'visual hook {hid} failed QC: {h_err}')
         weak_dir = Path(bd) / 'weak_hook_test'
         (weak_dir / 'compositions').mkdir(parents=True)
@@ -1916,6 +1933,14 @@ def cmd_selftest(a):
             errs.append(f'expected 7 TRANSITION_SPECS, got {len(transition_kit.TRANSITION_SPECS)}')
         t_errs = transition_kit.qc_transitions_specs()
         errs.extend(f'selftest transition_kit: {x}' for x in t_errs)
+        # 15. Per-cutout paper-harmony --tone preset check (photo-daylight / mono-warm)
+        sample_bgr = np.full((60, 60, 3), 120, dtype=np.uint8)
+        pw = prep_tone(sample_bgr, color=True, tone='photo-daylight')
+        mw = prep_tone(sample_bgr, color=False, tone='mono-warm')
+        if pw.ndim != 3 or float(pw[:, :, 2].mean()) <= float(pw[:, :, 0].mean()):
+            errs.append('selftest prep_tone photo-daylight warm channel balance failed')
+        if mw.ndim != 3 or float(mw[:, :, 2].mean()) <= float(mw[:, :, 0].mean()):
+            errs.append('selftest prep_tone mono-warm warm ivory balance failed')
     for e in errs: print('ERROR:', e)
     print(f'selftest: {"PASS (0 errors)" if not errs else f"FAIL ({len(errs)} errors)"}')
     if errs: raise SystemExit(1)
@@ -1941,6 +1966,7 @@ def main():
     s.add_argument('--min-frac', type=float, default=0.002, help='minimum component area fraction (default 0.002)')
     s.add_argument('--edge', type=int, help='sticker border width in px (default 7 photo, 6 engraving, 5 props)')
     s.add_argument('--shadow-lift', type=float, default=0.0, help='lift deep shadows 0..0.15 to preserve dark wood/metal detail')
+    s.add_argument('--tone', choices=['none', 'photo-daylight', 'mono-warm', 'editorial-ink'], default='none', help='subtle paper-harmony warmth on cutout without full-frame LUT')
     s = sp.add_parser('say'); s.add_argument('project'); s.add_argument('--voice', default='Daniel'); s.add_argument('--rate', type=int, default=175); s.add_argument('--user-requested-tts', action='store_true')
     s = sp.add_parser('join'); s.add_argument('project'); s.add_argument('inputs', nargs='+')
     s.add_argument('--gaps', default='0.60', help='comma-separated gap seconds between clips, or single value (default 0.60)')
@@ -1957,7 +1983,7 @@ def main():
     s = sp.add_parser('bgs'); s.add_argument('--json', action='store_true'); s.add_argument('--qc', action='store_true')
     s = sp.add_parser('gen-bg'); s.add_argument('dir'); s.add_argument('--preset', default='all', choices=['all', 'bengaluru-cadastre', 'drafting-halftone', 'blueprint-radial', 'torn-newsprint']); s.add_argument('--aspect', default='9:16', choices=['9:16', '4:5', '1:1', '16:9'])
     s = sp.add_parser('bakeoff'); s.add_argument('dir'); s.add_argument('--scene', required=True); s.add_argument('--title', default=''); s.add_argument('--themes', default='newsprint-editorial,acrekey-series,hybrid-3d-collage'); s.add_argument('--aspect', default='9:16'); s.add_argument('--bg', default='warm cream paper'); s.add_argument('--res', default='2K'); s.add_argument('--model', default='gemini-nano-banana-2.1'); s.add_argument('--dry-run', action='store_true')
-    s = sp.add_parser('hooks'); s.add_argument('--list', action='store_true'); s.add_argument('--preview'); s.add_argument('--hero', default='hook-01-redaction'); s.add_argument('--render'); s.add_argument('--out')
+    s = sp.add_parser('hooks'); s.add_argument('--list', action='store_true'); s.add_argument('--preview'); s.add_argument('--hero', default='hero-01-shear'); s.add_argument('--render'); s.add_argument('--out')
     s = sp.add_parser('transitions'); s.add_argument('--list', action='store_true'); s.add_argument('--qc'); s.add_argument('--cutout-a'); s.add_argument('--cutout-b')
     s = sp.add_parser('sheet'); s.add_argument('project'); s.add_argument('frames', nargs='+')
     a = ap.parse_args()

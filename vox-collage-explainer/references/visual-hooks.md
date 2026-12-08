@@ -27,10 +27,24 @@ Every Reel decides survival in the first **1.5–3.0 seconds** (often muted) and
 | `hook-09-receipt` | **Live Ledger Receipt Unfurl** | Serrated paper bill stamps 4 crisp cost rows top-to-bottom until `#AE5032` highlighter locks the total shock line. | `0.00s` `sfx_shutter_snap` · `0.15s` `sfx_type` · `1.65s` `sfx_press_thock` · `2.10s` `sfx_confirm_pop` | Final receipt row prints `"SAVE ₹9L LEGALLY: SCENE 4"`. |
 | `hook-10-loop` | **Seamless Loop Trap** | Opens mid-motion as closing underline sweeps straight out of Finale's `29.60s` velocity into `"…WHY BUYERS LOSE ₹42L"`. | `0.00s` `sfx_shutter_snap` · `0.35s` `sfx_sub_drop_soft` · `1.30s` `sfx_ink_plip` (finale `sfx_loop_whoosh`) | Engineered for `>100%` watch completion via clean replay bridge. |
 
+## Flagship Hero Audio-Visual Hooks (`hero-01`–`hero-05` — Bespoke Silhouettes)
+
+Beyond text-card templates, default to one of the **5 bespoke Hero AV Hooks** whenever photorealistic apartment/human cutouts exist—each uses a distinct full-frame silhouette and choreographed `0.00s–2.60s` SFX stack:
+
+| ID | Hero Name | Scroll-Stop Silhouette (`0.00s–2.60s`) | Choreographed Audio Stack | Open-Loop Payoff |
+|---|---|---|---|---|
+| `hero-01-shear` | **Architectural Shear** (`PAID 2,000. GOT 1,240.`) | Photorealistic apartment on `#AE5032` offset geo-block; slices horizontally at `0.25s` exposing `-38% MISSING AREA \| 1,240 REAL`. | `0.00s` `sfx_shutter_snap` + `sfx_sub_drop_soft` · `0.25s` `sfx_paper_tear` · `1.10s` `sfx_red_cross` · `2.20s` `sfx_confirm_pop` | Teases `WHERE DID 760 SQ.FT GO? -> 0:08`. |
+| `hero-02-iceberg` | **Obsidian Cost Iceberg** (`TAG SAYS ₹1.50 CR. WHAT IS BELOW?`) | Light cream paper tip + tower above dark `#2B2D31` dossier vault capped cleanly at `y=1470px`, pre-loaded with `[ ??? ]` underwater ledger bars. | `0.00s` `sfx_shutter_snap` · `0.08s` `sfx_press_thock` · `0.45s` `sfx_sub_drop_soft` · `1.15s` `sfx_stamp_low` · `2.20s` `sfx_stamp_high` | Reveals `REAL TOTAL YOU PAY: ₹1.89 CR`. |
+| `hero-03-asymmetric` | **Asymmetric `30/70` Fight** (`SAME ₹1.50 CR. ONE WINNER.`) | Short `₹94L` card + dashed `-₹56L LOST VALUE` drop silhouette crushed against towering terracotta `+₹56L AHEAD` tower across center caliper. | `0.00s` `sfx_shutter_snap` · `0.30s` `sfx_ruler_tick` · `0.45s` `sfx_slap` · `1.35s` `sfx_cash_ding` · `2.00s` `sfx_tension_pulse` | Holds curiosity on how `₹56L` separates Option A vs B. |
+| `hero-04-human-slash` | **Human Eye-Contact Slash** (`STOP BEFORE YOU SIGN THAT PAPER`) | Pointing advisor (`--tone mono-warm` cream sepia) beside tape-pinned quote `"ZERO EXTRA COST."`, slashed X (`0.45s`) + clear dark stamp `+₹13.2L CASH` (`top: 1095px`). | `0.00s` `sfx_tape` · `0.02s` `sfx_shutter_snap` · `0.45s` `sfx_red_cross` · `1.35s` `sfx_stamp_high` · `2.20s` `sfx_confirm_pop` | Teases `3 LINES BUYERS MISS`. |
+| `hero-05-shrink` | **Shrinking Skyline Meter** (`PAID ₹1.50 CR. REAL VALUE: ??`) | Building starts `92%` inside dashed original footprint and steps down to `56%` (`₹1.08 CR`) while `-₹18L TAX`, `-₹15L INTERIORS`, `-₹9L CLUB` stamp the void. | `0.00s` `sfx_reverse_rise` · `0.35s` `sfx_counter_tick_fast` · `0.50s` `sfx_type` · `1.35s` `sfx_sub_drop_soft` · `2.20s` `sfx_glint_bell` | Teases `SAVE ₹14L OF THIS NEXT ->`. |
+
+---
+
 ## CLI Usage
 
 ```bash
 python3 scripts/vox.py hooks --list
-python3 scripts/vox.py hooks --preview out_dir/
-python3 scripts/vox.py hooks --render hook-01-redaction --out scene-01.html
+python3 scripts/vox.py hooks --preview out_dir/ --hero hero-01-shear
+python3 scripts/vox.py hooks --render hero-01-shear --out scene-01.html
 ```

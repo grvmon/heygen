@@ -83,3 +83,17 @@ Subtle warm cream drafting / newsprint paper texture (#FAF6EE to #F4F0E8), hairl
 Never synthesize pushpins, cork dots, or torn cardboard in raw CSS gradients—they flatten next to authentic halftone ink cutouts. Use either:
 - Translucent warm ivory masking tape (`rgba(235, 224, 198, 0.86)`) tilted `±1.5°–2°` with subtle `0 2px 4px` shadow; OR
 - A dedicated studio-lit halftone paper cutout generated cleanly and isolated via `VOX cutout`.
+
+## 5 Approved Cutout Mounts & Warmth Harmony (`--tone`, Zero Full-Frame LUTs)
+
+When placing cutouts onto any approved `BG-01`..`BG-33` sheet:
+- **Never apply a global MP4 color grade or LUT** (`Guardrail #18`). Keep cream paper ungraded (`Lum 0.78–0.92`), and match cutouts lightly via `VOX cutout --tone`:
+  - `--tone photo-daylight`: `R +3% / B -5% / +5%` contrast lift so photorealistic color apartments/humans integrate smoothly on `#FAF6EE`.
+  - `--tone mono-warm`: ivory-sepia shift for monochrome engraving/advisor plates (`#H4`).
+  - `--tone editorial-ink`: punchier `1.08×` editorial print blacks for flat props & key tags.
+- **Vetted 5 All-Screen Cutout Mounts** (verified across all 20 BGs):
+  1. **`01 Double-Mat`:** `#FAF6EE` card + inner `#2B2D31` hairline frame + soft cast shadow (`default` architectural proof).
+  2. **`03 Rotated Polaroid Tape`:** Slightly tilted (`-1.5deg`) cream border with translucent masking-tape corners (`human` & quote cards).
+  3. **`07 Offset Terracotta Geo-Block`:** Solid `#AE5032` block offset `+34px / +28px` behind hero cutout card (scroll-stop depth contrast).
+  4. **`08 Torn Collage Deckle Edge`:** SVG polygon torn paper wrapper with cream fiber rim + drop shadow.
+  5. **`12 Stacked Proof Badge`:** Hero mount paired with rotated terracotta proof stamp (`-3deg`, `2px #2B2D31` border).

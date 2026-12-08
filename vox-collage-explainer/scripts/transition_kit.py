@@ -126,6 +126,8 @@ TRANSITION_SPECS = {
 DEFAULT_BG_A = ASSETS_BG / "bg-01_bg_05_skyline.jpg"
 DEFAULT_BG_B = ASSETS_BG / "bg-19_bg_04_ft_ledger.jpg"
 DEFAULT_BG_C = ASSETS_BG / "bg_bengaluru-cadastre_9x16.jpg"
+DEFAULT_CUT_A = SKILL_DIR / "assets" / "cutouts" / "apartment_editorial.png"
+DEFAULT_CUT_B = SKILL_DIR / "assets" / "cutouts" / "brass_key.png"
 
 SVG_APARTMENT_FALLBACK = (
     '<svg viewBox="0 0 600 540" style="width:740px;height:640px;">'
@@ -300,8 +302,8 @@ def render_transition_frame_html(
     bg_a: Path = DEFAULT_BG_A,
     bg_b: Path = DEFAULT_BG_B,
     bg_c: Path = DEFAULT_BG_C,
-    cut_a: Path | None = None,
-    cut_b: Path | None = None,
+    cut_a: Path | None = DEFAULT_CUT_A,
+    cut_b: Path | None = DEFAULT_CUT_B,
 ) -> str:
     """Render one transition progress frame p in [0.0, 1.0] as pure opaque VOX editorial HTML."""
     body = ""
@@ -567,8 +569,8 @@ def qc_transitions_specs() -> list[str]:
 
 def render_transitions_qc_sheets(
     out_dir: Path,
-    cut_a: Path | None = None,
-    cut_b: Path | None = None,
+    cut_a: Path | None = DEFAULT_CUT_A,
+    cut_b: Path | None = DEFAULT_CUT_B,
 ) -> tuple[list[Path], Path, dict]:
     """Render 4-frame strips for all 7 transitions via Chromium and run 3-pass VOX QC."""
     from PIL import Image, ImageDraw, ImageFont
