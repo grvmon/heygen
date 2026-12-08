@@ -1227,6 +1227,9 @@ def _qc_hf_dir(proj_dir, mp4_path=None, max_duration=30.0):
         if re.search(r'\.(?:pin|pushpin|cardboard)[^{]*\{[^}]*radial-gradient', sc_src, flags=re.I | re.S):
             errs.append(f'{sp.name}: fake CSS radial-gradient pin/cardboard detected (use masking tape or halftone cutout)')
             prop_ok = False
+        if re.search(r'filter\s*:\s*[^;]*blur\(', sc_src, flags=re.I):
+            errs.append(f'{sp.name}: banned CSS filter:blur dissolve detected (use tactile VOX T1-T7 transitions instead)')
+            hook_ok = False
         if has_ak_logo:
             blocks = [m.group(1) for m in re.finditer(r'\.(?:ed-hdr|stage|sub-strip|audit-card|abc-grid|total-strip|check-card)\s*\{([^}]+)\}', sc_src)]
             blocks += [m.group(1) for m in re.finditer(r'class=["\'][^"\']*\bclip\b[^"\']*["\'][^>]*style=["\']([^"\']+)["\']', sc_src)]
@@ -1592,6 +1595,32 @@ def cmd_hooks(a):
         print(f'visual hooks sheet -> {sheet_p} | hero sample -> {hero_p}')
 
 
+def cmd_transitions(a):
+    """List, render preview strips, or run 3-pass VOX style QC on all 7 screen transitions."""
+    sys.path.insert(0, str(SKILL / 'scripts'))
+    import transition_kit
+    if getattr(a, 'list', False) or not getattr(a, 'qc', None):
+        print('VOX Mixed-Media Screen Transitions (T1-T7):')
+        for tid, spec in transition_kit.TRANSITION_SPECS.items():
+            print(f"  {spec['id']} | {tid:18s} | {spec['duration_s']:.2f}s ({spec['cadence']:15s}) | {spec['name']} -> {spec['best_for']}")
+    if getattr(a, 'qc', None):
+        ca = Path(a.cutout_a).resolve() if getattr(a, 'cutout_a', None) else None
+        cb = Path(a.cutout_b).resolve() if getattr(a, 'cutout_b', None) else None
+        strips, master_p, rep = transition_kit.render_transitions_qc_sheets(Path(a.qc).resolve(), cut_a=ca, cut_b=cb)
+        print(f'rendered {len(strips)} strips + master -> {master_p}')
+        print(f"QC Pass 1 (Specs/Anti-Slop): {len(rep['pass1_spec_errors'])} errors")
+        print(f"QC Pass 2 (Pixel/Edge Sliver): {len(rep['pass2_pixel_errors'])} errors")
+        print(f"QC Pass 3 (Safe/Palette): {len(rep['pass3_safe_palette_errors'])} errors")
+        for tid, mt in rep['metrics'].items():
+            print(f"  {tid:18s} | hsv_ok={mt['hsv_ok']} | logo_lum={mt['logo_lum']:.3f} | terra={mt['terra_pct']:.2f}%")
+        all_e = rep['pass1_spec_errors'] + rep['pass2_pixel_errors'] + rep['pass3_safe_palette_errors']
+        for err in all_e:
+            print('ERROR:', err)
+        if not rep['all_passed']:
+            raise SystemExit(f'transitions --qc FAILED ({len(all_e)} errors)')
+        print('VOX Transitions 3-Pass QC: PASS (0 errors across all 7 transitions)')
+
+
 def cmd_make(a):
     p = proj(a.project)
     sb = p / 'storyboard.json'; tm = p / 'timing.json'
@@ -1881,6 +1910,12 @@ def cmd_selftest(a):
         ge_c, _ = _check_cutout_realism(good_cut)
         if ge_c:
             errs.append(f'selftest photorealistic guardrail false-failed clean building texture: {ge_c}')
+        # 14. 7 VOX Screen Transitions spec & anti-slop HTML check
+        import transition_kit
+        if len(transition_kit.TRANSITION_SPECS) != 7:
+            errs.append(f'expected 7 TRANSITION_SPECS, got {len(transition_kit.TRANSITION_SPECS)}')
+        t_errs = transition_kit.qc_transitions_specs()
+        errs.extend(f'selftest transition_kit: {x}' for x in t_errs)
     for e in errs: print('ERROR:', e)
     print(f'selftest: {"PASS (0 errors)" if not errs else f"FAIL ({len(errs)} errors)"}')
     if errs: raise SystemExit(1)
@@ -1923,10 +1958,11 @@ def main():
     s = sp.add_parser('gen-bg'); s.add_argument('dir'); s.add_argument('--preset', default='all', choices=['all', 'bengaluru-cadastre', 'drafting-halftone', 'blueprint-radial', 'torn-newsprint']); s.add_argument('--aspect', default='9:16', choices=['9:16', '4:5', '1:1', '16:9'])
     s = sp.add_parser('bakeoff'); s.add_argument('dir'); s.add_argument('--scene', required=True); s.add_argument('--title', default=''); s.add_argument('--themes', default='newsprint-editorial,acrekey-series,hybrid-3d-collage'); s.add_argument('--aspect', default='9:16'); s.add_argument('--bg', default='warm cream paper'); s.add_argument('--res', default='2K'); s.add_argument('--model', default='gemini-nano-banana-2.1'); s.add_argument('--dry-run', action='store_true')
     s = sp.add_parser('hooks'); s.add_argument('--list', action='store_true'); s.add_argument('--preview'); s.add_argument('--hero', default='hook-01-redaction'); s.add_argument('--render'); s.add_argument('--out')
+    s = sp.add_parser('transitions'); s.add_argument('--list', action='store_true'); s.add_argument('--qc'); s.add_argument('--cutout-a'); s.add_argument('--cutout-b')
     s = sp.add_parser('sheet'); s.add_argument('project'); s.add_argument('frames', nargs='+')
     a = ap.parse_args()
     {'setup': cmd_setup, 'doctor': cmd_doctor, '_tex': lambda a: make_textures(HOME / 'tex'), 'selftest': cmd_selftest, 'new': cmd_new, 'grid': cmd_grid, 'cutout': cmd_cutout, 'say': cmd_say,
-     'join': cmd_join, 'timing': cmd_timing, 'build': cmd_build, 'brush': cmd_brush, 'render': cmd_render, 'make': cmd_make, 'sheet': cmd_sheet, 'qc': cmd_qc, 'qc-hf': cmd_qc_hf, 'gate': cmd_gate, 'bgs': cmd_bgs, 'gen-bg': cmd_gen_bg, 'bakeoff': cmd_bakeoff, 'hooks': cmd_hooks}[a.cmd](a)
+     'join': cmd_join, 'timing': cmd_timing, 'build': cmd_build, 'brush': cmd_brush, 'render': cmd_render, 'make': cmd_make, 'sheet': cmd_sheet, 'qc': cmd_qc, 'qc-hf': cmd_qc_hf, 'gate': cmd_gate, 'bgs': cmd_bgs, 'gen-bg': cmd_gen_bg, 'bakeoff': cmd_bakeoff, 'hooks': cmd_hooks, 'transitions': cmd_transitions}[a.cmd](a)
 
 
 if __name__ == '__main__':

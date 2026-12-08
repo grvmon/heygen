@@ -172,9 +172,9 @@ Follow these non-negotiable rules learned from production runs:
    - Never guess vertical alignment from CSS `top` alone. Measure rendered DOM bounding rects across `9:16` (`60..960 × 250..1470` Instagram Reels guardrail or `120..795 × 269..1248` cross-platform bar) for balanced rhythm (**Logo → Heading → Hero → Chips → Captions → Skyline**) with zero top-bunching or large dead gaps.
    - **Clean Top-Right Logo Zone:** In `9:16` reels with a persistent top-right `#ak-logo` (`x >= 560, y <= 380`), scene backgrounds must be pushed-back clean paper (`bg_*_clean.jpg`)—never let heavy diagonal terracotta tears or high-contrast dark cutouts cross under or collide with the logo.
    - **Tactile Props Only:** Never draw fake CSS gradient pushpins or cardboard triangles; use clean masking-tape strips (`rgba(235, 224, 198, 0.86)`) or high-res halftone paper cutouts.
-15. **Opaque Cut Seams & Physical Paper Transitions (No Blank / Ghost Frames):**
-   - Never fade a scene out to `opacity: 0` before a cut or start primary elements at `opacity: 0` on frame `0` — this creates dead blank parchment frames and washed-out ghost blobs on `review-seam-NN.jpg`.
-   - Open every scene at `opacity: 1` with punchy `steps(3)` transform snaps (`x`/`y`/`scale`), move backing slabs + tape + hero image together as one opaque unit (never flash bare pink/peach backing boxes), render pending checklist rows at muted `~0.30` opacity until highlighted (`1.0`), keep peel/reveal cutaways seated behind top layers before the top layer slides away, and never show a CTA shell with its action button (`Follow`) hidden.
+15. **Opaque Cut Seams & Physical Paper Transitions (`references/transitions.md`, `T1`–`T7`):**
+   - Never fade a scene out to `opacity: 0` before a cut, start primary elements at `opacity: 0` on frame `0`, use CSS `filter: blur()` dissolves, or use Keynote-style 3D corner folds — this causes audience drop-off, washed-out ghosting, and off-brand motion on `review-seam-NN.jpg`.
+   - Choose transitions from `scripts/transition_kit.py` (`T1 sheet-wipe-left`, `T2 terra-swipe`, `T3 paper-split-tear`, `T4 sticker-slam-morph`, `T5 bracket-snap-zoom`, `T6 silence-snap`, `T7 loop-exit`) with `VOX transitions --qc`, mark full-bleed wipe overlays `bg-layer t-mask`, open every scene at `opacity: 1` with `steps(3)`/`steps(8)` transform snaps, keep backing slabs + tape + hero moving together cleanly, and never show a CTA shell with its action button (`Follow`) hidden.
 16. **Zero AI-Slop Cutout Parity & Audio Track Separation:**
    - Reject flat/sterile CAD-like vectors next to textured ink engravings — normalize newsprint fiber grain, warm sepia-terracotta palette, hands/faces, and geometric integrity on every full-res cutout.
    - Time every stamp slam, peel, tick, and click SFX (`sfx_slap`, `sfx_type`, `sfx_slide`, `sfx_marker`, `sfx_scribble`) cleanly to VO transcript word timestamps with non-overlapping clip durations (`duplicate_audio_track` = `0`).
@@ -193,7 +193,8 @@ Follow these non-negotiable rules learned from production runs:
 
 ## Files
 
-- `scripts/vox.py`: the CLI for everything above (`VOX -h`, incl. `bgs`, `bakeoff`, `qc-hf`, `gate`, `selftest`).
+- `scripts/vox.py`: the CLI for everything above (`VOX -h`, incl. `bgs`, `bakeoff`, `hooks`, `transitions`, `qc-hf`, `gate`, `selftest`).
+- `scripts/transition_kit.py` & `references/transitions.md`: 7 VOX-vetted physical screen transitions (`T1`–`T7`) + 3-pass anti-slop/pixel/safe-zone QC (`VOX transitions --qc`).
 - `scripts/collage_styles.py`: ported `vox-director` `STYLE_LIBRARY` (`acrekey-series`, `bengaluru-re`, `blueprint-radial`, `newsprint-editorial`, `hybrid-3d-collage`; zero banned gold/mustard) + `compose_collage_prompt()` + Gemini Nano Banana bake-off runner.
 - `scripts/bg_studio.py`: procedural light-cream VOX background generator (`bengaluru-cadastre`, `drafting-halftone`, `blueprint-radial`, `torn-newsprint`) locked to `#FAF6EE`/`#AE5032` and validated by `_check_bg_color_family()`.
 - `scripts/hook_templates.py` & `references/visual-hooks.md`: 10 high-retention (`0.00s–3.00s`) mute-safe IG 9:16 Visual Hooks + headless Chrome contact-sheet renderer (`VOX hooks --preview`).
