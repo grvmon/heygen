@@ -338,10 +338,16 @@ def cmd_cutout(a):
     meta = json.loads(meta_path.read_text()) if meta_path.exists() else {}
 
     def save(name, rgba, entry):
-        cv2.imwrite(str(p / 'public/img' / f'{name}.png'), rgba)
+        out_cut = p / 'public/img' / f'{name}.png'
+        cv2.imwrite(str(out_cut), rgba)
+        c_errs, c_mt = _check_cutout_realism(out_cut)
+        for ce in c_errs:
+            print(f'ERROR [realism guardrail] {name}: {ce}')
+        if c_errs:
+            raise SystemExit(f'cutout "{name}" blocked by photorealistic guardrail: {"; ".join(c_errs)}')
         if a.color: entry['color'] = True
         meta[name] = dict(file=f'{name}.png', w=int(rgba.shape[1]), h=int(rgba.shape[0]), src=str(src), src_w=W0, src_h=H0, kind=a.kind, **entry)
-        print(f'cut-out "{name}": {rgba.shape[1]}x{rgba.shape[0]} px')
+        print(f'cut-out "{name}": {rgba.shape[1]}x{rgba.shape[0]} px (sky={c_mt.get("sky_pct", 0):.1f}% lap={c_mt.get("lap", 0):.0f})')
 
     if a.kind == 'photo':
         vm = vision_masks(src)
@@ -1069,6 +1075,36 @@ def _strip_visible_text(html_src):
     return re.sub(r'\s+', ' ', html_lib.unescape(cleaned)).strip()
 
 
+def _check_cutout_realism(img_path):
+    """Audit foreground cutout PNG against Photorealistic Apartment & Humans Guardrail -> (errs, metrics)."""
+    import cv2, numpy as np
+    im = cv2.imread(str(img_path), cv2.IMREAD_UNCHANGED)
+    if im is None or im.ndim < 3 or im.shape[2] < 4:
+        return [], {}
+    mask = im[:, :, 3] > 200
+    if int(mask.sum()) < 200:
+        return [], {}
+    tok = _tokens_cfg().get('photorealistic_guardrails') or {}
+    max_sky = float(tok.get('max_sky_cyan_frac', 0.06))
+    max_neon = float(tok.get('max_offbrand_neon_frac', 0.06))
+    min_lap = float(tok.get('min_texture_laplacian_var', 60.0))
+    bgr = im[:, :, :3]
+    hsv = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV).astype(np.float32)
+    h, s, v = hsv[:, :, 0], hsv[:, :, 1] / 255.0, hsv[:, :, 2] / 255.0
+    sky = float(((h[mask] >= 85) & (h[mask] <= 118) & (s[mask] > 0.35) & (v[mask] > 0.60)).mean())
+    off_neon = float(((s[mask] > 0.78) & (v[mask] > 0.50) & (h[mask] >= 32) & (h[mask] <= 160)).mean())
+    gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
+    lap = float(cv2.Laplacian(gray, cv2.CV_32F)[mask].var())
+    errs = []
+    if sky > max_sky:
+        errs.append(f'sky/cyan backdrop bleed ({sky:.1%} > {max_sky:.0%}) — isolate on seamless #FFFFFF with zero sky')
+    if off_neon > max_neon:
+        errs.append(f'garish non-terracotta neon colors ({off_neon:.1%} > {max_neon:.0%}) — keep muted luxury palette')
+    if lap < min_lap:
+        errs.append(f'flat cartoon/CGI texture slop (lap={lap:.1f} < {min_lap:.0f}) — use photorealistic photo or engraved linework')
+    return errs, {'sky_pct': round(sky * 100.0, 2), 'neon_pct': round(off_neon * 100.0, 2), 'lap': round(lap, 1)}
+
+
 def _check_bg_color_family(img_path, fast=False):
     """Audit upper-70% paper surface against acre&key warm-cream luxury family -> (errs, metrics)."""
     import cv2, numpy as np
@@ -1209,9 +1245,15 @@ def _qc_hf_dir(proj_dir, mp4_path=None, max_duration=30.0):
                     prop_ok = False
         for img_m in re.finditer(r'<img[^>]+src=["\']([^"\']+)["\']', sc_src):
             src_rel = img_m.group(1)
-            if not (p / src_rel).exists():
+            img_p = p / src_rel
+            if not img_p.exists():
                 errs.append(f'{sp.name}: missing image asset {src_rel}')
                 prop_ok = False
+            elif 'bg-layer' not in sc_src[max(0, img_m.start() - 80):img_m.end() + 80] and src_rel.lower().endswith('.png'):
+                re_errs, _ = _check_cutout_realism(img_p)
+                for re_msg in re_errs:
+                    errs.append(f'{sp.name}: {src_rel} fails photorealistic cutout guardrail ({re_msg})')
+                    prop_ok = False
         if sp.name == 'scene-01.html':
             if re.search(r'gsap\.set\([^)]*(?:#s1-hdr|\.mat-wrap|\.ed-hdr|\.stage|#hook-card|#hero-card|#hero-title|#hook-title)[^)]*opacity\s*:\s*0\b', sc_src):
                 errs.append('scene-01.html: Frame-0 header or hero mat starts at opacity: 0 (blank hook risk)')
@@ -1816,6 +1858,29 @@ def cmd_selftest(a):
         _, ww, _ = _qc_hf_dir(weak_dir)
         if not any('weak 0-3s audio hook' in x for x in ww) or not any('static 0-3s scene-01.html' in x for x in ww):
             errs.append('selftest 0-3s hook density check missed weak opener')
+        # 13. Photorealistic Apartment & Humans Guardrail check (sky-cyan bleed, neon slop, flat cartoon blob)
+        bad_neon = Path(bd) / 'bad_neon_cutout.png'
+        neon_rgba = np.full((120, 120, 4), (40, 255, 80, 255), dtype=np.uint8)  # electric neon green
+        cv2.imwrite(str(bad_neon), neon_rgba)
+        ne, _ = _check_cutout_realism(bad_neon)
+        if not any('garish non-terracotta neon' in x for x in ne):
+            errs.append('selftest photorealistic guardrail missed bright lime neon slop')
+        bad_sky = Path(bd) / 'bad_sky_cutout.png'
+        sky_rgba = np.full((120, 120, 4), (255, 220, 40, 255), dtype=np.uint8)  # flat sky-cyan cartoon slab
+        cv2.imwrite(str(bad_sky), sky_rgba)
+        se, _ = _check_cutout_realism(bad_sky)
+        for exp in ('sky/cyan backdrop bleed', 'flat cartoon/CGI texture slop'):
+            if not any(exp in x for x in se):
+                errs.append(f'selftest photorealistic guardrail missed: {exp}')
+        good_cut = Path(bd) / 'good_real_cutout.png'
+        rng_c = np.random.default_rng(9)
+        real_bgr = rng_c.integers(32, 95, (120, 120, 3), dtype=np.uint8)  # textured dark concrete
+        real_bgr[:, 40:80] = rng_c.integers([42, 70, 155], [58, 90, 190], (120, 40, 3), dtype=np.uint8)  # terracotta accent louvers
+        real_rgba = np.dstack([real_bgr, np.full((120, 120, 1), 255, dtype=np.uint8)])
+        cv2.imwrite(str(good_cut), real_rgba)
+        ge_c, _ = _check_cutout_realism(good_cut)
+        if ge_c:
+            errs.append(f'selftest photorealistic guardrail false-failed clean building texture: {ge_c}')
     for e in errs: print('ERROR:', e)
     print(f'selftest: {"PASS (0 errors)" if not errs else f"FAIL ({len(errs)} errors)"}')
     if errs: raise SystemExit(1)

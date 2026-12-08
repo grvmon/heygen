@@ -178,6 +178,10 @@ Follow these non-negotiable rules learned from production runs:
 16. **Zero AI-Slop Cutout Parity & Audio Track Separation:**
    - Reject flat/sterile CAD-like vectors next to textured ink engravings — normalize newsprint fiber grain, warm sepia-terracotta palette, hands/faces, and geometric integrity on every full-res cutout.
    - Time every stamp slam, peel, tick, and click SFX (`sfx_slap`, `sfx_type`, `sfx_slide`, `sfx_marker`, `sfx_scribble`) cleanly to VO transcript word timestamps with non-overlapping clip durations (`duplicate_audio_track` = `0`).
+17. **Photorealistic Apartments & Humans Guardrail (`references/image-prompts.md` + `vox.py` `_check_cutout_realism`):**
+   - **Apartments & Properties:** Use studio-isolated photorealistic architectural photography (Architectural Digest / Monocle aesthetic) on a seamless pure `#FFFFFF` backdrop (**zero sky, zero clouds, zero floor shadows**), graded to charcoal concrete (`#2B2D31`), warm burnt-terracotta/teak accents (`#AE5032`), warm interiors, and deep muted sage greenery (`VOX cutout ... --color --halftone 0.05 --edge 5`). Mount over light-cream BGs cleanly or inside `07 Offset Geo-Block` / `01 Double-Mat`.
+   - **Humans (Buyers, Architects, Founders):** Use real waist-up editorial documentary portraits on a seamless `#FFFFFF` backdrop with understated linen/tailored wardrobe (`#2B2D31`, `#E4DAC6`, `#FAF6EE`, `#55555A`) isolated via `--color --halftone 0.04 --shadow-lift 0.04`. Never generate 3D CGI/plastic skin, garish neon clothes, deformed hands/fingers, or cartoonish avatars.
+   - **Automated Pixel Enforcement (`_check_cutout_realism`):** `cmd_cutout` & `qc-hf` reject sky-cyan bleed (`> 6%`), non-terracotta neon oversaturation (`> 6%` outside terracotta hues), and smooth cartoon/CGI vector blobs (`lap < 60`), locking `14:1+` contrast against `#FAF6EE`.
 
 ## Good judgment calls
 

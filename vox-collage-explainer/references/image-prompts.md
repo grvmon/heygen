@@ -19,6 +19,18 @@ no watermark, no border.
 - Keep the whole head and both hands inside the frame. Leave space around the subject.
 - **Same subject across beats** (e.g. hook and payoff): generate the first photo, then generate the second *with the first as a reference image* (`image-generator` passing the first path, `flow_edit`, or ElevenLabs `creative_attach_reference_file` + `connect_from`). Use a prompt like "Same subject, same grey studio backdrop and same photo style. Now <new action/expression>." Note: generate a dedicated wide shot (`>= 1280×720`) per beat rather than upscaling small corner crops (`> 1.4×`).
 - **Real color cut-outs:** swap "1950s black-and-white documentary photograph / silver gelatin" for crisp editorial studio photography on a clean white/neutral sweep, and cut out with `VOX cutout ... --color --halftone 0` (or `--halftone 0.12`).
+
+### Photorealistic Luxury Apartment (`--kind photo --color --halftone 0.05 --edge 5`)
+
+```text
+Photorealistic editorial architectural photograph of <BUILDING, e.g. a modern luxury Bengaluru mid-rise apartment building with dark charcoal concrete slabs, burnt terracotta-teak balcony louvers, warm glass interiors, and trimmed deep sage palm planters>, angled in clean three-quarter architectural view. Isolated strictly on a flat, uniform pure white #FFFFFF seamless studio backdrop with generous margins on all 4 sides. ZERO sky, ZERO clouds, ZERO horizon floor, ZERO cast shadows touching the white backdrop, ZERO neighboring buildings. Natural muted architectural color grading: deep charcoal, warm terracotta wood, subtle sage foliage (zero neon green or cyan). No text, no watermark, no border.
+```
+
+### Photorealistic Human Portrait (`--kind photo --color --halftone 0.04 --shadow-lift 0.04`)
+
+```text
+Photorealistic waist-up editorial magazine portrait of <PERSON, e.g. a composed Indian couple in their mid-30s / an experienced architect>, dressed in understated quiet-luxury tailoring (charcoal, warm linen, or ivory; zero logos or bright neon colors), <EXPRESSION & NATURAL HAND GESTURE — natural 5-finger anatomy, zero props blocking the face>. Lit with soft natural editorial daylight and real skin micro-texture (zero 3D CGI render, zero plastic skin smoothing, zero illustration/cartoon feel). Isolated strictly on a flat, uniform pure white #FFFFFF seamless studio backdrop with generous head and shoulder margins. No text, no watermark, no border.
+```
 - Hands or objects entering from a frame edge (someone else tickling him) are fine in a `closer`, where the right edge goes under the beige sheet.
 - Swap the era or people freely (a 1960s scientist at a bench, a 1970s family at a table) but keep it black-and-white, studio-plain and documentary.
 
