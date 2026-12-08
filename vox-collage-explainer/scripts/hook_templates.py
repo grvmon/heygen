@@ -511,8 +511,8 @@ HOOK_SPECS = {
     },
     "hero-04-human-slash": {
         "num": "H4",
-        "name": "Hero: Human Eye-Contact Slash",
-        "goal": "Warm sepia portrait cutout pointing straight between slashed claim & cash stamp.",
+        "name": "Hero: Advisor Point & Slash",
+        "goal": "Warm color editorial advisor pointing right straight into slashed quote & dark cash stamp.",
         "eyebrow": "CLAUSE CHECK",
         "headline": "STOP BEFORE YOU SIGN",
         "sub": "3 LINES BUYERS MISS",
@@ -535,9 +535,9 @@ HOOK_SPECS = {
             <div class="q-lbl">WHAT SALES TOLD YOU:</div>
             <div class="q-txt">&ldquo;ZERO EXTRA COST.&rdquo;</div>
           </div>
-          <svg class="clip slash-svg" id="h4s-x" width="450" height="220" viewBox="0 0 450 220" data-start="0.45" data-duration="{{dur}}" data-track-index="3">
-            <line x1="20" y1="195" x2="430" y2="25" stroke="#AE5032" stroke-width="18" stroke-linecap="round"/>
-            <line x1="24" y1="25" x2="426" y2="195" stroke="#AE5032" stroke-width="18" stroke-linecap="round"/>
+          <svg class="clip slash-svg" id="h4s-x" width="460" height="220" viewBox="0 0 460 220" data-start="0.45" data-duration="{{dur}}" data-track-index="3">
+            <line x1="20" y1="195" x2="440" y2="25" stroke="#AE5032" stroke-width="18" stroke-linecap="round"/>
+            <line x1="24" y1="25" x2="436" y2="195" stroke="#AE5032" stroke-width="18" stroke-linecap="round"/>
           </svg>
           <img class="clip advisor-img" src="{(CUT_DIR / 'human_advisor.png').as_posix()}" data-start="0" data-duration="{{dur}}" data-track-index="4" />
           <div class="clip stamp-ok" id="h4s-st" data-start="1.35" data-duration="{{dur}}" data-track-index="5">
@@ -547,15 +547,15 @@ HOOK_SPECS = {
           .bg-img { position:absolute; inset:0; width:1080px; height:1920px; object-fit:cover; }
           .hum-hdr { position:absolute; top:342px; left:72px; right:128px; font-family:'Cormorant Garamond', Georgia, serif; font-weight:900; font-size:76px; line-height:0.96; color:#2B2D31; z-index:40; }
           .hum-hdr em { font-style:normal; color:#AE5032; }
-          .quote-slip { position:absolute; left:72px; top:630px; width:450px; background:#FAF6EE; border:3.5px solid #2B2D31; padding:32px 26px; box-shadow:10px 12px 0 rgba(43,45,49,0.20); transform:rotate(-1.5deg); z-index:35; }
+          .quote-slip { position:absolute; right:124px; top:570px; width:460px; background:#FAF6EE; border:3.5px solid #2B2D31; padding:32px 26px; box-shadow:10px 12px 0 rgba(43,45,49,0.20); transform:rotate(1.2deg); z-index:35; }
           .tape-strip { position:absolute; top:-18px; left:150px; width:150px; height:36px; background:rgba(235,224,198,0.88); border:1px solid rgba(43,45,49,0.2); }
           .q-lbl { font-size:20px; font-weight:700; color:#AE5032; letter-spacing:1.4px; }
           .q-txt { font-family:'Cormorant Garamond', Georgia, serif; font-size:46px; font-weight:700; color:#2B2D31; margin-top:10px; line-height:1.02; }
-          .slash-svg { position:absolute; left:72px; top:625px; z-index:55; pointer-events:none; }
-          .advisor-img { position:absolute; right:124px; bottom:330px; width:540px; height:760px; object-fit:contain; filter:sepia(0.18) contrast(1.06); z-index:30; }
-          .stamp-ok { position:absolute; left:72px; top:1095px; width:390px; background:#2B2D31; color:#FAF6EE; padding:22px; border:4px solid #AE5032; box-shadow:10px 10px 0 #AE5032; transform:rotate(-2deg); z-index:58; }
-          .stamp-ok small { display:block; color:#E88D67; font-size:20px; font-weight:700; letter-spacing:1.6px; }
-          .stamp-ok b { display:block; font-family:'Cormorant Garamond', Georgia, serif; font-size:46px; margin-top:6px; }""",
+          .slash-svg { position:absolute; right:124px; top:565px; z-index:55; pointer-events:none; }
+          .advisor-img { position:absolute; left:64px; top:840px; width:550px; height:486px; object-fit:contain; z-index:30; }
+          .stamp-ok { position:absolute; right:124px; top:885px; width:330px; background:#2B2D31; color:#FAF6EE; padding:20px; border:4px solid #AE5032; box-shadow:10px 10px 0 #AE5032; transform:rotate(-1.8deg); z-index:58; }
+          .stamp-ok small { display:block; color:#E88D67; font-size:19px; font-weight:700; letter-spacing:1.4px; }
+          .stamp-ok b { display:block; font-family:'Cormorant Garamond', Georgia, serif; font-size:42px; margin-top:6px; }""",
         "gsap": """
           gsap.fromTo("#h4s-x", { scale: 1.25 }, { scale: 1.0, duration: 0.22 }, 0.45);
           gsap.fromTo("#h4s-st", { scale: 1.18, y: -12 }, { scale: 1.0, y: 0, duration: 0.24 }, 1.35);""",
