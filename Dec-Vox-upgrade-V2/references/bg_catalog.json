@@ -1,0 +1,207 @@
+{
+  "version": "1.2",
+  "curated_at": "2026-12-08",
+  "note": "Self-contained 20-background curated light-cream catalog (BG-01..BG-33, Q=94 JPG in assets/bg/).",
+  "backgrounds": [
+    {
+      "id": "BG-01",
+      "name": "Skyline Master",
+      "file": "bg-01_bg_05_skyline.jpg",
+      "path": "/Users/gauravmongia/.gemini/config/skills/vox-collage-explainer/assets/bg/bg-01_bg_05_skyline.jpg",
+      "size": "1080x1920",
+      "logo_safe": true,
+      "style": "Warm cream paper, top-left terracotta tear, Vidhana Soudha & Namma Metro skyline",
+      "best_for": "Scene 1 Hook & Scene 5 Outro"
+    },
+    {
+      "id": "BG-02",
+      "name": "Clean No-Borders Collage",
+      "file": "bg-02_clean_bg_noborders_1080x1920.jpg",
+      "path": "/Users/gauravmongia/.gemini/config/skills/vox-collage-explainer/assets/bg/bg-02_clean_bg_noborders_1080x1920.jpg",
+      "size": "1080x1920",
+      "logo_safe": true,
+      "style": "Full-bleed cotton paper, mid-left apartment illustration, halftone dots, CAD plan, Bengaluru skyline",
+      "best_for": "Hero overview & intro beats"
+    },
+    {
+      "id": "BG-03",
+      "name": "Announcement Clean BG",
+      "file": "bg-03_clean_bg.jpg",
+      "path": "/Users/gauravmongia/.gemini/config/skills/vox-collage-explainer/assets/bg/bg-03_clean_bg.jpg",
+      "size": "1080x1920",
+      "logo_safe": true,
+      "style": "Top-left terracotta tear, olive circle & apartment left, floorplan corner, Bengaluru horizon",
+      "best_for": "Series intros & property deep dives"
+    },
+    {
+      "id": "BG-07",
+      "name": "Grid + Kraft Pushpin",
+      "file": "bg-07_bg_01_evidence.jpg",
+      "path": "/Users/gauravmongia/.gemini/config/skills/vox-collage-explainer/assets/bg/bg-07_bg_01_evidence.jpg",
+      "size": "768x1376",
+      "logo_safe": true,
+      "style": "Warm ledger grid with kraft paper tear & red pushpin top-left",
+      "best_for": "Archive/evidence callouts (watch header spacing near top-left)"
+    },
+    {
+      "id": "BG-08",
+      "name": "Cadastre Tear",
+      "file": "bg-08_bg_02_cadastre.jpg",
+      "path": "/Users/gauravmongia/.gemini/config/skills/vox-collage-explainer/assets/bg/bg-08_bg_02_cadastre.jpg",
+      "size": "768x1376",
+      "logo_safe": true,
+      "style": "Architectural cadastre grid with top-left terracotta tear",
+      "best_for": "Plot, land, & statutory scenes"
+    },
+    {
+      "id": "BG-09",
+      "name": "Cadastre CLEAN (Logo-Safe)",
+      "file": "bg-09_bg_02_cadastre_clean.jpg",
+      "path": "/Users/gauravmongia/.gemini/config/skills/vox-collage-explainer/assets/bg/bg-09_bg_02_cadastre_clean.jpg",
+      "size": "768x1376",
+      "logo_safe": true,
+      "style": "Clean pushed-back cadastre grid with zero corner tears",
+      "best_for": "Busy charts, stamp scenes, & persistent #ak-logo clearance"
+    },
+    {
+      "id": "BG-10",
+      "name": "Cream Newsprint Paper",
+      "file": "bg-10_bg_03_newsprint.jpg",
+      "path": "/Users/gauravmongia/.gemini/config/skills/vox-collage-explainer/assets/bg/bg-10_bg_03_newsprint.jpg",
+      "size": "768x1376",
+      "logo_safe": true,
+      "style": "Editorial newsprint frame with small kraft tears top-left & bottom-right",
+      "best_for": "Multi-card breakdowns (A/B/C) & comparisons"
+    },
+    {
+      "id": "BG-12",
+      "name": "Drafting Grid CLEAN (Logo-Safe)",
+      "file": "bg-12_bg_04_drafting_clean.jpg",
+      "path": "/Users/gauravmongia/.gemini/config/skills/vox-collage-explainer/assets/bg/bg-12_bg_04_drafting_clean.jpg",
+      "size": "768x1376",
+      "logo_safe": true,
+      "style": "Clean architectural scale ruler & drafting grid, zero corner tears",
+      "best_for": "Cost audits, bar charts, & logo-safe explainers"
+    },
+    {
+      "id": "BG-13",
+      "name": "HNI Warm Vellum Paper",
+      "file": "bg-13_bg_hni_vellum.jpg",
+      "path": "/Users/gauravmongia/.gemini/config/skills/vox-collage-explainer/assets/bg/bg-13_bg_hni_vellum.jpg",
+      "size": "768x1376",
+      "logo_safe": true,
+      "style": "Minimalist matte cream vellum with gentle outer vignette",
+      "best_for": "Quiet luxury highlights & clean typographic stats"
+    },
+    {
+      "id": "BG-16",
+      "name": "Graph Vellum",
+      "file": "bg-16_bg_02_graph_vellum.jpg",
+      "path": "/Users/gauravmongia/.gemini/config/skills/vox-collage-explainer/assets/bg/bg-16_bg_02_graph_vellum.jpg",
+      "size": "1080x1920",
+      "logo_safe": true,
+      "style": "Upper faint graph grid fading smoothly into warm cream cotton paper",
+      "best_for": "Top-header reveals with lower cutouts"
+    },
+    {
+      "id": "BG-19",
+      "name": "Editorial Ruled Cream Ledger",
+      "file": "bg-19_bg_04_ft_ledger.jpg",
+      "path": "/Users/gauravmongia/.gemini/config/skills/vox-collage-explainer/assets/bg/bg-19_bg_04_ft_ledger.jpg",
+      "size": "1080x1920",
+      "logo_safe": true,
+      "style": "Warm cream ruled editorial ledger lines (light-side white-balanced from salmon)",
+      "best_for": "Money, EMI, tax, & math comparisons"
+    },
+    {
+      "id": "BG-21",
+      "name": "Luxury Split Matte",
+      "file": "bg-21_bg_05_luxury_split.jpg",
+      "path": "/Users/gauravmongia/.gemini/config/skills/vox-collage-explainer/assets/bg/bg-21_bg_05_luxury_split.jpg",
+      "size": "1080x1920",
+      "logo_safe": true,
+      "style": "Museum-framed warm vellum with thin horizontal drafting hairlines",
+      "best_for": "Split comparisons & minimalist cards"
+    },
+    {
+      "id": "BG-23",
+      "name": "Warm Linen Cotton",
+      "file": "bg-23_bg_07_warm_linen.jpg",
+      "path": "/Users/gauravmongia/.gemini/config/skills/vox-collage-explainer/assets/bg/bg-23_bg_07_warm_linen.jpg",
+      "size": "1080x1920",
+      "logo_safe": true,
+      "style": "Clean woven light-cream linen texture, zero lines",
+      "best_for": "High-density text scenes & clean cutout silhouettes"
+    },
+    {
+      "id": "BG-25",
+      "name": "Terracotta Bloom",
+      "file": "bg-25_bg_09_terracotta_bloom.jpg",
+      "path": "/Users/gauravmongia/.gemini/config/skills/vox-collage-explainer/assets/bg/bg-25_bg_09_terracotta_bloom.jpg",
+      "size": "1080x1920",
+      "logo_safe": true,
+      "style": "Off-white cotton paper with soft central terracotta watercolor blush",
+      "best_for": "Single central hero cutouts"
+    },
+    {
+      "id": "BG-26",
+      "name": "Monocle Frame + Sepia Skyline",
+      "file": "bg-26_bg_10_monocle_frame.jpg",
+      "path": "/Users/gauravmongia/.gemini/config/skills/vox-collage-explainer/assets/bg/bg-26_bg_10_monocle_frame.jpg",
+      "size": "1080x1920",
+      "logo_safe": true,
+      "style": "Double hairline editorial border, tiny top-left terracotta triangle, sepia Bengaluru bottom skyline",
+      "best_for": "Closing scenes & Monocle-style take-aways"
+    },
+    {
+      "id": "BG-29",
+      "name": "Raw Cotton Rag Paper",
+      "file": "bg-29_ref_cotton_rag_paper.jpg",
+      "path": "/Users/gauravmongia/.gemini/config/skills/vox-collage-explainer/assets/bg/bg-29_ref_cotton_rag_paper.jpg",
+      "size": "682x1024",
+      "logo_safe": true,
+      "style": "Coarse tactile cotton-rag paper surface",
+      "best_for": "Texture overlays or matte paper slabs"
+    },
+    {
+      "id": "BG-30",
+      "name": "Raw Weathered Grid Texture",
+      "file": "bg-30_ref_weathered_grid_texture.jpg",
+      "path": "/Users/gauravmongia/.gemini/config/skills/vox-collage-explainer/assets/bg/bg-30_ref_weathered_grid_texture.jpg",
+      "size": "1024x576",
+      "logo_safe": true,
+      "style": "Aged pale graph paper texture (16:9 landscape)",
+      "best_for": "16:9 explainers & horizontal mat backing"
+    },
+    {
+      "id": "BG-31",
+      "name": "Bengaluru Cadastre (Procedural)",
+      "file": "bg_bengaluru-cadastre_9x16.jpg",
+      "path": "/Users/gauravmongia/.gemini/config/skills/vox-collage-explainer/assets/bg/bg_bengaluru-cadastre_9x16.jpg",
+      "size": "1080x1920",
+      "logo_safe": true,
+      "style": "Warm frost paper, fine cadastre parcel lines bottom-left, clean top-right corner (ported from vox-ank)",
+      "best_for": "Bengaluru micro-market & plot explainers"
+    },
+    {
+      "id": "BG-32",
+      "name": "Drafting Halftone (Procedural)",
+      "file": "bg_drafting-halftone_9x16.jpg",
+      "path": "/Users/gauravmongia/.gemini/config/skills/vox-collage-explainer/assets/bg/bg_drafting-halftone_9x16.jpg",
+      "size": "1080x1920",
+      "logo_safe": true,
+      "style": "Cotton fiber cream, left drafting scale ruler, subtle terracotta top-left halftone (from acre-vox-video)",
+      "best_for": "Budget audits, bar charts, & checklists"
+    },
+    {
+      "id": "BG-33",
+      "name": "Blueprint Radial Grid (Procedural)",
+      "file": "bg_blueprint-radial_9x16.jpg",
+      "path": "/Users/gauravmongia/.gemini/config/skills/vox-collage-explainer/assets/bg/bg_blueprint-radial_9x16.jpg",
+      "size": "1080x1920",
+      "logo_safe": true,
+      "style": "28px architectural blueprint grid fading softly outward + subtle terracotta stage arc (from pinterest-video)",
+      "best_for": "Clean cutout hero reveals & floorplan explainers"
+    }
+  ]
+}
